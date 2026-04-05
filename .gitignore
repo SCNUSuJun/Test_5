@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+
+datasets/
+data/intermediate/
+
+test5_rolling_online_bundle_20260405.zip

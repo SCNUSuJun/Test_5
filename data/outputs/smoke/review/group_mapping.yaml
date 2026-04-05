@@ -1,0 +1,7 @@
+# Fill cluster IDs into direction groups before running train-models.
+groups:
+  group_a: []
+  group_b: []
+  group_c: []
+
+# Available non-outlier clusters: []
