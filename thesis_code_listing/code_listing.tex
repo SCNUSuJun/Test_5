@@ -1,0 +1,47 @@
+\documentclass[bsc,singlespace]{abdnthesis}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\title{Necessary Input and Output Record Checklist for AIS Trajectory Clustering and Grouped Sequence Modelling}
+\author{SuJun}
+\school{Department of Computing Science}
+\date{2026}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\sloppy
+
+\lstdefinelanguage{PlainText}{}
+\lstdefinestyle{filelisting}{
+  basicstyle=\ttfamily\scriptsize,
+  numbers=none,
+  frame=single,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=flexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  xleftmargin=0.5em,
+  xrightmargin=0.5em
+}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\input{generated/inventory.tex}
+\input{generated/data_records.tex}
+
+\end{document}

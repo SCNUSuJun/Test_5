@@ -1,0 +1,37 @@
+===== [lalb_2024_01 prepare->review] START 2026-04-07 10:10:39 =====
+2026-04-07 10:10:41,974 INFO marinecadastre_ais_pipeline.lookup: VesselType lookup not found at /Volumes/毕设实验/test5/data/reference/mmsi_vessel_type.parquet; empty vessel types will be dropped.
+2026-04-07 10:10:41,974 INFO marinecadastre_ais_pipeline.prepare: Running prepare-raw with 4 worker processes.
+2026-04-07 10:11:05,771 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-04 -> 30485 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_04.parquet
+2026-04-07 10:11:07,170 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-02 -> 25324 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_02.parquet
+2026-04-07 10:11:08,180 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-03 -> 29365 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_03.parquet
+2026-04-07 10:11:10,804 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-01 -> 25829 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_01.parquet
+2026-04-07 10:11:25,638 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-05 -> 35230 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_05.parquet
+2026-04-07 10:11:30,004 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-06 -> 34905 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_06.parquet
+2026-04-07 10:11:30,380 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-07 -> 32357 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_07.parquet
+2026-04-07 10:11:31,908 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-08 -> 31503 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_08.parquet
+2026-04-07 10:11:48,106 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-09 -> 34801 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_09.parquet
+2026-04-07 10:11:50,523 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-10 -> 32705 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_10.parquet
+2026-04-07 10:11:52,340 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-11 -> 28045 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_11.parquet
+2026-04-07 10:11:54,037 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-12 -> 32600 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_12.parquet
+2026-04-07 10:12:07,304 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-14 -> 29448 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_14.parquet
+2026-04-07 10:12:09,114 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-13 -> 31137 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_13.parquet
+2026-04-07 10:12:14,157 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-16 -> 32624 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_16.parquet
+2026-04-07 10:12:16,233 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-15 -> 30476 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_15.parquet
+2026-04-07 10:12:26,309 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-17 -> 30749 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_17.parquet
+2026-04-07 10:12:27,415 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-18 -> 32150 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_18.parquet
+2026-04-07 10:12:36,743 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-19 -> 33064 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_19.parquet
+2026-04-07 10:12:39,482 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-20 -> 32615 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_20.parquet
+2026-04-07 10:12:46,499 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-21 -> 31244 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_21.parquet
+2026-04-07 10:12:47,990 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-22 -> 29473 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_22.parquet
+2026-04-07 10:12:57,745 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-23 -> 31447 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_23.parquet
+2026-04-07 10:13:01,459 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-24 -> 32863 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_24.parquet
+2026-04-07 10:13:07,102 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-25 -> 30131 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_25.parquet
+2026-04-07 10:13:10,036 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-26 -> 31795 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_26.parquet
+2026-04-07 10:13:19,480 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-27 -> 35950 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_27.parquet
+2026-04-07 10:13:39,685 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-28 -> 35499 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_28.parquet
+2026-04-07 10:13:44,531 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-29 -> 34264 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_29.parquet
+2026-04-07 10:13:47,258 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-30 -> 34136 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_30.parquet
+2026-04-07 10:13:54,669 INFO marinecadastre_ais_pipeline.prepare: Prepared 2024-01-31 -> 33979 rows to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/filtered_points/AIS_2024_01_31.parquet
+2026-04-07 10:13:58,834 INFO marinecadastre_ais_pipeline.trajectories: Running build-trajectories with 4 worker processes.
+2026-04-07 10:14:38,602 INFO marinecadastre_ais_pipeline.trajectories: Wrote 2924 trajectories to /Volumes/毕设实验/test5/data/intermediate/lalb_2024_01/trajectories/trajectories.parquet
+2026-04-07 10:14:47,562 INFO marinecadastre_ais_pipeline.clustering: Selected clustering parameters: {'epsilon_m': 500.0, 'delta_steps': 60, 'sigma': 0.93, 'k': 20, 'silhouette': 0.9259133303702237, 'singleton_ratio': 0.0, 'outlier_ratio': 0.426, 'candidate_pairs': 1583}

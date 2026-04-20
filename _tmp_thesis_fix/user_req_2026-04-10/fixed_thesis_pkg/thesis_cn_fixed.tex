@@ -1,0 +1,1042 @@
+
+\documentclass[bsc]{abdnthesis}
+
+\usepackage[UTF8]{ctex}
+\usepackage[round,colon,authoryear]{natbib}
+\setlength{\bibsep}{0pt}
+\bibliographystyle{apalike}
+
+\usepackage{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{indentfirst}
+\setlength{\headheight}{14.5pt}
+\setlength{\emergencystretch}{3em}
+
+\graphicspath{{./}{./figures/}{./figures/review/}{./figures/paper/}{./fixed_thesis_pkg/}{./template_unzipped/Graduation Thesis_ Project Report Template/}{./thesis_cn_template_pkg/}}
+\newcommand{\abdnlogofile}{abdnshield.pdf}
+\IfFileExists{abdnshield.pdf}{}{%
+  \IfFileExists{fixed_thesis_pkg/abdnshield.pdf}{\renewcommand{\abdnlogofile}{fixed_thesis_pkg/abdnshield.pdf}}{%
+    \IfFileExists{template_unzipped/Graduation Thesis_ Project Report Template/abdnshield.pdf}{\renewcommand{\abdnlogofile}{template_unzipped/Graduation Thesis_ Project Report Template/abdnshield.pdf}}{%
+      \IfFileExists{thesis_cn_template_pkg/abdnshield.pdf}{\renewcommand{\abdnlogofile}{thesis_cn_template_pkg/abdnshield.pdf}}{}
+    }%
+  }%
+}
+
+\renewcommand{\contentsname}{目录}
+\renewcommand{\listtablename}{表目录}
+\renewcommand{\listfigurename}{图目录}
+\renewcommand{\bibname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\rightmark}
+\rhead{\thepage}
+
+\title{基于AIS轨迹聚类与分组序列建模的船舶轨迹预测与 marine traffic optimization（海上交通优化）改进研究}
+\author{SuJun-苏俊}
+\school{Department of Computing Science}
+\date{2026}
+
+\makeatletter
+\renewcommand \@maketitle{%
+    \newpage%
+    \null%
+    \vspace*{5em}%
+    \begin{center}%
+        {\huge \bfseries \@title\\[3em]}%
+        {\Large \itshape \@author\\[2em]}%
+    \end{center}%
+    \vfill%
+    \begin{center}%
+    {A dissertation submitted in partial fulfilment}\\
+    {of the requirements for the degree of}\\
+    \textbf{\@degree@string}\\
+    {of the}\\
+    \textbf{University of Aberdeen}\\[2em]
+    \includegraphics[width=2cm]{\abdnlogofile}
+    \end{center}%
+    \vspace{3em}%
+    \begin{center}%
+    计算科学系（\@school）
+    \end{center}%
+    \vspace{2em}%
+    \begin{center}%
+    \@date%
+    \end{center}%
+}
+
+\renewcommand \makedeclaration{%
+    \chapter*{声明}%
+    \addcontentsline{toc}{chapter}{声明}%
+    本人声明：本论文及其相关代码均由本人独立完成，除文中已经明确注明并致谢的内容外，
+    不包含任何他人已经发表或撰写的成果；文中凡引用他人观点、数据、公式、图表和结论之处，
+    均已按学术规范给出明确出处。本人理解并接受学校关于学术诚信的相关规定，并对本文内容的真实性、
+    完整性和规范性负责。
+
+    \vskip 40\p@%
+
+    \noindent 签名：
+
+    \vskip 40\p@%
+
+    \noindent 日期：\@date%
+}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\makedeclaration
+
+\chapter*{摘要}
+\addcontentsline{toc}{chapter}{摘要}
+
+船舶轨迹预测是海上交通安全管理与智能航行辅助决策中的关键技术。随着船舶自动识别系统（AIS）数据的大规模积累，
+基于深度学习的数据驱动轨迹预测方法逐渐成为研究热点。然而，现有多数方法直接将港口或特定水域中的全部船舶轨迹
+混合后送入单一预测模型训练，忽略了不同航行模式之间的异质性，从而可能限制模型在复杂交通流环境中的预测精度。
+
+本文以美国加利福尼亚州洛杉矶港—长滩港近岸海域（San Pedro Bay, LA/LB）为研究对象，使用 MarineCadastre/NOAA
+公开发布的 2024 年 AIS 广播点数据，提出了一套“轨迹聚类—分组建模—公平基线对照”的系统性改进框架。数据处理覆盖 2024 年 1 月至 12 月，
+但正式性能比较以 3 月至 12 月的稳定月度结果为主，1 月和 2 月仅用于早期映射质量检查，不纳入主线结论。
+在数据预处理阶段，原始 AIS 点数据依次经过地理范围过滤、船型筛选、速度阈值过滤与航向异常值处理，再通过时间断点分段、
+样条插值与定步长降采样完成轨迹重构，最终得到以纬度、经度、对地航向（COG）与对地航速（SOG）构成的四维规则时间步序列。
+在轨迹模式识别阶段，本文基于最长公共子序列（LCSS）距离构建轨迹相似图，并在此基础上采用谱聚类识别不同航行方向模式的轨迹簇，
+然后通过 \texttt{group\_mapping} 规则将其映射为三个方向组（\texttt{group\_a}、\texttt{group\_b}、\texttt{group\_c}）。
+在预测建模阶段，分别在各方向组内训练 RNN、LSTM、GRU 与 Bi-LSTM 四类循环神经网络，实现下一时间步四维状态的单步预测；
+同时构造 \texttt{global\_selected} 公平基线，即在三组已选轨迹去重并集上训练同一模型的非分组版本，以严格隔离“是否采用分组训练”这一单一因素。
+
+基于 2024 年 3 月至 12 月 10 个稳定月份的月度实验结果，按样本量加权汇总后可得：在位置 RMSE 指标上，分组训练的 Bi-LSTM（232.668\,m）
+优于 \texttt{global\_selected} Bi-LSTM（248.595\,m），误差降低约 6.41\%；而 \texttt{global\_selected} LSTM（352.369\,m）
+优于分组训练的 LSTM（381.365\,m），误差降低约 7.60\%。GRU 在两种设置下较为接近，但分组版本（348.968\,m）仍略优于全局版本（354.786\,m）；
+RNN 亦表现为分组版本（445.694\,m）优于全局版本（474.397\,m）。这些结果表明：轨迹聚类后的分组建模收益具有明显的模型依赖性——
+Bi-LSTM 最稳定地从分组训练中受益，RNN 也更适合在纯化后的样本池中训练，GRU 处于中间状态，而 LSTM 则更倾向于受益于全局混合样本池。
+本文说明了“先聚类后分组”的有效性与模型容量及其对混合样本池中模式冲突的敏感性密切相关，可为轨迹预测系统中的模型选择与训练策略设计提供实证依据。
+
+\noindent\textbf{关键词：}船舶轨迹预测；AIS 数据；轨迹聚类；谱聚类；LCSS；LSTM；Bi-LSTM；分组建模。
+
+\chapter*{致谢}
+\addcontentsline{toc}{chapter}{致谢}
+
+作者谨向项目导师持续的指导表示诚挚感谢，向 University of Aberdeen Department of Computing Science 提供的学术与计算环境表示感谢，
+并感谢 MarineCadastre/NOAA 提供本文所用公开 AIS 数据。
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+\chapter{绪论\label{chap:introduction}}
+
+\section{研究背景与意义}
+
+全球约 90\% 的国际贸易货物通过海上运输完成，海上航运是全球经济体系的重要支柱。随着全球贸易量持续增长，港口水域船舶交通密度不断上升，
+航行安全管理面临的挑战也随之加剧。船舶碰撞、搁浅等海上事故不仅会造成严重人员伤亡和经济损失，还可能引发重大海洋环境污染。
+在此背景下，准确预测船舶未来轨迹，已经成为支撑智能航行辅助决策、船舶交通服务（VTS）以及碰撞风险预警的重要技术需求。
+
+船舶自动识别系统（AIS）的广泛部署，为船舶轨迹预测提供了大规模数据基础。AIS 通过船载收发器以固定时间间隔广播
+海上移动业务标识码（MMSI）、时间戳、经度、纬度、对地航向（COG）和对地航速（SOG）等动态信息，使得基于历史轨迹序列的
+数据驱动预测成为可能 \citep{Suo2020,Capobianco2021}。近年来，以循环神经网络（RNN）及其变体 LSTM、GRU、Bi-LSTM 为代表的模型，
+在 AIS 轨迹预测任务中表现出较强的时序建模能力，逐步替代卡尔曼滤波和马尔可夫链等传统方法，成为该领域的主流路线 \citep{Hochreiter1997,Perera2012}。
+
+然而，现有多数深度学习轨迹预测方法采用“全局训练”策略，即将研究区域内所有船舶轨迹混合后送入单一模型训练。
+这种做法忽视了港口近岸交通流在空间上的异质性：进港流、出港流、锚地机动流以及近岸短程机动流往往并存，且其运动特征差异显著。
+将这些差异明显的轨迹混合训练，可能使模型难以充分捕捉每一种模式的规律，从而限制预测精度的进一步提升。
+因此，一些研究开始探索“先聚类、后预测”的技术路线，即先通过轨迹聚类识别主要航行模式，再在各簇内部训练独立预测模型 \citep{Park2021,Alam2024}。
+该路线的核心假设在于：模式纯化能够降低组内运动离散度，从而帮助时序模型更好地学习组内规律。但现有工作多停留在单一模型验证层面，
+缺乏在完全相同样本池条件下对“分组训练 versus 全局训练”进行严格单因素对照的系统研究。
+
+本文正是针对上述空白展开研究。以 LA/LB 近岸海域为试验场景，基于 2024 年全年 AIS 数据，构建一套完整的“轨迹聚类—分组建模—公平基线对照”方法框架，
+并在四类循环神经网络架构上进行系统实验。本文的价值不仅在于验证分组训练策略本身的有效性，更在于揭示这种有效性与模型容量之间的关系，
+从而为船舶轨迹预测系统的设计提供更具解释力的经验依据。
+
+\section{研究对象、研究区域与问题定义}
+
+本文的研究对象是由 AIS 广播点重构得到的船舶轨迹样本。数据来源为 MarineCadastre/NOAA 公共 AIS 数据集；研究区域为美国加州洛杉矶港与长滩港相邻水域构成的 San Pedro Bay。
+所采用的地理边界框为纬度 $33.60^\circ$--$33.95^\circ$\,N、经度 $118.4^\circ$--$118.0^\circ$\,W；时间范围覆盖 2024 年 1 月至 12 月，共 12 个独立月度实验。
+
+船舶样本的筛选首先基于 AIS 发射器类型，只保留 Class A（\texttt{TransceiverClass = A}）广播点；其次以船型编码 60--89（货船、油轮等商业船型）作为白名单，
+以聚焦港口的主要商业交通流。
+
+本文定义的预测任务为：给定一段历史 AIS 时间步轨迹片段，预测下一时间步的纬度、经度、COG 和 SOG。
+这是一个多变量单步序列回归问题，其输入为经过标准化处理的四维历史序列，输出为下一时间步的四维状态估计。
+
+本文的核心科学问题可以表述为：\emph{在同一批已选主簇轨迹构成的样本池上，分组训练是否能够稳定提升时序预测模型的性能？这种提升是否会随着模型容量（RNN、LSTM、GRU、Bi-LSTM）的不同而表现出差异性？}
+
+\section{相关研究综述}
+\label{sec:relatedwork}
+
+\subsection{AIS 数据驱动的船舶轨迹预测}
+
+基于 AIS 的船舶轨迹预测研究发展迅速。早期方法主要依赖统计模型与运动学模型，例如卡尔曼滤波、多项式回归与马尔可夫链。随着深度学习技术成熟，
+循环神经网络逐渐成为主流。\cite{Suo2020} 提出基于 GRU 的轨迹预测框架，先使用 DBSCAN 提取主航迹，再利用对称分段路径距离修正轨迹信息，最终输入 GRU 进行预测。
+\cite{Gao2021} 提出 MP-LSTM，通过多参数优化提升 LSTM 的预测精度。\cite{Li2023} 系统比较了机器学习与深度学习方法在 AIS 轨迹预测中的表现，指出 LSTM 及其变体在捕捉时间依赖方面具有明显优势。
+\cite{Capobianco2021} 则提出编码器—解码器式 Seq2Seq 模型，并在丹麦海事局 AIS 数据集上验证了其在多小时预测任务中的有效性。
+
+国内相关研究也较为活跃。基于 LSTM 的船舶航行动态预测研究 \citep{Zhao2019LSTM} 验证了 LSTM 在沿海航行场景中的适用性；
+多维预测方法 \citep{MultiDim2021} 将预测目标扩展到多变量输出；基于多任务 Informer 的研究 \citep{Informer2025} 将轨迹预测与行为识别相结合；
+CNN-F-LSTM-Attention 路线 \citep{CNNFLSTM2024} 则通过融合卷积特征提取与注意力机制进一步提升了 LSTM 的性能。
+
+总体来看，RNN/LSTM 家族深度学习模型已经成为 AIS 轨迹预测领域的主导技术路线，但现有工作大多聚焦于模型结构本身的改进，对训练数据组织方式（分组训练或全局训练）
+如何影响模型效果的系统研究仍然较少。
+
+\subsection{轨迹相似性度量与轨迹聚类}
+
+轨迹相似性度量是轨迹聚类的基础。\cite{Vlachos2002} 提出多维轨迹的最长公共子序列（LCSS）相似度函数，该方法对噪声和缺失值具有鲁棒性，并允许一定范围的时间偏移。
+与之相关的经典方法还包括动态时间规整（DTW）\citep{Sakoe1978} 和 Fr\'echet 距离 \citep{Alt1995}。\cite{Chen2005} 提出了 EDR 距离并将其与 DTW、LCSS 进行比较，
+指出不同度量方法在噪声、平移和尺度变化上的敏感性存在明显差异。在海事轨迹分析中，LCSS 因其能够自然处理不等长轨迹和局部时间偏移而被广泛采用。
+
+常用的轨迹聚类算法包括 DBSCAN、HDBSCAN 与谱聚类。DBSCAN 及其变体使用最广，但对复杂非线性曲线结构的适应性并不总是理想。\cite{GaoShi2020}
+将 t-SNE 降维与谱聚类结合，用于 AIS 子轨迹的船舶操纵行为模式识别。\cite{Murray2021} 将 HDBSCAN 应用于 AIS 轨迹聚类，以利用密度层次结构和噪声处理能力。
+\cite{Zhang2017} 提出的基于降维的多步聚类方法则为高维轨迹分析提供了重要启发。谱聚类方面，\cite{Luxburg2007} 系统阐述了图拉普拉斯矩阵、谱聚类算法以及特征间隙启发式簇数选择方法，
+为本文中的谱聚类步骤提供了直接理论基础。
+
+\subsection{RNN/LSTM/GRU/Bi-LSTM 序列预测模型}
+
+循环神经网络通过递归隐状态实现时间建模，但标准 RNN 存在梯度消失问题，导致长程依赖学习困难。LSTM 通过遗忘门、输入门和输出门缓解了该问题，
+成为时序建模中的基础架构 \citep{Hochreiter1997}。GRU 则将遗忘门与输入门合并为更新门，从而减少参数量和计算开销 \citep{Suo2020}。
+Bi-LSTM 通过双向递归同时利用历史与未来上下文，进一步增强了时序建模能力。
+
+\cite{Park2021} 是与本文最相关的前期工作：作者在韩国港口 AIS 数据上基于 LCSS 距离进行谱聚类，并在各簇内部训练 Bi-LSTM，与 LSTM 和 GRU 进行比较，最终得到 Bi-LSTM 最优的结论。
+这验证了“谱聚类 + Bi-LSTM”路线的可行性。\cite{Bao2022} 提出 MHA-BiGRU，通过多头注意力增强双向 GRU 的信息提取能力，并在对比实验中得到 BiGRU 优于 GRU、BiLSTM 优于 LSTM 的结果。
+\cite{Sorensen2022} 将混合密度网络与 Bi-LSTM 结合，实现概率轨迹预测。其他研究还探索了注意力机制 \citep{Liu2023,ACoAttLSTM2024}、图注意力网络 \citep{Zhao2023} 与 Transformer \citep{Jiang2024Transformer} 在轨迹预测中的应用。
+
+\cite{Capobianco2021} 还基于编码器—解码器 LSTM Seq2Seq 框架进行了系统实验，比较了不同聚合层在丹麦 AIS 数据上的效果，进一步确认了 LSTM 在序列到序列预测中的有效性。
+连同 \cite{Gao2021} 与 \cite{Li2023} 的研究，可见 LSTM 家族在该方向上的主导地位已经较为稳固。
+
+\subsection{“先聚类后分组建模”与全局建模的比较}
+
+将轨迹聚类结果直接用于指导预测模型训练，是一个相对较新的方向。\cite{Park2021} 是该方向的代表性成果，但其比较设计未严格控制分组训练与非分组训练之间的样本池一致性，
+即没有提供一个在完全相同已选样本池上训练得到的公平全局基线。\cite{Alam2024} 提出了面向异质与多模态运动模式的聚类增强短期预测框架，
+通过空间属性和航向属性对轨迹分类后再训练模型，证明了聚类预处理有助于提升预测精度；但同样缺少一个样本池完全一致的全局对照基线。
+
+在更广义的“先聚类后预测”文献中，\cite{Suo2020} 及其他基于 DBSCAN 的研究，更多是将聚类作为数据清洗与主航迹提取步骤，而不是将聚类结果进一步用于训练分组。
+\cite{Pallotta2013} 通过轨迹模式发现进行异常检测与航线预测，但其任务目标与本文关注的多变量序列回归并不相同。
+总体而言，将轨迹聚类系统地用作训练分组，并在同一样本池上与公平全局基线进行单因素比较的研究仍然较少；特别是“分组收益是否依赖于模型类型和模型容量”的问题，
+尚缺乏跨模型、跨月份的系统实证分析。
+
+\section{现有研究的不足}
+
+基于上述综述，现有研究主要存在以下不足。第一，多数深度学习轨迹预测方法采取全局训练策略，忽视近岸水域航行模式的空间异质性。第二，少数“先聚类后预测”研究在比较设计上不够严格，
+通常没有在与分组设置完全相同的样本池上构造全局基线，因而难以真正隔离“分组与否”这一因素。第三，现有工作多报告单模型、单数据集结果，缺少对分组策略进行跨模型、跨月份的系统验证。
+第四，在轨迹聚类方面，多数研究采用 DBSCAN 家族方法，而将“LCSS 相似图 + 谱聚类”系统应用于全年 12 个独立月度数据的工作仍较少。
+
+\section{研究内容与研究目标}
+
+本文旨在基于 LA/LB 近岸海域 AIS 数据，构建“轨迹聚类—分组建模—公平基线对照”的改进框架，并系统检验分组训练对不同循环模型的影响。具体内容包括五个方面：
+（i）对 MarineCadastre 日级 AIS 原始数据进行点级清洗与轨迹重构，包括过滤、分段、插值、降采样和标准化，以形成规则时间步序列；
+（ii）基于 LCSS 距离和谱聚类实现轨迹模式识别，包含候选轨迹对预筛、LCSS 相似度计算、基于连通分量的簇数估计，以及最终谱聚类与规则分组映射；
+（iii）构建并训练四类分组序列预测模型（RNN、LSTM、GRU、Bi-LSTM），采用五折交叉验证与 Early Stopping；
+（iv）设计并实现 \texttt{global\_selected} 公平基线，在三组已选轨迹的去重并集上训练，与分组训练相比唯一区别仅为是否拆分方向组；
+（v）对 2024 年月度实验进行跨月比较分析，并以 3 月至 12 月稳定月份作为正文主证据，将月度结果聚合为样本量加权结果，进一步分析 grouped 与 global 的边界条件及其机制解释。
+
+\section{创新点}
+
+本文的主要创新可概括为：
+\begin{itemize}
+\item 提出一套基于 LCSS 相似图与谱聚类的轨迹模式识别流水线，并将其系统应用于 2024 年 AIS 数据；其中正文主结果以 3 月至 12 月稳定月份为证据主线。与多数基于 DBSCAN 的方法相比，投影坐标空间中的 LCSS 相似度配合谱分割，更适合处理轨迹的非线性曲线结构。
+\item 设计 \texttt{global\_selected} 公平基线实验框架。该基线在三组已选轨迹的去重并集上训练，使 grouped 与 global 共享完全相同的样本池，从而严格隔离“是否按方向分组训练”这一单因素，弥补了现有对照研究中的样本池不一致问题。
+\item 通过跨模型、跨月份的系统实验，揭示分组训练收益具有明显的模型依赖性：Bi-LSTM 最稳定地受益于分组训练，LSTM 更倾向于全局混合训练，GRU 与 RNN 处于两者之间。这一发现超越了“分组更好”或“全局更好”的二元结论，提供了更具解释力的结构性认识。
+\end{itemize}
+
+\section{技术路线与论文结构}
+
+本文的整体技术流水线为：\texttt{prepare-raw} $\to$ \texttt{build-trajectories} $\to$ \texttt{cluster-trajectories} $\to$ \texttt{export-cluster-review} $\to$ \texttt{train-models} $\to$ \texttt{evaluate-models}。
+其后续结构安排如下：第 \ref{chap:theory} 章介绍理论基础与总体方法框架；第 \ref{chap:data} 章说明 AIS 数据预处理与轨迹样本构建；第 \ref{chap:cluster} 章说明基于 LCSS 与谱聚类的轨迹模式识别；
+第 \ref{chap:model} 章给出分组序列预测模型及训练策略；第 \ref{chap:focus} 章报告重点月份实验结果；第 \ref{chap:annual} 章分析全年实验与 \texttt{global\_selected} 对比；第 \ref{chap:conclusion} 章总结全文并讨论未来工作。
+
+\chapter{理论基础与方法框架\label{chap:theory}}
+
+\section{AIS 数据机制与关键字段}
+
+AIS 是国际海事组织要求国际航行船舶安装的自动跟踪系统，通过船载 VHF 收发器广播静态信息和动态信息。静态信息包括 MMSI、船名、船型、船长和船宽等，
+在一次航行中基本不变；动态信息则更新频率更高，包括时间戳（\texttt{BaseDateTime}）、纬度、经度、SOG、COG 与航首向等。
+MarineCadastre/NOAA 数据还包含 \texttt{TransceiverClass} 字段，用于区分更新频率更高、信息更完整的 Class A 与主要面向小型或休闲船舶的 Class B \citep{Park2021,Capobianco2021}。
+
+本文聚焦四个动态字段：纬度、经度、COG 和 SOG。COG 表示船舶对地航迹方向与真北的夹角，取值范围为 $[0^\circ,360^\circ)$，其中 MarineCadastre 中的 $360^\circ$ 作为“不可用”哨兵值；
+SOG 表示船舶相对于地面的运动速度，单位为节。这四个字段共同构成本文序列模型的输入和输出维度。
+
+AIS 数据天然存在若干质量问题：广播间隔不规则，且随船舶种类和航行状态变化；纬度、经度和 COG 等字段可能缺失或异常，例如锚泊时 COG 常表现为 $360^\circ$；信号遮挡和设备故障还会引入时间间断。
+因此，在进入深度学习建模之前，必须经过系统的数据预处理，才能得到规则且可用于训练的时序样本。
+
+\section{轨迹数据的时空特征}
+
+船舶轨迹数据同时具有空间维度与时间维度。空间上，轨迹形态受航道布局、港口地形与交通分离制度影响；时间上，轨迹又编码了速度变化、转向、加减速等动态过程。
+因此，轨迹预测问题必须同时处理空间模式识别与时间依赖建模。在港口水域中，主要难点包括：
+（i）同一研究区域内共存多种运动模式，如进港、出港、锚地机动与近岸短程移动；
+（ii）单条轨迹内部存在非平稳性，船舶在不同时段可能处于不同运动阶段；
+（iii）原始 AIS 广播存在采样不规则与噪声。
+本文采用“先聚类分离模式、再插值与定步长降采样规整序列、最后按折标准化”这一技术路线，正是针对这些问题而设计。
+
+\section{轨迹构建与表示}
+
+从原始 AIS 点到训练序列的构建分为三个步骤：分段、插值与降采样。对于单个 MMSI 的点集，先按时间排序；当相邻点时间间隔超过 120\,s 时，
+就在该处引入分段点。此外，如果某个分段内部 COG 连续缺失长度超过阈值（10 步），且整体 COG 缺失比例超过 0.3，则进一步切分，以避免长时间缺失航向的片段进入后续建模。
+
+对每个分段再分别进行插值：纬度、经度和 SOG 在 1 秒时间步上使用三次样条插值；COG 则先转换为正弦和余弦分量，再分别插值后通过 $\mathrm{atan2}$ 重新合成，以避免角度环绕带来的伪跳变。
+随后以 120 秒步长进行降采样，得到最终轨迹表示。每条轨迹除了保存纬度、经度、COG 和 SOG 四个序列外，还额外保存 UTM 投影坐标（EPSG:32611）下的 $x$、$y$ 序列，
+这些投影坐标仅用于聚类阶段的距离计算。长度约束为：分段前至少 4 个原始点，降采样后至少 15 个时间步，以保证序列模型拥有足够上下文。
+
+\section{轨迹相似性度量}
+
+\subsection{动态时间规整（DTW）}
+
+动态时间规整（DTW）\citep{Sakoe1978} 通过动态规划计算两条序列之间的最小代价对齐，允许时间轴发生非线性形变。对于序列 $A=(a_1,\ldots,a_n)$ 与 $B=(b_1,\ldots,b_m)$，
+有
+\begin{equation}
+\mathrm{DTW}(A,B)=\min_W \sum_{(i,j)\in W} d(a_i,b_j),
+\end{equation}
+其中 $W$ 为满足边界、单调性与连续性约束的变形路径。DTW 的复杂度为 $O(nm)$，并且会强制所有点参与匹配，因此对异常点较敏感。
+
+\subsection{最长公共子序列（LCSS）}
+
+LCSS \citep{Vlachos2002} 只统计在空间阈值内可以匹配的点对，因此对噪声和缺失值更鲁棒。设空间阈值为 $\epsilon$，时间容忍窗口为 $\delta$，则
+\begin{equation}
+\mathrm{LCSS}_{\epsilon,\delta}(A_i,B_j)=
+\begin{cases}
+0, & i=0 \text{ or } j=0,\\
+\mathrm{LCSS}(A_{i-1},B_{j-1})+1, & |i-j|\le\delta \text{ and } d(a_i,b_j)\le\epsilon,\\
+\max\bigl(\mathrm{LCSS}(A_{i-1},B_j),\mathrm{LCSS}(A_i,B_{j-1})\bigr), & \text{otherwise},
+\end{cases}
+\end{equation}
+相应距离定义为
+\begin{equation}
+d_{\mathrm{LCSS}}(A,B)=1-\frac{\mathrm{LCSS}_{\epsilon,\delta}(A,B)}{\min(n,m)}\in[0,1].
+\end{equation}
+
+\subsection{本文采用 LCSS 的原因}
+
+本文选择 LCSS 主要基于三点考虑。第一，鲁棒性。未匹配点不会被强制计入距离，因此单个 AIS 广播故障不会主导整体距离，这比 DTW 更适合真实 AIS 数据。
+第二，对不等长序列的适应性。通过对最短序列长度归一化，LCSS 能够自然处理长度差异，无需预先对齐或截断。
+第三，参数可控。通过 $\epsilon$ 与 $\delta$ 可以直接调节匹配严格程度。
+本文在 UTM 投影坐标（EPSG:32611）空间中计算 LCSS，设定 $\epsilon=500$\,m，$\delta=60$ 步，即两个采样点若在 500 米内且时间索引相差不超过 60 步，则视为匹配。
+之后再通过高斯核将距离转换为相似度：
+\begin{equation}
+s(A,B)=\exp\!\left(-\frac{d_{\mathrm{LCSS}}(A,B)^2}{2\sigma^2}\right),
+\end{equation}
+其中 $\sigma=0.93$。所得相似度矩阵即为后续谱聚类的输入。
+
+\section{谱聚类与簇数估计}
+
+谱聚类 \citep{Luxburg2007} 将样本视为图节点、相似度视为边权，再通过图拉普拉斯矩阵的特征分解获得低维嵌入，并在该嵌入空间中执行 K-means 聚类。
+设相似度矩阵为 $S\in\mathbb{R}^{n\times n}$，度矩阵为 $D=\mathrm{diag}(\sum_j s_{ij})$，本文使用随机游走归一化拉普拉斯：
+\begin{equation}
+L_{rw}=I-D^{-1}S.
+\end{equation}
+然后取最小的 $k$ 个特征值所对应的特征向量构成嵌入，并在其上运行 K-means。
+
+簇数 $k$ 的估计采用基于连通分量的特征间隙启发式：首先将相似度矩阵在阈值 0.7 处二值化，再统计其中规模不小于 5（最小簇大小）的连通分量个数，将其作为 $k$ 值。
+直观上，如果数据中存在较清晰的聚类结构，则二值化图的连通结构就应能近似反映真实簇结构。
+
+在工程实现上，本文额外采用两项优化。第一，候选轨迹对预筛：只有同时满足起点网格匹配（2000\,m 网格）、终点网格匹配、航向扇区匹配（8 扇区，允许距离 $\le 1$）以及轨迹长度比在 $[0.5,2.0]$ 内的轨迹对，才进入 LCSS 计算。
+第二，核心连通分量视图：谱聚类仅在规模达到最小簇大小的连通分量上运行，其余小分量和孤立点一律记为离群点。
+
+\section{循环神经网络模型}
+
+\subsection{RNN}
+
+标准 RNN 通过递归隐状态实现时序建模，其更新形式可写为 $h_t=\tanh(W_{xh}x_t+W_{hh}h_{t-1}+b_h)$，预测输出为 $\hat y_t=W_{hy}h_t+b_y$。
+由于存在梯度消失问题，它在本文中作为四模型链中的最低容量基线。
+
+\subsection{LSTM}
+
+LSTM \citep{Hochreiter1997} 通过遗忘门 $f_t$、输入门 $i_t$、输出门 $o_t$ 与记忆单元 $c_t$ 改善长程依赖建模能力：
+\begin{align}
+f_t &= \sigma(W_f[h_{t-1},x_t]+b_f), \quad i_t = \sigma(W_i[h_{t-1},x_t]+b_i),\\
+\tilde{c}_t &= \tanh(W_c[h_{t-1},x_t]+b_c), \quad c_t = f_t\odot c_{t-1}+i_t\odot \tilde{c}_t,\\
+o_t &= \sigma(W_o[h_{t-1},x_t]+b_o), \quad h_t = o_t\odot \tanh(c_t).
+\end{align}
+门控结构使模型能够选择性保留与遗忘信息，从而支持长程依赖建模。
+
+\subsection{GRU}
+
+GRU \citep{Suo2020} 将遗忘门和输入门合并为更新门，并引入重置门：
+\begin{align}
+z_t &= \sigma(W_z[h_{t-1},x_t]),\quad r_t = \sigma(W_r[h_{t-1},x_t]),\\
+\tilde h_t &= \tanh(W_h[r_t\odot h_{t-1},x_t]),\quad h_t = (1-z_t)\odot h_{t-1}+z_t\odot \tilde h_t.
+\end{align}
+GRU 的参数量少于 LSTM，在本文中作为中等容量基线。
+
+\subsection{Bi-LSTM}
+
+Bi-LSTM 由前向与后向两个 LSTM 组成，并在每个时间步拼接其隐状态：
+\begin{equation}
+h_t=[\overrightarrow{h}_t;\overleftarrow{h}_t],\quad \hat y_t=W_{hy}h_t+b_y.
+\end{equation}
+双向上下文通常会带来优于单向 LSTM 的表现 \citep{Park2021,Sorensen2022,Bao2022}。本文中四类模型均封装在统一的 \texttt{SequenceRegressor} 框架中：输入维度为 4，隐藏层维度为 200，单层结构，并通过线性头映射回 4 维输出（纬度、经度、COG、SOG）。
+
+\section{分组建模与 \texttt{global\_selected} 公平基线}
+\label{sec:fairbaseline}
+
+本文的核心设计是利用聚类结果组织训练数据，并通过一个公平基线验证分组策略。具体定义两种设置。
+
+在 \textbf{grouped training} 中，先对聚类结果进行一致性检查，再通过 \texttt{group\_mapping} 将轨迹簇映射到三个方向组 \texttt{group\_a}、\texttt{group\_b}、\texttt{group\_c}，每个方向组代表一种相对同质的航行模式。
+随后在每个方向组内单独训练一个预测模型，最终通过按样本量加权聚合得到 grouped 整体性能。
+
+在 \textbf{\texttt{global\_selected} training} 中，将进入这三个方向组的全部轨迹求去重并集，在这一完全相同的样本池上训练单个全局模型。其关键在于：\emph{该样本池与 grouped training 使用的三组样本并集完全一致，唯一区别仅在于训练时是否按方向组拆分。}
+这保证了严格的单因素比较。
+
+需要强调的是，\texttt{global\_selected} 并不是“对所有轨迹训练的全局基线”：它不包含未进入任何方向组的非离群簇，也不包含离群轨迹。
+因此，本文真正回答的问题是“在同一批已选主流轨迹构成的样本池上，分组训练是否优于全局训练”，而不是“在全部可用轨迹上，全局模型是否优于分组模型”。
+这一边界必须明确，否则容易误解实验结论。
+
+\section{评价指标与实验原则}
+
+本文的主要评价指标为 \textbf{位置 RMSE}（米），其通过 haversine 公式将经纬度预测误差转换为地表距离：
+\begin{equation}
+\mathrm{Position\,RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}d_{\mathrm{hav}}(\hat{lat}_i,\hat{lon}_i,lat_i,lon_i)^2}.
+\end{equation}
+另外还报告 COG RMSE（度）和 SOG RMSE（节）。其中 COG RMSE 使用圆周差值处理航向环绕问题；SOG RMSE 则采用标准欧氏 RMSE。
+同时，本文还引入 \emph{归一化 RMSE 均值}：每个维度的误差都除以同组下 \texttt{offline LSTM} 的对应值，因此每组 \texttt{offline LSTM} 的归一化均值恒为 1.0。
+
+实验原则如下：实验按月组织；每个月内部采用共享随机种子的 5 折交叉验证；训练阶段使用 Early Stopping 监控验证损失；并以 \emph{offline} 协议（即 5 折验证集上的评估）作为主结果。
+更重要的是，grouped 与 \texttt{global\_selected} 在每个月内都使用相同的样本池，以确保比较公平。
+
+\chapter{AIS 数据预处理与轨迹样本构建\label{chap:data}}
+
+\section{研究区域与数据来源}
+
+San Pedro Bay 是北美西海岸最繁忙的港口集群之一，长期位居全球主要集装箱吞吐港口之列。该海湾内进出港航道、锚地和引航区彼此交错，形成方向丰富且结构复杂的船舶交通流，
+是检验“先聚类后分组”策略的理想场景。本文采用的地理边界框为纬度 $33.60^\circ$--$33.95^\circ$\,N、经度 $118.4^\circ$--$118.0^\circ$\,W，覆盖洛杉矶港和长滩港主要航道入口、锚地与近岸水域，同时排除过于远离港区的外海段。
+数据来源为 MarineCadastre（NOAA/BOEM）公开 AIS 日级压缩包，文件格式为 \texttt{AIS\_YYYY\_MM\_DD.zip}，时间范围自 2024 年 1 月 1 日至 2024 年 12 月 31 日（闰年，共 366 天）。
+
+\section{原始数据结构与质量问题}
+
+每条记录对应一个 AIS 广播事件。常见质量问题包括：纬度、经度或 SOG 缺失；COG 使用哨兵值 $360^\circ$ 表示不可用（在锚泊或极低速时尤为常见）；广播频率不规则（Class A 船舶航行时通常每 2--10 秒广播一次，而锚泊时可能约每 3 分钟广播一次）；以及 \texttt{VesselType} 偶发缺失。
+初步统计表明，每个月落入边界框的原始点数从数十万到数百万不等；在完成船型和发射器类型过滤后，点数会明显下降；进一步经过轨迹分段和长度过滤后，有效轨迹数通常收敛到每月约 2200--2900 条。
+
+\section{点级清洗与过滤}
+
+\subsection{异常点移除}
+
+首先对纬度、经度、SOG 和 COG 做类型转换，确保为浮点数。凡缺失 MMSI、时间戳、纬度或经度这些最基本轨迹构建字段的记录一律删除。仅保留位于边界框内部的广播点。
+
+\subsection{缺失值处理}
+
+将 COG 哨兵值 $360.0^\circ$ 重写为 NaN。SOG 等于 0 的记录被视为静止观测，而不是正常航行点；是否在轨迹中保留，需要结合后续分段上下文判断。Heading 字段虽被保留，但不参与预测目标。
+
+\subsection{重复点处理}
+
+极短时间间隔内内容几乎相同的多次广播，会在分段阶段自然吸收：零时间差或近零时间差本身不会触发分段，随后插值和降采样又会进一步平滑这类重复观测，因此无需额外复杂去重规则。
+
+\subsection{船型过滤}
+
+船舶过滤的第一层是发射器类型，只保留 \texttt{TransceiverClass = A} 记录。第二层采用船型白名单，仅保留 60--89 范围内的船型编码（货船、油轮、LNG 船等）。理论上可通过 \texttt{mmsi\_vessel\_type.parquet} 对缺失的 \texttt{VesselType} 进行回填，但根据全年 12 个月运行日志，本次年度实验实际上并未启用该回填流程，缺失船型的记录直接被删除。
+
+\section{轨迹分段与重构}
+
+完成点级清洗后，按 MMSI 与时间排序进入分段阶段：当相邻两个点时间间隔超过 120\,s 时，立即在该处切分为两个片段。此外，若某个片段内部连续 COG 缺失长度超过 \texttt{max\_consecutive\_cog\_nan}（$=10$），且整体 COG 缺失比例超过 \texttt{cog\_nan\_ratio\_threshold}（$=0.3$），则进一步切分该片段。
+每个片段之后独立插值：纬度、经度和 SOG 使用 1 秒步长三次样条插值，COG 则采用正弦/余弦分解与 $\mathrm{atan2}$ 重组来处理角度环绕。最终再以 120 秒步长降采样，生成训练使用的轨迹单位。
+
+\section{插值、重采样与长度约束}
+
+降采样之后，每条轨迹成为变长多变量时间序列。本文施加两条长度约束：分段前至少包含 4 个原始点；降采样后至少包含 15 个时间步。每条轨迹保存的字段包括 \texttt{lat\_seq}、\texttt{lon\_seq}、\texttt{cog\_seq}、\texttt{sog\_seq} 以及 UTM 投影坐标 \texttt{x\_seq}、\texttt{y\_seq}。
+其中投影坐标只在聚类阶段参与空间距离计算，预测模型本身只使用纬度、经度、COG 与 SOG 作为输入。
+
+\section{输入特征与标准化}
+
+在时间步 $t$，输入向量定义为 $x_t=[lat_t,lon_t,cog_t,sog_t]$，目标向量定义为 $\hat y_{t+1}=[\hat{lat}_{t+1},\hat{lon}_{t+1},\hat{cog}_{t+1},\hat{sog}_{t+1}]$。
+训练时实际使用的是从第 1 步到第 $T-1$ 步的输入，与从第 2 步到第 $T$ 步的目标构成单步偏移配对。
+标准化按训练折统计量进行：对于每个折，先在训练划分上计算四维均值 $\mu$ 和标准差 $\sigma$，再将训练集与验证集统一按 $\tilde x_t=(x_t-\mu)/\sigma$ 做 z-score 标准化；若某一维方差为 0，则将对应的 $\sigma$ 替换为 1。
+各折对应的缩放参数会连同模型一起保存为 \texttt{scaler.json}，以保证评估阶段使用与训练阶段完全一致的变换。
+
+\section{月度数据集构建}
+
+每个月被视为一个独立实验单元。月度流水线先执行 \texttt{prepare-raw}，再执行 \texttt{build-trajectories}。根据聚类元数据，2024 年各月总轨迹数位于 2238 至 2924 之间，每月离群轨迹数位于 240 至 387 之间。在完成聚类和分组映射后，各月进入训练的已选轨迹数（即 \texttt{global\_selected} 样本量）位于 1798 至 2626 之间，全年累计约 24\,839 条。由于 12 个月都使用相同配置参数，因此各月结果具有可比性；但后文正式性能比较仍以 3 月至 12 月稳定月份为主证据链。
+
+\section{本章小结}
+
+本章详细说明了数据预处理与样本构建流程。以 MarineCadastre 日级 AIS 文件为起点，经过地理过滤、船型与发射器类型过滤、COG 哨兵值处理、时间分段、样条插值、定步长降采样及 z-score 标准化，最终形成规则的四维时间步序列。
+2024 年全年共构建轨迹约 30\,504 条，其中约 24\,839 条在聚类和分组映射后进入训练。正是月度处理流水线的一致性，保证了后续跨月份比较具有意义。
+
+\chapter{基于 LCSS 与谱聚类的轨迹模式识别\label{chap:cluster}}
+
+\section{总体思路}
+
+聚类流水线包含四个阶段：候选轨迹对预筛、LCSS 相似度矩阵构建、相似图上的谱聚类，以及规则映射为方向组。
+这一设计直接对应 San Pedro Bay 交通流的空间结构：进港、出港、南向、北向及近岸短程机动流在起点/终点分布和主导航向上存在明显差异。
+若将这些轨迹全部混合到同一训练池，预测器必须同时拟合多个运动机制，可能损害精度；而聚类则有助于将这些模式分离，为每一组提供更“纯净”的学习信号。
+与多数基于 DBSCAN 的工作不同，本文使用 LCSS 捕捉整条轨迹曲线的形状相似性，再用谱聚类在相似图上识别非凸形簇结构 \citep{Park2021,Luxburg2007}。
+
+\section{相似度矩阵构建与参数选择}
+
+对 $n$ 条平均长度为 $L$ 的轨迹直接进行两两 LCSS 计算，复杂度约为 $O(n^2L^2)$，代价很高。因此本文首先引入候选轨迹对预筛机制：
+一对轨迹只有同时满足以下四个条件，才会进入 LCSS 计算：起点网格匹配（2000\,m 网格）、终点网格匹配、航向扇区匹配（8 个扇区，允许距离 $\le 1$）以及长度比位于 $[0.5,2.0]$ 区间。
+根据全年 12 个月元数据，候选轨迹对数量从 36\,418（6 月）到 53\,806（11 月）不等，相比于全部两两组合（例如 $n\approx 2500$ 时约有 $\binom{n}{2}\approx 3.1\times 10^6$ 对）降低了约两个数量级。
+
+通过预筛的轨迹对再计算 LCSS 距离，并经高斯核转换为相似度。当前归档配置中参数固定为：$\epsilon=500$\,m、$\delta=60$ 步、$\sigma=0.93$、相似度二值化阈值 0.7、最小簇大小 5。
+虽然配置文件中保留了参数搜索框架（\texttt{epsilon\_grid\_meters}、\texttt{delta\_grid\_steps}、\texttt{sigma\_grid}），但当前每个参数网格实际上只有一个值，因此每月参数搜索日志只对应一条记录。
+也就是说，本文结果应理解为“在固定参数下的正式聚类结果”，而非“在大范围参数搜索后选出的最优结果”。
+
+\section[谱聚类流程与 k 值估计]{谱聚类流程与 $k$ 值估计}
+
+第 1 步是 \emph{核心连通分量提取}：将相似度矩阵在 0.7 阈值处二值化，计算连通分量，并保留规模不小于 5 的分量作为核心分量，其余全部标记为离群点。
+第 2 步是 \emph{$k$ 值估计}：以核心连通分量的个数作为簇数。2024 年各月估计得到的 $k$ 值在 16 到 28 之间波动，反映出不同月份交通流复杂度的差异。
+第 3 步是 \emph{谱聚类}：在核心分量子矩阵上计算归一化拉普拉斯 $L_{rw}$，取最小的 $k$ 个特征向量并对行归一化，然后运行 K-means（20 次随机初始化）分配标签。
+第 4 步是 \emph{离群重标记}：规模小于最小簇大小的簇重新映射为离群点，其余簇标签则从 0 开始重新连续编号。
+
+在工程实现中，特征分解优先使用 ARPACK 稀疏求解器（\texttt{scipy.sparse.linalg.eigsh}）；当问题规模较小（$\le 3000$）或稀疏求解失败时，则回退到稠密求解器 \texttt{scipy.linalg.eigh}。
+谱嵌入结果和最终聚类标签都会持久化保存，供后续分析使用。
+
+\section{审查结果导出}
+
+\texttt{export-cluster-review} 命令会导出四类结果核验与分组配置文件：
+\texttt{cluster\_summary.csv}（各簇的规模、平均时间步数和平均原始点数）、\texttt{cluster\_map.png}（不同颜色标示各簇的地理分布图）、\texttt{representative\_tracks.png}（每簇最多五条代表轨迹，用于检查形状一致性），以及 \texttt{group\_mapping.yaml}（用于填写簇 ID 到方向组映射关系的模板）。
+该配置驱动设计能够将聚类结果稳定映射到方向组，并保持跨月份实验口径一致。本文在正式结果章节中不再展开 1 月和 2 月的重分组史，而仅保留一个方法学提醒：方向组映射质量会直接影响后续 grouped 训练效果，因此需要优先依赖代表性成功月份中的稳定映射来建立主结论。
+
+\section{聚类结果的可视化分析}
+
+\subsection{簇地图分析}
+
+2024 年 6 月是一个较有代表性的例子：该月共有 23 个非离群簇，总轨迹数 2437 条，其中离群点 321 条。聚类地图显示出明确的方向性组织：
+若干较大簇集中在西南—东北走向的进出港主航道附近；第二批簇主要分布在北侧和西侧近岸区域，对应短程或局部机动模式；第三批簇位于锚地附近，反映等待或调度型运动。
+交通量较大的月份（如 3 月和 7 月）通常形成更多簇，而相对清淡月份（如 5 月和 10 月）簇数较少。
+
+图 \ref{fig:cn-jun-cluster-map} 展示了 2024 年 6 月 review 阶段生成的原始簇地图。图中不同颜色对应不同 \texttt{cluster\_id}，浅灰色轨迹表示离群样本。该图最重要的作用不是直接支撑训练结果，而是帮助研究者在进入 \texttt{group\_mapping.yaml} 编制之前，先判断簇在地理空间上是否具有清晰边界、哪些簇属于主航道交通流、哪些簇更接近锚地或港内机动流。后续 grouped 训练的质量，在很大程度上取决于这一可视化审查环节是否把空间上相互冲突的模式区分开来。
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/review/jun2024_cluster_map.png}
+\caption{2024 年 6 月轨迹聚类空间分布图（原始 review 输出）}
+\label{fig:cn-jun-cluster-map}
+\end{figure}
+
+\subsection{代表轨迹分析}
+
+代表轨迹图用于检查簇内形状一致性。理想的簇应在起点、终点、主导航向以及整体曲线形态上保持高度一致。
+从 2024 年各月结果看，多数簇内部都较为一致；少数边缘簇会混入不同方向轨迹，这些簇要么被映射到其主导方向组，要么在后续重新分组时作进一步修正。
+
+与簇地图相比，代表轨迹图更适合观察“簇内是否真的纯净”。图 \ref{fig:cn-jun-representatives} 将 2024 年 6 月各非离群簇分别拆到子图中，每个子图展示该簇最多 5 条代表轨迹。若子图内部的起终点分布、主方向和整体曲率都较为一致，则说明该簇适合直接用于 grouped 训练；若同一子图中出现明显相反方向或形态差异很大的轨迹，则意味着该簇需要谨慎映射，甚至应该被排除出训练样本池。
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/review/jun2024_representative_tracks.png}
+\caption{2024 年 6 月各非离群簇的代表轨迹图（原始 review 输出）}
+\label{fig:cn-jun-representatives}
+\end{figure}
+
+\section{方向组映射}
+
+完成聚类结果核验后，非离群簇被映射到三个方向组——通常可以大体理解为：\texttt{group\_a} 表示近岸局部机动流，\texttt{group\_b} 表示长距离南向/出港流，\texttt{group\_c} 表示长距离北向/进港流。
+但需要注意的是，具体映射关系由每个月的聚类结果决定，并不存在跨月份固定不变的“簇号—方向组”对应关系。
+
+以 2024 年 6 月为例，映射结果为：\texttt{group\_a}$=\{1,6,8,9\}$（527 条轨迹）、\texttt{group\_b}$=\{2,3,7,10\}$（508 条）、\texttt{group\_c}$=\{0,4,5,11\}$（975 条）；其并集（即 \texttt{global\_selected}）共有 2010 条轨迹。
+需要指出的是，映射不要求覆盖所有非离群簇：一些规模过小、方向含糊或形态不规则的簇可以被明确留出，不参与 grouped 训练，也不参与 \texttt{global\_selected} 训练。这一边界与第 \ref{sec:fairbaseline} 节中的实验定义保持一致。
+
+\section{映射质量控制说明}
+
+本文在早期试运行中曾对 1 月和 2 月的 \texttt{group\_mapping.yaml} 做过修订，用于检查“错误映射是否会扭曲 grouped 结论”。这两个月因此被视为映射质量排查样本，而不是正文主结论的核心证据来源。
+正式论证中，本文仅保留这一方法学启示：如果簇地图和代表轨迹图显示某些簇内部方向不一致、或多个主方向被错误混入同一组，那么应优先回到 review 阶段修正映射，而不是直接将异常月结果上升为年度结论。
+
+\section{年度总体特征总结}
+
+纵观正式用于主结果分析的 2024 年 3 月至 12 月，聚类结果呈现出若干稳定规律。其一，估计得到的 $k$ 值持续位于 $[16,27]$ 区间，表明该海湾长期存在多模式交通流结构。
+其二，离群轨迹比例通常保持在 10\%--15\% 之间，说明大部分轨迹都可以被吸收到某种主模式中。其三，已选轨迹总量从 12 月的 1798 到 3 月的 2180 不等，体现出明显的月度交通波动。
+其四，各组样本量一般并不平衡：通常有一个组（多为 \texttt{group\_c}）占已选轨迹的 40\%--55\%，其余两组各占 20\%--30\%。这是一种自然形成的不平衡，不应人为强求均衡。
+
+\section{本章小结}
+
+本章完整介绍了“LCSS + 谱聚类”的轨迹模式识别流水线，解释了候选对预筛与核心连通分量等使月度数据计算可行的工程技巧，并说明了规则化方向组映射在 grouped 策略中的关键作用。
+对正文主线而言，最重要的不是个别异常月，而是 3 月至 12 月这些稳定月份中持续出现的空间分离结构、代表轨迹一致性与可解释的三组映射，它们共同构成了后续 grouped 训练的主要证据基础。
+
+\chapter{分组序列预测模型构建\label{chap:model}}
+
+\section{问题与目标}
+
+给定一段预处理并标准化后的历史 AIS 序列 $X=(x_1,\ldots,x_T)$，其中 $x_t=[lat_t,lon_t,cog_t,sog_t]$，本文任务是预测下一时间步的四维状态 $\hat x_{t+1}$。
+训练目标是最小化掩码 MSE 损失：
+\begin{equation}
+\mathcal{L}=\frac{\sum_{i,t} m_{i,t}\|\hat x_{i,t+1}-x_{i,t+1}\|^2}{\sum_{i,t}m_{i,t}},
+\end{equation}
+其中 $m_{i,t}=1$ 表示有效时间步，$m_{i,t}=0$ 表示因补齐而产生的填充位置。对于一个 mini-batch 中的变长序列，先用 0 填充到该 batch 的最长长度，再通过掩码确保填充部分不对损失产生贡献。
+
+\section{输入输出设计}
+
+输入与输出均为四维变量。纬度与经度描述位置，是位置 RMSE 的直接来源；COG 描述方向；SOG 描述速度大小。
+本文没有额外引入时间戳、船型或其他静态/外部特征，主要出于两点考虑：
+（i）本文的核心问题是“grouped 与 global 的比较”，保持输入特征完全一致有助于隔离训练策略因素；
+（ii）在当前预测时域下，四个动态字段已经足以提供单步预测所需的基本运动学信息。
+
+\section{四模型链与两种训练设置}
+
+本文按模型容量由低到高构建四模型链：RNN（无门控）、GRU（更新门和重置门）、LSTM（遗忘门、输入门、输出门与记忆单元）以及 Bi-LSTM（双向 LSTM）。
+四者共享统一的 \texttt{SequenceRegressor} 封装：输入维度 4、隐藏层 200、单层网络、线性头输出 4 维结果。
+对每一种模型都运行两种设置：grouped（在各方向组内分别训练）与 \texttt{global\_selected}（在三组已选轨迹去重并集上训练单个模型）。
+因此，每个月共有 $4\times 2=8$ 组“模型—设置”组合，每组再在 5 折交叉验证下运行。
+
+\section{各模型说明}
+
+\textbf{RNN。} 使用单层 $\tanh$ \texttt{nn.RNN}，隐藏维度 200，并通过线性层映射到四维输出。在 GRU/RNN 重新实验配置中，RNN 的 \texttt{early\_stopping\_min\_epochs}$=100$，学习率衰减也在 100 轮后发生，而非 LSTM/Bi-LSTM 的 120 轮，这是因为 RNN 的收敛形态与门控模型明显不同。
+
+\textbf{LSTM。} 使用单层 \texttt{nn.LSTM}，设置 \texttt{batch\_first=True}，隐藏维度 200。LSTM 是本项目最早完成的主线模型之一，其月度结果也是后续比较的重要锚点。
+其 \texttt{early\_stopping\_min\_epochs} 设为 120，并与学习率衰减轮次保持一致。实际运行中，global LSTM 往往在约 120 轮附近就提前停止，说明在衰减前后模型已基本收敛。
+
+\textbf{GRU。} 使用单层 \texttt{nn.GRU}，隐藏维度 200。作为中等容量基线，它用于检验分组收益是否会随着模型复杂度单调变化。GRU 的早停配置为 \texttt{min\_epochs}$=60$、\texttt{lr\_after\_epoch}$=60$，\texttt{batch\_size}$=32$，这体现了 GRU/RNN 重新实验阶段对训练参数的独立调整。
+
+\textbf{Bi-LSTM。} 使用单层双向 \texttt{nn.LSTM}，每个方向隐藏维度 200，拼接后输出维度为 400，再通过线性层映射回 4 维。Bi-LSTM 是四者中容量最大的模型，也是全文范围内精度最好的模型。
+其平均早停轮次通常位于 $[123,143]$，高于 LSTM；在 \texttt{global\_selected} 模式下，最优轮次通常位于 $[98,127]$，而 global LSTM 常常仅在 $[26,67]$ 轮达到最优，说明 Bi-LSTM 需要更长训练轨迹，但也能收敛到更低损失。
+
+\section{\texttt{global\_selected} 的实现与公平控制}
+
+当配置开关 \texttt{global\_baseline\_enabled} 为真时，训练驱动程序首先读取 \texttt{group\_mapping}，构造三个方向组，再调用 \texttt{\_maybe\_add\_global\_baseline\_group}，
+遍历所有已选轨迹、按轨迹 ID 去重，并向训练队列追加一个名为“global”的额外组。为了避免在 global 重跑时污染原有 grouped 结果，对于正式稳定实验，\texttt{skip\_existing\_folds} 被设为 \texttt{true}，这意味着已有的 group 折结果会被跳过，仅新增 global 组；只有早期映射质量诊断阶段的两次试运行会从头重训全部折。运行日志显示前一种情况每月会出现 30 次“skipping existing”计数（3 个组 $\times$ 2 个模型 $\times$ 5 折），说明 grouped 结果得到完整保留。
+
+\section{训练策略}
+
+\subsection{五折交叉验证}
+
+对每个训练组（\texttt{group\_a}、\texttt{group\_b}、\texttt{group\_c} 以及 global），均通过 \texttt{sklearn.model\_selection.KFold} 划分为 5 个互斥折，设置 \texttt{shuffle=True}，共享随机种子 \texttt{random\_seed=20260404}，从而保证在给定组内，不同模型与不同设置之间使用完全一致的数据划分。
+
+\subsection{Early Stopping}
+
+每个 epoch 结束后监控验证损失。若验证损失下降幅度小于 \texttt{early\_stopping\_min\_delta}$=0.0001$，则非改进计数器加 1；否则计数器清零并更新最佳状态。
+当非改进计数达到 \texttt{early\_stopping\_patience}$=20$，且当前 epoch 已超过 \texttt{early\_stopping\_min\_epochs} 时，训练停止，并将参数回滚到最佳 epoch。
+从经验上看，LSTM 多在 $[120,144]$ 停止，Bi-LSTM 多在 $[123,163]$ 停止，GRU 多在 $[60,100]$ 停止，RNN 多在 $[100,140]$ 停止，这与各自收敛特性一致。
+
+\subsection{批大小、学习率与优化器}
+
+LSTM/Bi-LSTM 使用 \texttt{batch\_size}$=96$；GRU/RNN 使用 32。最大训练轮次为 300。初始学习率为 $0.005$，在模型对应的衰减轮次后乘以 $0.2$（LSTM/Bi-LSTM 为 120，GRU 为 60，RNN 为 100）。
+优化器为 Adam（$\beta_1=0.9,\beta_2=0.999,\epsilon=10^{-8}$，权重衰减为 0），梯度裁剪阈值为 1.0。
+
+\subsection{命名空间输出与结果合并}
+
+GRU 与 RNN 的重新实验曾从两个终端并发启动，并按月顺序串行推进。为避免两个进程同时写入同一个月目录根部的 \texttt{training\_manifest.json}、\texttt{evaluation\_summary.csv} 和 \texttt{trajectory\_metrics.csv}，本文引入了 \texttt{output\_namespace} 机制。
+其中 GRU 写入 \texttt{training/\_namespaced/gru\_baseline/}，RNN 写入 \texttt{training/\_namespaced/rnn\_baseline/}；当两个命名空间都完成后，再通过 \texttt{merge\_training\_namespaces.py} 将其合并回根目录。
+合并后的根目录文件即为四模型统一结果的唯一正式口径。
+
+\section{环境与输出布局}
+
+软件环境为 Python $\ge 3.12$，配合 PyTorch（Apple Silicon MPS 后端）、scikit-learn $\ge 1.5$、NumPy、pandas、SciPy 和 pyproj。硬件为 Apple Silicon M4（CPU）与 32\,GB 内存；训练设备由 \texttt{config.py} 中的 \texttt{device} 字段控制，在 \texttt{auto} 模式下默认使用 MPS。
+每个月的输出目录包含三层结构：\texttt{clustering/} 用于保存聚类参数、元数据与标签；\texttt{review/} 用于保存可视化文件、摘要表与 \texttt{group\_mapping}；\texttt{training/} 用于保存训练清单、评估汇总、逐轨迹误差文件以及各组各模型的折目录（其中包含 \texttt{model.pt}、\texttt{scaler.json}、\texttt{split.json} 与 \texttt{history.csv}）。
+
+\section{本章小结}
+
+本章给出了 grouped 预测系统的完整设计：四类循环模型在统一的 \texttt{SequenceRegressor} 框架下运行，分别在 grouped 与 \texttt{global\_selected} 两种设置中训练，配合五折交叉验证、Early Stopping 以及严格的单因素样本池控制。
+GRU/RNN 重新实验中的命名空间写出与事件式回合并机制，使得原有 LSTM/Bi-LSTM 结果在不受破坏的前提下扩展为完整四模型链比较。
+
+\chapter{重点月份实验结果分析\label{chap:focus}}
+
+\section{月份选择与实验设置}
+
+本文选择 2024 年 6 月作为重点月份。该月并不是 grouped Bi-LSTM 优势最大的月份，但它是全年中最适合展示“从 review 到训练再到评估”整条证据链的月份之一：数据规模居中（总轨迹数 2437，已选轨迹 2010），聚类规模适中（23 个非离群簇），簇地图、代表轨迹图、簇规模图与 loss 曲线都具有较高可读性。
+换言之，6 月在本文中的角色是“完整流程案例月”；而 grouped Bi-LSTM 的最强成功证据，则在第 \ref{chap:annual} 章中由 4 月与 5 月补强说明。
+训练设置与全年实验保持一致，但会随模型而变化：四类模型均采用 5 折交叉验证和最大 300 轮；LSTM/Bi-LSTM 使用批大小 96，GRU/RNN 使用 32；初始学习率均为 $0.005$，并在模型对应的衰减轮次后乘以 0.2；Early Stopping 的耐心值均为 20、最小改进均为 $10^{-4}$，其中 LSTM/Bi-LSTM 的最小训练轮次为 120，GRU 为 60，RNN 为 100。
+
+\section{聚类与分组结果}
+
+6 月元数据显示：总轨迹数 2437，候选轨迹对 36\,418，对应估计簇数 $k=23$，离群轨迹 321。
+各簇规模呈现典型长尾分布：少数簇包含数百条轨迹，多数簇只包含数十条。经过规则映射后，得到
+\texttt{group\_a}$=\{1,6,8,9\}$（527 条，近岸局部流）、\texttt{group\_b}$=\{2,3,7,10\}$（508 条，长距离出港流）、\texttt{group\_c}$=\{0,4,5,11\}$（975 条，长距离进港与主航道流）。
+三组并集（\texttt{global\_selected}）共 2010 条轨迹，其中 \texttt{group\_c} 约占 48.5\%，反映出该月进港方向的占优地位。
+
+为了更直观地说明 review 阶段对后续 grouped 训练的支撑作用，图 \ref{fig:cn-jun-cluster-sizes} 给出了 2024 年 6 月的簇规模条形图。该图揭示出明显的长尾结构：极少数主簇承载了大部分交通流，而不少小簇仅对应边缘轨迹或较少见机动模式。映射规则并不要求覆盖所有非离群簇，因此簇规模图也为“哪些簇值得纳入训练样本池”提供了直接参考。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/paper/jun2024_cluster_sizes.png}
+\caption{2024 年 6 月簇规模条形图}
+\label{fig:cn-jun-cluster-sizes}
+\end{figure}
+
+\section{各模型在 grouped 下的结果}
+
+在 grouped 训练设置下，2024 年 6 月的 offline 位置 RMSE 如下：
+\begin{itemize}
+\item \texttt{group\_a}：LSTM 332.872\,m，Bi-LSTM 186.229\,m，GRU 307.558\,m，RNN 379.271\,m；
+\item \texttt{group\_b}：LSTM 492.627\,m，Bi-LSTM 157.200\,m，GRU 442.007\,m，RNN 450.395\,m；
+\item \texttt{group\_c}：LSTM 384.714\,m，Bi-LSTM 260.350\,m，GRU 360.922\,m，RNN 450.365\,m。
+\end{itemize}
+结果中最显著的两个特征是：第一，Bi-LSTM 在每个方向组内都明显优于其他三类模型，优势幅度约为 44\%--68\%，说明其在 grouped 条件下的精度优势具有高度一致性。
+第二，不同方向组之间误差差异较大：例如 \texttt{group\_b} 的 LSTM RMSE（492.627\,m）显著高于 \texttt{group\_a}（332.872\,m），而 \texttt{group\_b} 的 Bi-LSTM 却是三个组中最好的（157.200\,m），这说明 Bi-LSTM 的双向读取特别善于利用长距离出港轨迹内部较强的方向一致性。
+
+\section{模型比较与 grouped-vs-global 关系}
+
+按样本量加权后，6 月 grouped 与 \texttt{global\_selected} 的比较如下：
+\begin{itemize}
+\item LSTM：grouped 为 398.395\,m，global 为 424.650\,m，即 \emph{grouped 更优}（优势 6.18\%）；
+\item Bi-LSTM：grouped 为 214.847\,m，global 为 208.141\,m，即 \emph{global 略优}（约 3.22\%）；
+\item GRU：grouped 为 367.424\,m，global 为 396.186\,m，即 \emph{grouped 更优}（优势 7.26\%）；
+\item RNN：grouped 为 431.732\,m，global 为 542.615\,m，即 \emph{grouped 更优}（优势 20.43\%）。
+\end{itemize}
+因此，6 月最值得强调的不是“谁在所有模型上都赢”，而是它非常清楚地暴露了 grouped/global 关系具有强烈模型依赖性：同一批轨迹、同一套分组、同一个月份中，Bi-LSTM 与 LSTM/GRU/RNN 可以出现不同偏好。这种“同月不同模型不同答案”的现象，正是本文后续年度结论的缩影。
+
+\section{逐轨迹误差分布}
+
+逐轨迹误差文件 \texttt{trajectory\_metrics.csv} 为每条验证轨迹记录了 \texttt{position\_rmse\_m}、\texttt{cog\_rmse\_deg} 与 \texttt{sog\_rmse\_knots}。
+从位置 RMSE 分布看，整体呈明显右偏长尾：大多数轨迹聚集在中位数附近，但少数轨迹误差远高于均值。出现长尾误差的轨迹通常具有一个或多个共同特征：
+轨迹长度较短（接近 15 步下限，因此历史上下文不足）；存在急转弯或强减速，这些运动超出了常见训练模式；或者位于方向组边界附近，天然具有跨组模糊性。
+
+分组训练对尾部误差的影响本身也具有模型依赖性。对于 Bi-LSTM，grouped 通常会收缩长尾，因为模型不再需要在不同方向模式之间分散注意力；
+而对于 LSTM，global 训练有时反而会使长尾更薄，这与“LSTM 更能从更大的混合样本池中受益”的观察一致，尽管这种收益伴随着一定程度的模式模糊。
+
+图 \ref{fig:cn-position-boxplot} 展示了全年各月在位置 RMSE 上的 grouped 与 global 分布对比；图 \ref{fig:cn-cog-boxplot} 与图 \ref{fig:cn-sog-boxplot} 则分别给出 COG 和 SOG 的辅助误差分布。它们共同说明：不同模型不仅均值不同，误差分布的形态也有明显差异。Bi-LSTM 的箱体通常更低、更紧凑，说明其不仅均值误差较小，离散程度也较低；RNN 的箱线图则更容易出现高位长尾，反映出模型对复杂轨迹形态的适应能力较弱。
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/paper/position_rmse_boxplot.png}
+\caption{2024 年 3 月至 12 月稳定月份中 grouped 与 global 的位置 RMSE 箱线图}
+\label{fig:cn-position-boxplot}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/paper/cog_rmse_boxplot.png}
+\caption{2024 年 3 月至 12 月稳定月份中 grouped 与 global 的 COG RMSE 箱线图}
+\label{fig:cn-cog-boxplot}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/paper/sog_rmse_boxplot.png}
+\caption{2024 年 3 月至 12 月稳定月份中 grouped 与 global 的 SOG RMSE 箱线图}
+\label{fig:cn-sog-boxplot}
+\end{figure}
+
+\section{收敛过程与损失曲线}
+
+各折的 \texttt{history.csv} 曲线大体表现如下：
+\begin{itemize}
+\item \textbf{LSTM}：收敛较稳定，前 50--80 轮损失快速下降，随后进入平台期并在 Early Stopping 前后停止。global LSTM 的折间方差较低，说明更大的混合样本池提高了训练稳定性；
+\item \textbf{Bi-LSTM}：收敛较慢，但最终损失下限更低。训练损失通常会一直下降到约第 120 轮，在学习率衰减点附近出现一段加速下降，然后再次放缓。验证损失在 Early Stopping 触发时往往仍有轻微改善，说明耐心值 20 对 Bi-LSTM 可能略偏保守；
+\item \textbf{GRU 与 RNN}：收敛形态介于两者之间，但损失下限更高。尤其 RNN 在很多折中表现出明显过拟合，即训练损失持续下降而验证损失开始回升，这与其模型容量不足相符。
+\end{itemize}
+
+图 \ref{fig:cn-jun-loss-overview} 给出了 2024 年 6 月各组、各模型在 5 折训练中的 \texttt{train\_loss}/\texttt{val\_loss} 总览图。图中淡色线表示单折曲线，粗线表示折间平均走势。由于本图仅聚焦单个月份且独占一页，读者可以更清楚地区分不同模型在 grouped 和 global 下的收敛差异，而不必在正文中阅读难以辨认的缩略拼图。
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/paper/jun2024_loss_overview.png}
+\caption{2024 年 6 月四模型在 grouped 与 global 设置下的训练/验证损失曲线总览}
+\label{fig:cn-jun-loss-overview}
+\end{figure}
+
+\section{本章小结}
+
+通过对 2024 年 6 月这一完整案例月的分析可以看出：review 阶段的簇地图、代表轨迹图和簇规模图能够为后续分组训练提供清晰依据；不同方向组之间的误差差异反映了各组运动学复杂度的不同；而 grouped 与 global 的优劣并不会在所有模型上同步出现。
+因此，6 月最重要的意义在于把方法链条讲清楚，并证明“同月不同模型可能对分组策略作出不同响应”；真正支撑 grouped Bi-LSTM 主结论的强证据，则在下一章的 4 月与 5 月成功月份中体现得更明显。
+
+\chapter[全年实验与 global selected 对照分析]{全年实验与 \texttt{global\_selected} 对照分析\label{chap:annual}}
+
+\section{稳定月份实验设置}
+
+正文主结果以 2024 年 3 月至 12 月的 10 个稳定月份为主。这样处理有两个原因：其一，3 月至 12 月构成了最完整、最一致的正式月度实验链，聚类、分组、grouped 训练与 \texttt{global\_selected} 重跑全部在统一配置下完成；其二，1 月和 2 月在项目推进中主要承担早期映射质量检查任务，虽对方法边界判断有价值，但并不适合作为主线结论的核心证据。
+
+在这 10 个稳定月份中，所有月份均使用相同的聚类与训练配置；月内 grouped 与 \texttt{global\_selected} 始终基于同一批已选轨迹样本池进行比较，从而保证公平性。后续补入的 GRU 与 RNN 也通过命名空间机制独立完成写出，再统一合并回根目录，因此最终四模型结果具有一致口径。
+
+\section{grouped 月度结果}
+
+在 grouped 设置下，Bi-LSTM 在 3 月至 12 月的每个月都保持了最强或接近最强的表现。以 3 月为例，grouped weighted Bi-LSTM 为 166.385\,m，而 LSTM 为 323.317\,m；这一优势在 4 月、5 月、9 月和 10 月尤为明显，说明在方向组划分较清晰的月份中，Bi-LSTM 最能从模式纯化中受益。
+
+按 10 个稳定月份样本量加权后，grouped 设置下四模型的位置 RMSE 排名为：Bi-LSTM 232.668\,m $\ll$ GRU 348.968\,m $<$ LSTM 381.365\,m $<$ RNN 445.694\,m。GRU 相对于 LSTM 仍保有约 8.49\% 的优势，而 RNN 明显落后，说明在已经纯化的方向组内，简化门控仍能提供有效增益，但无门控的标准 RNN 难以达到前三者的稳定水平。
+
+\section{\texttt{global\_selected} 月度结果}
+
+在 \texttt{global\_selected} 设置下，10 个稳定月份样本量加权值为：Bi-LSTM 248.595\,m $<$ LSTM 352.369\,m $<$ GRU 354.786\,m $<$ RNN 474.397\,m。与 grouped 排名相比，最显著的变化是 LSTM 与 GRU 几乎接近，而 Bi-LSTM 仍保持最优但误差整体抬升。
+
+这说明当已选轨迹被重新混合到同一个训练池中时，Bi-LSTM 仍能利用较强容量维持领先，但 mixed pool 中的跨组模式冲突会明显削弱其原本在 grouped 设置下的优势。相反，LSTM 由于对大样本池更敏感，在 global 设置下保持了更稳定的收益。
+
+\section{成功月份补强：4 月与 5 月}
+
+若要解释 grouped Bi-LSTM 为什么能够成为本文主线模型，最有说服力的并不是 1 月或 2 月，而是 4 月和 5 月这两个显著成功月份。
+
+\textbf{4 月。} grouped Bi-LSTM 的加权位置 RMSE 为 269.374\,m，而 global Bi-LSTM 为 373.127\,m，grouped 优势达到 27.81\%。与此同时，4 月的 grouped LSTM 反而明显劣于 global LSTM（412.227\,m vs.\ 368.581\,m）。这说明 4 月的 grouped 收益不是“所有模型都一起变好”，而是非常清晰地集中体现在 Bi-LSTM 上，恰恰符合本文的模型依赖性结论。
+
+\textbf{5 月。} grouped Bi-LSTM 为 284.719\,m，global Bi-LSTM 为 338.250\,m，grouped 优势为 15.83\%。同月 grouped GRU 也优于 global GRU（391.257\,m vs.\ 427.168\,m），说明 5 月不仅支持 grouped Bi-LSTM，也说明在方向组相对纯净时，简化门控的 GRU 也能从分组策略中获益。
+
+\textbf{6 月的角色。} 6 月仍然保留在第 \ref{chap:focus} 章作为重点月份，但其功能主要是展示完整流程、可解释的 review 图像以及四模型在同一月份中的收敛差异，而不是充当 grouped Bi-LSTM 优势最大的月份。换言之，6 月是“方法展示月”，4 月和 5 月才是“成功补强月”。
+
+\section{按模型比较 grouped 与 global}
+
+\textbf{LSTM。} 在 10 个稳定月份中，global LSTM 于 9 个月更优，只有 6 月是 grouped 例外。样本量加权后，global LSTM（352.369\,m）相对 grouped LSTM（381.365\,m）优势为 7.60\%。这表明 LSTM 更受益于更大的混合样本池，而不是较小但更纯净的方向组。
+
+\textbf{Bi-LSTM。} 在 10 个稳定月份中，grouped 于 7 个月胜出，global 于 3 个月胜出。样本量加权后，grouped Bi-LSTM（232.668\,m）优于 global Bi-LSTM（248.595\,m），优势为 6.41\%。尤其在 4 月和 5 月，grouped 优势分别达到 27.81\% 和 15.83\%，构成了本文最有力的成功证据。
+
+\textbf{GRU。} 在 10 个稳定月份中，grouped 与 global 各胜 5 个月，说明它处于最明显的中间态。样本量加权后，grouped GRU（348.968\,m）略优于 global GRU（354.786\,m），优势仅 1.64\%。这表明 GRU 既能从纯化样本池中获益，又仍然较依赖样本池规模，不像 Bi-LSTM 那样稳定偏向 grouped。
+
+\textbf{RNN。} 在 10 个稳定月份中，grouped 于 6 个月胜出，global 于 4 个月胜出。样本量加权后，grouped RNN（445.694\,m）优于 global RNN（474.397\,m），优势为 6.05\%。RNN 虽然整体性能最弱，但它对 mixed pool 中模式冲突更脆弱，因此仍然更常从 grouped 中受益。
+
+\section{稳定月份样本量加权总体比较}
+
+对 2024 年 3 月至 12 月结果按每月 \texttt{global\_selected} 样本量进行加权，得到表 \ref{tab:annual}。表中四模型的层次关系非常清楚：Bi-LSTM 最优，GRU 与 LSTM 居中但偏向不同训练策略，RNN 最弱。
+
+图 \ref{fig:cn-annual-rmse-bars} 则保留了月度结构。与表格不同，图像可以直接显示“哪一类模型在多数月份里持续受益于 grouped”。从月度走势看，Bi-LSTM 的 grouped 优势最稳定，LSTM 的 global 优势最明显，GRU 则呈现摇摆，而 RNN 虽弱，但 grouped 优势仍比 global 更常见。
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/paper/grouped_vs_global_monthly_rmse.png}
+\caption{2024 年 3 月至 12 月稳定月份中四模型 grouped 与 global 的月度 RMSE 对比图}
+\label{fig:cn-annual-rmse-bars}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{2024 年 3 月至 12 月稳定月份中两种训练设置下四模型样本量加权比较}
+\label{tab:annual}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+设置 & 模型 & 位置 RMSE (m) & COG RMSE ($^\circ$) & SOG RMSE (kn) & 归一化均值 \\
+\midrule
+grouped\_weighted & Bi-LSTM & 232.668 & 10.521 & 0.340 & 0.396 \\
+grouped\_weighted & GRU     & 348.968 & 41.419 & 1.113 & 0.981 \\
+grouped\_weighted & LSTM    & 381.365 & 41.352 & 1.089 & 1.000 \\
+grouped\_weighted & RNN     & 445.694 & 42.609 & 1.202 & 1.103 \\
+global\_selected  & Bi-LSTM & 248.595 & 10.438 & 0.345 & 0.423 \\
+global\_selected  & GRU     & 354.786 & 41.077 & 1.149 & 1.017 \\
+global\_selected  & LSTM    & 352.369 & 40.966 & 1.106 & 1.000 \\
+global\_selected  & RNN     & 474.397 & 42.455 & 1.215 & 1.165 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+从表 \ref{tab:annual} 可以得到以下结论：（i）grouped Bi-LSTM（232.668\,m）是稳定月份中的整体最优配置，相比 global Bi-LSTM 改善 6.41\%；（ii）global LSTM（352.369\,m）比 grouped LSTM（381.365\,m）优 7.60\%，是最明确偏向 global 的模型；（iii）GRU 在两种设置下非常接近，但 grouped 略优；（iv）grouped RNN（445.694\,m）比 global RNN 优 6.05\%，说明即便是低容量模型，也可能因避免模式冲突而从 grouped 中受益。
+
+\section{机制分析}
+
+\subsection{为什么 LSTM 更偏向 global}
+
+LSTM 的门控机制能够在一定程度上保留模式信息，但其单向、有限容量结构在较小单组样本池内未必能充分利用模式纯化所带来的优势。对 3 月至 12 月的稳定月份而言，样本池扩大到 \texttt{global\_selected} 规模后，LSTM 获得了更多训练样本与更低的方差，因此 global 反而更优。
+
+\subsection{为什么 Bi-LSTM 更稳定地受益于 grouped}
+
+Bi-LSTM 的双向读取会放大方向差异。在纯化后的方向组中，前向与后向信息共同强化同一运动模式，因此 grouped 训练更容易逼近较低误差下限；而在 global 混合样本池中，双向上下文会同时卷入不同方向机制，模型容量被部分消耗在“消歧”上，这正是 4 月和 5 月 grouped Bi-LSTM 大幅领先的核心原因。
+
+\subsection{GRU 与 RNN 的中间态}
+
+GRU 的表现说明“门控简化模型”既依赖模式纯化，也依赖样本池规模；因此它在 grouped 和 global 之间摇摆。RNN 则没有任何门控，无法过滤 mixed pool 中的模式冲突，所以尽管整体性能最弱，仍然更常在 grouped 中受益。
+
+\section{工程价值与局限性}
+
+\textbf{工程价值。} 对于能够容忍额外聚类与 review 步骤的港口近岸部署场景，将轨迹聚类与 Bi-LSTM 预测器结合，在 3 月至 12 月的稳定月份中可相对 global 模型获得约 6\% 的位置精度提升；4 月与 5 月的结果进一步表明，在交通模式差异足够清晰时，这一提升可以扩大到 15\%--28\%。
+
+\textbf{局限性。}（i）本文主结论建立在 3 月至 12 月稳定月份上，1 月和 2 月虽被用于映射质量检查，但没有纳入正文主证据；（ii）\texttt{global\_selected} 不是“全量全局”基线，而只是已选轨迹并集上的公平对照；（iii）group mapping 仍有进一步自动优化空间；（iv）当前只测试了四类循环模型，尚未扩展到 Transformer 或图神经网络；（v）本文主结果仍以单步预测为主，多步滚动预测未纳入主线。
+
+\section{本章小结}
+
+对 2024 年 3 月至 12 月稳定月份的扩展实验表明：grouped Bi-LSTM 是最优配置（232.668\,m，相对 global Bi-LSTM 提升 6.41\%）；global LSTM 比 grouped LSTM 优 7.60\%；GRU 处于摇摆中间态；grouped RNN 则比 global RNN 优 6.05\%。4 月和 5 月为 grouped Bi-LSTM 提供了最强的成功证据，而 6 月则作为完整流程案例展示了图像审查、聚类、训练与收敛分析如何在同一月份中衔接起来。
+
+\chapter{结论与未来工作\label{chap:conclusion}}
+
+\section{主要结论}
+
+以 LA/LB 近岸海域为试验场，基于 MarineCadastre/NOAA 发布的 2024 年 AIS 数据，本文构建了“轨迹聚类—分组建模—公平基线对照”框架，并在 RNN、LSTM、GRU 与 Bi-LSTM 四类模型上开展系统实验。正式结论以 2024 年 3 月至 12 月的 10 个稳定月份为主，得到如下结论。
+
+\textbf{（1）} 基于 LCSS 与谱聚类的轨迹模式识别流水线能够在 San Pedro Bay 成功识别方向一致的航行模式。对 3 月至 12 月稳定月份而言，月度簇数持续处于 $[16,27]$ 区间，离群比例约为 10\%--15\%，聚类地图与代表轨迹图呈现出清晰的方向组织结构，为 grouped 训练提供了可靠基础。
+
+\textbf{（2）} 分组训练对预测精度的影响具有明显的模型依赖性。对 10 个稳定月份样本量加权后，grouped Bi-LSTM（232.668\,m）相比 \texttt{global\_selected} Bi-LSTM（248.595\,m）提升 6.41\%，且在 10 个月中有 7 个月胜出；\texttt{global\_selected} LSTM（352.369\,m）相比 grouped LSTM（381.365\,m）提升 7.60\%，且在 10 个月中有 9 个月胜出；grouped GRU（348.968\,m）略优于 global GRU（354.786\,m）；grouped RNN（445.694\,m）则比 global RNN（474.397\,m）优 6.05\%。
+
+\textbf{（3）} 这一模型依赖现象可由模型对混合样本池中“模式冲突”的耐受能力解释。Bi-LSTM 的双向结构会放大方向差异，因此最受益于纯化后的方向组；RNN 因缺乏门控而无法过滤冲突信号，同样更适合 grouped；LSTM 门控更强，对模式冲突更耐受，因此更能从更大规模的 global 混合样本池中获益；GRU 由于门控较简化而介于两者之间。
+
+\textbf{（4）} \texttt{global\_selected} 公平基线设计对于获得可靠结论至关重要。它通过在三组已选轨迹的去重并集上训练单个模型，严格隔离了“是否按方向分组训练”这一因素。1 月与 2 月的早期修订进一步表明，group mapping 的质量足以改变某个月的数值表现，因此正文必须优先依赖映射稳定、证据链完整的月份来建立主结论。
+
+\textbf{（5）} 在本文实验条件下，grouped Bi-LSTM 是总体最优配置。以稳定月份样本量加权位置 RMSE 衡量，它比 grouped LSTM 低 38.99\%，比 global LSTM 低 33.97\%。因此，在本文研究范围内，“先聚类、再分组、最后训练 Bi-LSTM”仍然是最值得推荐的流程，而 4 月与 5 月则为这一推荐提供了最有力的成功月份证据。
+
+\section{主要贡献}
+
+本文的三项核心贡献如下：
+\begin{itemize}
+\item 提出一套按月运行的轨迹模式识别流水线，基于 LCSS 相似图与谱聚类，包含候选轨迹对预筛、投影坐标空间中的 LCSS 计算、连通分量式 $k$ 值估计与谱分割，并系统应用于 2024 年 AIS 数据，其中以 3 月至 12 月稳定月份构成正文主证据；
+\item 设计 \texttt{global\_selected} 公平基线实验框架，在三组已选轨迹的去重并集上训练全局模型，严格隔离 grouped-vs-global 因素，修正了既有比较研究中普遍存在的样本池不一致问题；
+\item 通过跨模型、跨月份系统分析，揭示了分组训练收益具有显著模型依赖性，并将其概括为“模式冲突耐受能力”解释框架，从而超越了简单的“分组更好”或“全局更好”二元结论。
+\end{itemize}
+
+\section{局限性}
+
+未来工作仍需解决以下局限：（i）\texttt{global\_selected} 并非覆盖全部轨迹的全局基线，因此有必要进一步构造 \texttt{global\_all\_non\_outlier} 基线，以区分“已选主流上的全局效应”与“全部可用轨迹上的全局效应”；（ii）group mapping 仍有进一步自动化优化空间；（iii）本文仅测试 RNN、LSTM、GRU 与 Bi-LSTM，尚未覆盖 Transformer 和 GNN；（iv）年度主结果仅涵盖单步预测，多步滚动预测尚未系统纳入；（v）聚类与训练超参数均固定，未进行敏感性分析；（vi）当前仅研究 LA/LB 一个港口场景，地理泛化能力尚未得到验证。
+
+\section{未来工作}
+
+后续可以从以下方向扩展：
+\begin{itemize}
+\item 构造 \texttt{global\_all\_non\_outlier} 基线，并与 grouped 和 \texttt{global\_selected} 构成三方比较，回答“分组 vs. 部分全局 vs. 完整全局”的层次化问题；
+\item 发展自动化或半自动化的 group mapping 方法，例如基于簇间方向相似度的层次合并，或基于信息论准则的最优分组搜索；
+\item 将 grouped-vs-global 分析扩展到 Transformer 与图神经网络主干，以检验“模式冲突耐受能力”假说是否具有更广泛适用性；
+\item 系统评估 grouped 与 global 在多步滚动预测场景下的表现，考察当预测步长增加时 grouped 收益是保持、增强还是衰减；
+\item 将同样的实验流程迁移到其他港口水域（如新加坡海峡、鹿特丹港、洋山港等），以检验地理泛化能力；
+\item 在聚类参数与训练超参数之间引入联合优化框架，评估参数敏感性并寻找面向特定数据集的最优配置。
+\end{itemize}
+
+\appendix
+
+\chapter{用户手册\label{app:user}}
+
+\section{适用范围}
+
+本手册面向希望复现实验或运行某一个月度配置的使用者。系统目标不是交互式图形软件，而是一套命令行流水线。用户只需准备好 MarineCadastre/NOAA 的日级 AIS 压缩包、正确的月度配置文件和 Python 运行环境，即可在项目根目录按顺序执行完整流程。
+
+\section{运行环境准备}
+
+推荐环境如下：Python $\ge 3.12$，PyTorch（Apple Silicon 上建议使用 MPS 后端），scikit-learn $\ge 1.5$，NumPy，pandas，SciPy 与 pyproj。若使用本地源码方式运行，应先进入项目根目录并执行
+\begin{quote}
+\texttt{pip install -e .}
+\end{quote}
+或通过
+\begin{quote}
+\texttt{pip install -r requirements.txt}
+\end{quote}
+安装依赖。随后设置
+\begin{quote}
+\texttt{export PYTHONPATH=src}
+\end{quote}
+以保证命令行入口和源码模块均可被正确加载。
+
+\section{输入数据放置位置}
+
+原始 AIS 输入为 MarineCadastre 日级压缩包，命名形式通常为 \texttt{AIS\_YYYY\_MM\_DD.zip}。这些文件应放入项目的数据原始目录（实际路径由项目配置决定，通常位于 \texttt{data/raw/} 或等效原始数据目录下）。如果缺少某一天的数据，则对应月份的 \texttt{prepare-raw} 阶段会报错或输出不完整结果。
+
+\section{最小可运行流程}
+
+若要复现单个月份，例如 2024 年 6 月，应使用对应配置文件，例如 \texttt{configs/lalb\_2024\_06.yaml}。完整执行顺序如下：
+\begin{enumerate}
+\item 执行 \texttt{prepare-raw}：完成地理过滤、船型过滤、COG 哨兵值处理等点级清洗。
+\item 执行 \texttt{build-trajectories}：按 MMSI 和时间进行分段、插值和定步长降采样，生成可用于聚类与训练的轨迹样本。
+\item 执行 \texttt{cluster-trajectories}：基于候选轨迹对预筛、LCSS 相似度与谱聚类得到簇标签。
+\item 执行 \texttt{export-cluster-review}：导出 \texttt{cluster\_map.png}、\texttt{representative\_tracks.png}、\texttt{cluster\_summary.csv} 与 \texttt{group\_mapping.yaml}。
+\item 填写 \texttt{group\_mapping.yaml}，指定哪些簇属于 \texttt{group\_a/group\_b/group\_c}。
+\item 执行 \texttt{train-models}：完成 grouped 与 \texttt{global\_selected} 训练。
+\item 执行 \texttt{evaluate-models}：生成 \texttt{evaluation\_summary.csv} 与 \texttt{trajectory\_metrics.csv}。
+\end{enumerate}
+
+\section{命令示例}
+
+以下示例展示 2024 年 6 月的最小复现实验：
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose prepare-raw
+\end{quote}
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose build-trajectories
+\end{quote}
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose cluster-trajectories
+\end{quote}
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose export-cluster-review
+\end{quote}
+在完成分组映射后，再运行：
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose train-models
+\end{quote}
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose evaluate-models
+\end{quote}
+
+\section{主要输出文件说明}
+
+用户最需要关注的输出包括：
+\begin{itemize}
+\item \texttt{review/cluster\_map.png}：聚类空间分布图，用于判断不同簇在港区的空间位置；
+\item \texttt{review/representative\_tracks.png}：每个簇的代表轨迹图，用于检查簇内形态一致性；
+\item \texttt{review/group\_mapping.yaml}：分组映射文件；
+\item \texttt{training/training\_manifest.json}：记录当前月份已经存在的模型与折级结果；
+\item \texttt{training/evaluation\_summary.csv}：月度总表，包含 grouped 与 \texttt{global\_selected} 的聚合结果；
+\item \texttt{training/trajectory\_metrics.csv}：逐轨迹误差明细；
+\item 各折目录中的 \texttt{history.csv}：训练与验证损失曲线数据源。
+\end{itemize}
+
+\section{常见使用场景}
+
+\textbf{场景一：仅复现一个主月份。} 推荐直接使用 2024 年 6 月配置，先完成 review，再填写 \texttt{group\_mapping.yaml}，最后训练和评估。
+
+\textbf{场景二：复现实验对比。} 若希望复现 grouped 与 \texttt{global\_selected} 的公平对照，应确保 grouped 和 global 共享同一个 \texttt{group\_mapping.yaml}。不要在训练完成后修改映射文件，否则结果口径将不一致。
+
+\textbf{场景三：补充模型基线。} 对 GRU/RNN 的补跑应使用专门的 baseline YAML，并通过命名空间输出目录避免覆盖已有的 LSTM/Bi-LSTM 结果。
+
+\section{常见报错与排查}
+
+\textbf{（1）原始数据找不到。} 先检查配置文件中的原始数据路径是否与实际目录一致，并确认对应日期的 AIS 日级压缩包存在。
+
+\textbf{（2）聚类完成但无法训练。} 通常是因为 \texttt{group\_mapping.yaml} 仍为空，或某个组未映射到足够样本。
+
+\textbf{（3）评估文件为空或不完整。} 先检查 \texttt{training\_manifest.json} 中是否已有对应模型；如果补跑了新的 baseline，应先完成命名空间结果合并，再执行统一评估。
+
+\textbf{（4）MPS 内存不足。} 可降低 \texttt{batch\_size}，或像本文后期 baseline 补跑那样，将 GRU/RNN 的批大小固定为 32。
+
+\textbf{（5）结果与正文数字不一致。} 请优先检查是否使用了与论文正文一致的配置口径，尤其是 grouped、\texttt{global\_selected}、GRU/RNN baseline 以及是否包含 1 月/2 月试验。
+
+\chapter{维护手册\label{app:maintenance}}
+
+\section{目录与文件组织}
+
+项目核心代码位于 \texttt{src/marinecadastre\_ais\_pipeline/}，配置位于 \texttt{configs/}，中间产物位于 \texttt{data/intermediate/}，最终输出位于 \texttt{data/outputs/}。对维护者而言，最重要的目录是：
+\begin{itemize}
+\item \texttt{src/}：核心源代码；
+\item \texttt{configs/}：月度实验与 baseline 配置；
+\item \texttt{scripts/}：结果合并与图表生成脚本；
+\item \texttt{data/outputs/lalb\_2024\_XX/}：按月保存的聚类、review 与训练结果；
+\item \texttt{data/outputs/\_batch\_logs/}：批处理运行日志。
+\end{itemize}
+
+\section{关键模块职责}
+
+\texttt{prepare.py} 负责点级清洗与原始 AIS 预处理；\texttt{trajectories.py} 负责分段、插值与降采样；\texttt{clustering.py} 负责候选对预筛、LCSS 与谱聚类；\texttt{review.py} 负责导出 review 阶段所需的图与摘要表；\texttt{models.py} 统一封装 RNN/LSTM/GRU/Bi-LSTM 的 \texttt{SequenceRegressor}；\texttt{training.py} 负责 5 折交叉验证、Early Stopping 与 grouped/\texttt{global\_selected} 训练；\texttt{evaluation.py} 负责逐轨迹与聚合指标计算；\texttt{config.py} 负责配置模式与设备选择；\texttt{cli.py} 则对外暴露命令行接口。
+
+\section{安装与构建说明}
+
+建议维护者使用独立 Python 环境。安装步骤包括：安装依赖、设置 \texttt{PYTHONPATH=src}、验证 `python -m marinecadastre\_ais\_pipeline.cli --help` 能正常运行。若在 Apple Silicon 平台上使用 MPS，应确认当前 PyTorch 构建支持 \texttt{mps} 设备。
+
+\section{关键配置项位置}
+
+月度 YAML 中最重要的配置包括：
+\begin{itemize}
+\item 时间范围与输出路径；
+\item 地理边界框与船型过滤条件；
+\item LCSS 参数（$\epsilon$、$\delta$、$\sigma$）；
+\item 谱聚类最小簇大小与连通分量阈值；
+\item 训练模型列表、批大小、学习率、衰减轮次与 early stopping 参数；
+\item \texttt{global\_selected} 是否启用；
+\item baseline 的 \texttt{output\_namespace}。
+\end{itemize}
+当需要扩展新模型或新 baseline 时，应优先复制一份新的 YAML，而不是直接修改已有正式配置。
+
+\section{输入输出路径约定}
+
+所有月份都遵循统一目录结构：
+\begin{itemize}
+\item \texttt{clustering/}：聚类参数、簇标签、元数据；
+\item \texttt{review/}：簇地图、代表轨迹图、簇规模摘要与 \texttt{group\_mapping.yaml}；
+\item \texttt{training/}：模型目录、\texttt{training\_manifest.json}、\texttt{evaluation\_summary.csv}、\texttt{trajectory\_metrics.csv}。
+\end{itemize}
+当需要并发补跑 GRU/RNN 时，应使用 \texttt{training/\_namespaced/} 子目录写入，再通过 \texttt{merge\_training\_namespaces.py} 合并。
+
+\section{关键常量与资源消耗}
+
+边界框、最小簇大小、LCSS 阈值、采样步长、轨迹最小长度、batch size、early stopping 参数等都属于维护时最常碰到的常量。它们大多显式出现在月度 YAML 中，也有少量默认值位于 \texttt{config.py}。在 Apple Silicon M4 与 32\,GB RAM 条件下，单月 grouped + global 训练通常需要数十分钟到数小时不等；Bi-LSTM 最耗时，GRU 与 RNN 较轻。
+
+\section{结果合并与图表脚本}
+
+脚本 \texttt{merge\_training\_namespaces.py} 用于在 GRU/RNN 并发补跑后，将命名空间目录中的模型与汇总表合并回月度根目录；\texttt{generate\_2024\_paper\_figures.py} 用于批量生成论文图表，包括 loss 曲线、grouped/global RMSE 对比图、误差箱线图与簇规模条形图。维护者若修改评估表字段或模型列表，应同步检查图表脚本是否仍兼容。
+
+\section{常见维护任务}
+
+\textbf{新增月份。} 复制已有 YAML，修改日期范围与输出路径，重新执行完整流水线。
+
+\textbf{新增模型。} 先在 \texttt{models.py} 中增加模型工厂分支，再新增 baseline YAML，最后补画图和更新汇总报告。
+
+\textbf{修改分组。} 先回到 \texttt{review/group\_mapping.yaml}，再删除旧的该月训练结果，重新训练与评估。
+
+\textbf{修改结果口径。} 若需要将 online、rolling 或新的 global 口径纳入正式结果，必须同步更新论文图表脚本和年度总结文档。
+
+\section{未来改进与 bug 报告}
+
+未来维护可优先考虑三项方向：自动化 group mapping、完整多步滚动评估、以及面向更多模型主干的统一比较。若发现 bug，建议在报告中附带如下信息：月份编号、使用的 YAML、执行命令、最后一条成功日志、报错堆栈以及最小复现实例。
+
+\bibliography{references}
+
+\end{document}

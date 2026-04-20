@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { margin: 0; background: white; font-family: "Times New Roman", "Noto Serif CJK SC", serif; }
+    .wrap { padding: 32px; width: 2200px; box-sizing: border-box; }
+    .mermaid { background: white; }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        background: "#ffffff",
+        primaryColor: "#ffffff",
+        primaryBorderColor: "#111111",
+        primaryTextColor: "#111111",
+        lineColor: "#111111",
+        secondaryColor: "#ffffff",
+        tertiaryColor: "#ffffff",
+        fontFamily: "\"Times New Roman\", \"Noto Serif CJK SC\", serif",
+        fontSize: "24px"
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "linear",
+        nodeSpacing: 45,
+        rankSpacing: 55,
+        useMaxWidth: false
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="mermaid">
+flowchart LR
+    A["轨迹样本集合"] --> B["LCSS 相似性矩阵"]
+    B --> C["spectral clustering"]
+    C --> D["cluster_0, cluster_1, ..., cluster_k"]
+
+    D --> E["cluster_map 与 representative_tracks review"]
+    E --> F["人工构建 group_mapping"]
+
+    F --> G1["group_a"]
+    F --> G2["group_b"]
+    F --> G3["group_c"]
+
+    G1 --> H1["组内训练样本"]
+    G2 --> H2["组内训练样本"]
+    G3 --> H3["组内训练样本"]
+
+    H1 --> I["grouped 模型训练"]
+    H2 --> I
+    H3 --> I
+
+    G1 --> J["已选轨迹并集"]
+    G2 --> J
+    G3 --> J
+    J --> K["global_selected 模型训练"]
+    </div>
+  </div>
+</body>
+</html>

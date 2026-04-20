@@ -1,0 +1,44 @@
+===== [lalb_2024_07 gru baseline train+eval] START 2026-04-09 06:33:36 =====
+2026-04-09 06:33:38,989 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 06:34:05,824 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 30, best val_loss 0.139683).
+2026-04-09 06:34:06,098 INFO marinecadastre_ais_pipeline.training: Trained group_a / gru / fold_1
+2026-04-09 06:34:33,320 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 62 (best epoch 42, best val_loss 0.111647).
+2026-04-09 06:34:33,598 INFO marinecadastre_ais_pipeline.training: Trained group_a / gru / fold_2
+2026-04-09 06:35:06,700 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 79 (best epoch 59, best val_loss 0.090372).
+2026-04-09 06:35:06,953 INFO marinecadastre_ais_pipeline.training: Trained group_a / gru / fold_3
+2026-04-09 06:35:36,949 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 70 (best epoch 50, best val_loss 0.080560).
+2026-04-09 06:35:37,228 INFO marinecadastre_ais_pipeline.training: Trained group_a / gru / fold_4
+2026-04-09 06:36:03,867 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 62 (best epoch 42, best val_loss 0.086528).
+2026-04-09 06:36:04,098 INFO marinecadastre_ais_pipeline.training: Trained group_a / gru / fold_5
+2026-04-09 06:36:30,699 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 15, best val_loss 0.214567).
+2026-04-09 06:36:30,972 INFO marinecadastre_ais_pipeline.training: Trained group_b / gru / fold_1
+2026-04-09 06:36:55,195 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 12, best val_loss 0.311349).
+2026-04-09 06:36:55,484 INFO marinecadastre_ais_pipeline.training: Trained group_b / gru / fold_2
+2026-04-09 06:37:21,396 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 15, best val_loss 0.225465).
+2026-04-09 06:37:21,694 INFO marinecadastre_ais_pipeline.training: Trained group_b / gru / fold_3
+2026-04-09 06:37:47,619 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 14, best val_loss 0.285329).
+2026-04-09 06:37:47,963 INFO marinecadastre_ais_pipeline.training: Trained group_b / gru / fold_4
+2026-04-09 06:38:12,287 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 12, best val_loss 0.302767).
+2026-04-09 06:38:16,128 INFO marinecadastre_ais_pipeline.training: Trained group_b / gru / fold_5
+2026-04-09 06:41:31,176 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 26, best val_loss 0.142056).
+2026-04-09 06:41:31,427 INFO marinecadastre_ais_pipeline.training: Trained group_c / gru / fold_1
+2026-04-09 06:44:46,680 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 12, best val_loss 0.112011).
+2026-04-09 06:44:46,979 INFO marinecadastre_ais_pipeline.training: Trained group_c / gru / fold_2
+2026-04-09 06:47:59,804 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 9, best val_loss 0.108028).
+2026-04-09 06:47:59,992 INFO marinecadastre_ais_pipeline.training: Trained group_c / gru / fold_3
+2026-04-09 06:51:09,114 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 39, best val_loss 0.114458).
+2026-04-09 06:51:09,364 INFO marinecadastre_ais_pipeline.training: Trained group_c / gru / fold_4
+2026-04-09 06:54:23,148 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 22, best val_loss 0.092528).
+2026-04-09 06:54:23,385 INFO marinecadastre_ais_pipeline.training: Trained group_c / gru / fold_5
+2026-04-09 06:59:22,680 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 11, best val_loss 0.150105).
+2026-04-09 06:59:23,090 INFO marinecadastre_ais_pipeline.training: Trained global / gru / fold_1
+2026-04-09 07:04:10,653 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 36, best val_loss 0.089961).
+2026-04-09 07:04:10,885 INFO marinecadastre_ais_pipeline.training: Trained global / gru / fold_2
+2026-04-09 07:09:12,977 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 29, best val_loss 0.166017).
+2026-04-09 07:09:13,408 INFO marinecadastre_ais_pipeline.training: Trained global / gru / fold_3
+2026-04-09 07:14:15,765 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 33, best val_loss 0.168421).
+2026-04-09 07:14:16,067 INFO marinecadastre_ais_pipeline.training: Trained global / gru / fold_4
+2026-04-09 07:19:23,222 INFO marinecadastre_ais_pipeline.training: Early stopped gru at epoch 60 (best epoch 13, best val_loss 0.137074).
+2026-04-09 07:19:23,486 INFO marinecadastre_ais_pipeline.training: Trained global / gru / fold_5
+2026-04-09 07:19:47,871 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_07/training/_namespaced/gru_baseline/evaluation_summary.csv
+===== [lalb_2024_07 gru baseline train+eval] DONE 2026-04-09 07:19:48 =====

@@ -1,0 +1,4 @@
+groups:
+  group_a: [1, 6, 8, 9]
+  group_b: [2, 3, 7, 10]
+  group_c: [0, 4, 5, 11]

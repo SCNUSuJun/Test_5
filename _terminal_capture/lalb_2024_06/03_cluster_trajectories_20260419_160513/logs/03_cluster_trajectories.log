@@ -1,0 +1,1 @@
+2026-04-19 16:05:20,774 INFO marinecadastre_ais_pipeline.clustering: Selected clustering parameters: {'epsilon_m': 500.0, 'delta_steps': 60, 'sigma': 0.93, 'k': 21, 'silhouette': 0.9520549345689236, 'singleton_ratio': 0.0, 'outlier_ratio': 0.37, 'candidate_pairs': 1466}

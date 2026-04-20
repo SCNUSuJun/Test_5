@@ -85,6 +85,12 @@ class ClusteringConfig:
 class TrainingConfig:
     models: list[str]
     online_models: list[str]
+    global_baseline_enabled: bool
+    global_baseline_name: str
+    global_baseline_models: list[str]
+    global_baseline_online_models: list[str]
+    skip_existing_folds: bool
+    output_namespace: str
     hidden_size: int
     num_layers: int
     batch_size: int
@@ -99,6 +105,10 @@ class TrainingConfig:
     adam_beta2: float
     adam_eps: float
     device: str
+    early_stopping_enabled: bool
+    early_stopping_patience: int
+    early_stopping_min_delta: float
+    early_stopping_min_epochs: int
 
 
 @dataclass(slots=True)
@@ -201,7 +211,54 @@ def load_config(path: str | Path) -> PipelineConfig:
         ),
         trajectory=TrajectoryConfig(**payload["trajectory"]),
         clustering=ClusteringConfig(**payload["clustering"]),
-        training=TrainingConfig(**training_section),
+        training=TrainingConfig(
+            models=[str(item) for item in training_section["models"]],
+            online_models=[str(item) for item in training_section["online_models"]],
+            global_baseline_enabled=bool(training_section.get("global_baseline_enabled", False)),
+            global_baseline_name=str(training_section.get("global_baseline_name", "global")),
+            global_baseline_models=[
+                str(item)
+                for item in training_section.get(
+                    "global_baseline_models",
+                    training_section["models"],
+                )
+            ],
+            global_baseline_online_models=[
+                str(item)
+                for item in training_section.get(
+                    "global_baseline_online_models",
+                    training_section["online_models"],
+                )
+            ],
+            skip_existing_folds=bool(training_section.get("skip_existing_folds", False)),
+            output_namespace=str(training_section.get("output_namespace", "")).strip(),
+            hidden_size=int(training_section["hidden_size"]),
+            num_layers=int(training_section["num_layers"]),
+            batch_size=int(training_section["batch_size"]),
+            epochs=int(training_section["epochs"]),
+            learning_rate=float(training_section["learning_rate"]),
+            learning_rate_after_epoch=int(training_section["learning_rate_after_epoch"]),
+            learning_rate_decay=float(training_section["learning_rate_decay"]),
+            gradient_clip=float(training_section["gradient_clip"]),
+            folds=int(training_section["folds"]),
+            weight_decay=float(training_section["weight_decay"]),
+            adam_beta1=float(training_section["adam_beta1"]),
+            adam_beta2=float(training_section["adam_beta2"]),
+            adam_eps=float(training_section["adam_eps"]),
+            device=str(training_section["device"]),
+            early_stopping_enabled=bool(training_section.get("early_stopping_enabled", False)),
+            early_stopping_patience=max(1, int(training_section.get("early_stopping_patience", 20))),
+            early_stopping_min_delta=float(training_section.get("early_stopping_min_delta", 1e-4)),
+            early_stopping_min_epochs=max(
+                0,
+                int(
+                    training_section.get(
+                        "early_stopping_min_epochs",
+                        training_section.get("learning_rate_after_epoch", 0),
+                    )
+                ),
+            ),
+        ),
         evaluation=EvaluationConfig(
             rolling_enabled=bool(evaluation_section.get("rolling_enabled", False)),
             rolling_models=[str(item) for item in default_rolling_models],

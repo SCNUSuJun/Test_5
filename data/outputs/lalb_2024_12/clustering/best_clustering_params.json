@@ -1,0 +1,10 @@
+{
+  "epsilon_m": 500.0,
+  "delta_steps": 60,
+  "sigma": 0.93,
+  "k": 18,
+  "silhouette": 0.8977307020540457,
+  "singleton_ratio": 0.0,
+  "outlier_ratio": 0.346,
+  "candidate_pairs": 2114
+}

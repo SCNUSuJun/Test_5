@@ -1,0 +1,165 @@
+\begin{thebibliography}{}
+
+\bibitem[Alam et~al., 2024]{Alam2024}
+Alam, M.~M., Spadon, G., Etemad, M., Torgo, L., and Milios, E. (2024).
+\newblock Enhancing short-term vessel trajectory prediction with clustering for
+  heterogeneous and multi-modal movement patterns.
+\newblock {\em Ocean Engineering}, 308:118303.
+
+\bibitem[Alt and Godau, 1995]{Alt1995}
+Alt, H. and Godau, M. (1995).
+\newblock Computing the {Fr{\'e}chet} distance between two polygonal curves.
+\newblock {\em International Journal of Computational Geometry \&
+  Applications}, 5(1-2):75--91.
+
+\bibitem[Bao et~al., 2022]{Bao2022}
+Bao, K., Bi, J., Gao, M., Sun, Y., Zhang, X., and Zhang, W. (2022).
+\newblock An improved ship trajectory prediction based on {AIS} data using
+  {MHA-BiGRU}.
+\newblock {\em Journal of Marine Science and Engineering}, 10(6):804.
+
+\bibitem[Capobianco et~al., 2021]{Capobianco2021}
+Capobianco, S., Millefiori, L.~M., Forti, N., Braca, P., and Willett, P.
+  (2021).
+\newblock Deep learning methods for vessel trajectory prediction based on
+  recurrent neural networks.
+\newblock {\em IEEE Transactions on Aerospace and Electronic Systems},
+  57(6):4329--4346.
+
+\bibitem[Chen et~al., 2005]{Chen2005}
+Chen, L., {\"O}zsu, M.~T., and Oria, V. (2005).
+\newblock Robust and fast similarity search for moving object trajectories.
+\newblock In {\em Proceedings of the 2005 ACM SIGMOD International Conference
+  on Management of Data}, pages 491--502. ACM.
+
+\bibitem[Chen et~al., 2021]{MultiDim2021}
+Chen, X., Wang, S., Shi, C., Wu, H., Zhao, J., and Fu, J. (2021).
+\newblock Multi-dimensional ship trajectory prediction method based on {AIS}
+  data.
+\newblock {\em Chinese Journal of Ship Research}, 16(3).
+
+\bibitem[Gao et~al., 2021]{Gao2021}
+Gao, D., Zhu, Y., Zhang, J., He, Y., Yan, K., and Yan, B. (2021).
+\newblock A novel {MP-LSTM} method for ship trajectory prediction based on
+  {AIS} data.
+\newblock {\em Ocean Engineering}, 228:108956.
+
+\bibitem[Gao and Shi, 2020]{GaoShi2020}
+Gao, M. and Shi, G. (2020).
+\newblock Ship-handling behavior pattern recognition using {AIS} sub-trajectory
+  clustering analysis based on the {T-SNE} and spectral clustering algorithms.
+\newblock {\em Ocean Engineering}, 205:106919.
+
+\bibitem[Hochreiter and Schmidhuber, 1997]{Hochreiter1997}
+Hochreiter, S. and Schmidhuber, J. (1997).
+\newblock Long short-term memory.
+\newblock {\em Neural Computation}, 9(8):1735--1780.
+
+\bibitem[Jiang et~al., 2024]{Jiang2024Transformer}
+Jiang, X., Liu, X., Fan, Y., Ye, X., Dai, Y., Zhang, M., Xu, Z., and Li, J.
+  (2024).
+\newblock Vessel trajectory prediction model based on {Transformer} using {AIS}
+  data.
+\newblock {\em ISPRS International Journal of Geo-Information}, 13(11):400.
+
+\bibitem[Li et~al., 2023]{Li2023}
+Li, H., Jiao, H., and Yang, Z. (2023).
+\newblock {AIS} data-driven ship trajectory prediction modelling and analysis
+  based on machine learning and deep learning methods.
+\newblock {\em Transportation Research Part E: Logistics and Transportation
+  Review}, 175:103152.
+
+\bibitem[Li et~al., 2024]{ACoAttLSTM2024}
+Li, M., Li, B., Qi, Z., Li, J., and Wu, J. (2024).
+\newblock Ship trajectory prediction using {ACoAtt-LSTM} and {AIS} data.
+\newblock {\em ISPRS International Journal of Geo-Information}, 13(3):85.
+
+\bibitem[Liu et~al., 2023]{Liu2023}
+Liu, X., He, W., Xie, J., and Chu, X. (2023).
+\newblock A ship trajectory prediction model based on attention-{BILSTM}
+  optimized by the whale optimization algorithm.
+\newblock {\em Applied Sciences}, 13(4):4907.
+
+\bibitem[Liu et~al., 2025]{Informer2025}
+Liu, Z., Qi, L., Chen, J., and Wang, Y. (2025).
+\newblock Ship trajectory prediction and behavior recognition based on
+  multi-task {Informer} model.
+\newblock {\em Chinese Journal of Ship Research}, 20(3).
+
+\bibitem[Murray and Perera, 2021]{Murray2021}
+Murray, B. and Perera, L.~P. (2021).
+\newblock Ship {AIS} trajectory clustering: An {HDBSCAN}-based approach.
+\newblock {\em Journal of Marine Science and Engineering}, 9(6):566.
+
+\bibitem[Pallotta et~al., 2013]{Pallotta2013}
+Pallotta, G., Vespe, M., and Bryan, K. (2013).
+\newblock Vessel pattern knowledge discovery from {AIS} data: A framework for
+  anomaly detection and route prediction.
+\newblock {\em Entropy}, 15(6):2218--2245.
+
+\bibitem[Park et~al., 2021]{Park2021}
+Park, J., Jeong, J., and Park, Y. (2021).
+\newblock Ship trajectory prediction based on {Bi-LSTM} using
+  spectral-clustered {AIS} data.
+\newblock {\em Journal of Marine Science and Engineering}, 9(9):1037.
+
+\bibitem[Perera et~al., 2012]{Perera2012}
+Perera, L.~P., Oliveira, P., and Soares, C.~G. (2012).
+\newblock Maritime traffic monitoring based on vessel detection, tracking,
+  state estimation, and trajectory prediction.
+\newblock {\em IEEE Transactions on Intelligent Transportation Systems},
+  13(3):1188--1200.
+
+\bibitem[Sakoe and Chiba, 1978]{Sakoe1978}
+Sakoe, H. and Chiba, S. (1978).
+\newblock Dynamic programming algorithm optimization for spoken word
+  recognition.
+\newblock {\em IEEE Transactions on Acoustics, Speech, and Signal Processing},
+  26(1):43--49.
+
+\bibitem[S{\o}rensen et~al., 2022]{Sorensen2022}
+S{\o}rensen, K.~A., Heiselberg, P., and Heiselberg, H. (2022).
+\newblock Probabilistic maritime trajectory prediction in complex scenarios
+  using deep learning.
+\newblock {\em Sensors}, 22(5):2058.
+
+\bibitem[Suo et~al., 2020]{Suo2020}
+Suo, Y., Chen, W., Claramunt, C., and Yang, S. (2020).
+\newblock A ship trajectory prediction framework based on a recurrent neural
+  network.
+\newblock {\em Sensors}, 20(18):5133.
+
+\bibitem[Vlachos et~al., 2002]{Vlachos2002}
+Vlachos, M., Kollios, G., and Gunopulos, D. (2002).
+\newblock Discovering similar multidimensional trajectories.
+\newblock In {\em Proceedings of the 18th International Conference on Data
+  Engineering (ICDE)}, pages 673--684. IEEE.
+
+\bibitem[von Luxburg, 2007]{Luxburg2007}
+von Luxburg, U. (2007).
+\newblock A tutorial on spectral clustering.
+\newblock {\em Statistics and Computing}, 17(4):395--416.
+
+\bibitem[Wang et~al., 2024]{CNNFLSTM2024}
+Wang, X., Zhang, W., and Li, M. (2024).
+\newblock Ship trajectory prediction based on {CNN-F-LSTM-Attention}.
+\newblock {\em Software Guide}.
+
+\bibitem[Zhang et~al., 2017]{Zhang2017}
+Zhang, L., Meng, Q., Xiao, Z., and Fu, X. (2017).
+\newblock A dimensionality reduction-based multi-step clustering method for
+  robust vessel trajectory analysis.
+\newblock {\em Sensors}, 17(8):1792.
+
+\bibitem[Zhao et~al., 2023]{Zhao2023}
+Zhao, J., Yan, Z., Zhou, Z., Chen, X., Wu, B., and Wang, S. (2023).
+\newblock A ship trajectory prediction method based on {GAT} and {LSTM}.
+\newblock {\em Ocean Engineering}, 289:116159.
+
+\bibitem[Zhao et~al., 2019]{Zhao2019LSTM}
+Zhao, W., Shi, C., and Chu, X. (2019).
+\newblock Ship navigation dynamic prediction based on {AIS} data and {LSTM}
+  networks.
+\newblock {\em Journal of Shanghai Maritime University}, 40(3):12--17.
+
+\end{thebibliography}

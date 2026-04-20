@@ -1,19 +1,43 @@
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
+import tempfile
 
 import numpy as np
 import pandas as pd
 import torch
 
-from .common import read_json
+from .common import ensure_dir, read_json
 from .config import PipelineConfig
 from .geo import circular_angle_diff_deg, haversine_distance_m
 from .models import SequenceRegressor
-from .training import FEATURE_NAMES, StandardizationStats, _detect_device, _load_grouped_trajectories
+from .training import (
+    FEATURE_NAMES,
+    StandardizationStats,
+    _detect_device,
+    _load_grouped_trajectories,
+    _online_models_for_group,
+    resolve_training_output_dir,
+)
 
 LOGGER = logging.getLogger(__name__)
+
+
+def _write_dataframe_csv(frame: pd.DataFrame, path: Path) -> None:
+    ensure_dir(path.parent)
+    with tempfile.NamedTemporaryFile(
+        mode="w",
+        encoding="utf-8",
+        dir=path.parent,
+        prefix=f"{path.name}.",
+        suffix=".tmp",
+        delete=False,
+    ) as handle:
+        frame.to_csv(handle, index=False)
+        temp_path = Path(handle.name)
+    os.replace(temp_path, path)
 
 
 def _load_stats(path: Path) -> StandardizationStats:
@@ -246,7 +270,8 @@ def _build_rolling_predictions(
 
 def evaluate_models(config: PipelineConfig) -> None:
     grouped = _load_grouped_trajectories(config)
-    manifest_path = config.paths.training_dir / "training_manifest.json"
+    output_dir = resolve_training_output_dir(config)
+    manifest_path = output_dir / "training_manifest.json"
     if not manifest_path.exists():
         raise FileNotFoundError(f"Training manifest not found at {manifest_path}. Run train-models first.")
     manifest = read_json(manifest_path)
@@ -260,7 +285,7 @@ def evaluate_models(config: PipelineConfig) -> None:
         for model_name, folds in models.items():
             for fold in folds:
                 fold_index = int(fold["fold"])
-                fold_dir = config.paths.training_dir / group_name / model_name / f"fold_{fold_index}"
+                fold_dir = output_dir / group_name / model_name / f"fold_{fold_index}"
                 stats = _load_stats(fold_dir / "scaler.json")
                 model = _build_model(model_name, config, device)
                 model.load_state_dict(torch.load(fold_dir / "model.pt", map_location=device))
@@ -283,7 +308,7 @@ def evaluate_models(config: PipelineConfig) -> None:
                             stats,
                         )
                     )
-                    if model_name in config.training.online_models:
+                    if model_name in _online_models_for_group(config, group_name):
                         online_preds = _online_predict(model, sequence_std, device)
                         rows.append(
                             _metric_rows_for_predictions(
@@ -324,7 +349,7 @@ def evaluate_models(config: PipelineConfig) -> None:
     metrics = pd.DataFrame(rows)
     if metrics.empty:
         raise RuntimeError("No evaluation rows produced. Check group mapping and training outputs.")
-    metrics.to_csv(config.paths.training_dir / "trajectory_metrics.csv", index=False)
+    _write_dataframe_csv(metrics, output_dir / "trajectory_metrics.csv")
 
     summary = (
         metrics.groupby(["group", "model", "protocol"])
@@ -351,15 +376,15 @@ def evaluate_models(config: PipelineConfig) -> None:
         + summary["cog_rmse_deg"] / summary["baseline_cog_rmse_deg"]
         + summary["sog_rmse_knots"] / summary["baseline_sog_rmse_knots"]
     ) / 3.0
-    summary.to_csv(config.paths.training_dir / "evaluation_summary.csv", index=False)
-    LOGGER.info("Saved evaluation summary to %s", config.paths.training_dir / "evaluation_summary.csv")
+    _write_dataframe_csv(summary, output_dir / "evaluation_summary.csv")
+    LOGGER.info("Saved evaluation summary to %s", output_dir / "evaluation_summary.csv")
 
     if rolling_rows:
         rolling_metrics = pd.DataFrame(rolling_rows)
         rolling_metrics["horizon_minutes"] = (
             rolling_metrics["horizon_steps"].astype(float) * config.trajectory.downsample_seconds / 60.0
         )
-        rolling_metrics.to_csv(config.paths.training_dir / "rolling_online_metrics.csv", index=False)
+        _write_dataframe_csv(rolling_metrics, output_dir / "rolling_online_metrics.csv")
 
         rolling_summary = (
             rolling_metrics.groupby(["group", "model", "protocol", "horizon_steps", "horizon_minutes"])
@@ -389,8 +414,8 @@ def evaluate_models(config: PipelineConfig) -> None:
             + rolling_summary["cog_rmse_deg"] / rolling_summary["baseline_cog_rmse_deg"]
             + rolling_summary["sog_rmse_knots"] / rolling_summary["baseline_sog_rmse_knots"]
         ) / 3.0
-        rolling_summary.to_csv(config.paths.training_dir / "rolling_online_summary.csv", index=False)
+        _write_dataframe_csv(rolling_summary, output_dir / "rolling_online_summary.csv")
         LOGGER.info(
             "Saved rolling online evaluation summary to %s",
-            config.paths.training_dir / "rolling_online_summary.csv",
+            output_dir / "rolling_online_summary.csv",
         )

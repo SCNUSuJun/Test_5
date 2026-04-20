@@ -1,0 +1,9 @@
+{
+  "loaded_rows": 1005901,
+  "mmsi_count": 402,
+  "time_segments": 578405,
+  "dropped_high_cog_nan_ratio": 6552,
+  "dropped_short_raw": 568828,
+  "dropped_short_downsampled": 624,
+  "written_trajectories": 2437
+}

@@ -1,0 +1,528 @@
+===== [lalb_2024_01 rnn baseline train+eval] START 2026-04-09 01:33:03 =====
+2026-04-09 01:33:05,991 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 01:35:59,914 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.222221).
+2026-04-09 01:36:00,297 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 01:39:05,125 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 68, best val_loss 0.125057).
+2026-04-09 01:39:05,557 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 01:42:02,317 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 79, best val_loss 0.133382).
+2026-04-09 01:42:02,679 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 01:45:01,014 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 76, best val_loss 0.238722).
+2026-04-09 01:45:02,707 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 01:48:07,847 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 117 (best epoch 97, best val_loss 0.217874).
+2026-04-09 01:48:08,290 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 01:49:23,170 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 125 (best epoch 105, best val_loss 0.190745).
+2026-04-09 01:49:23,621 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 01:50:25,705 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 64, best val_loss 0.251009).
+2026-04-09 01:50:26,104 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 01:51:26,817 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 46, best val_loss 0.204947).
+2026-04-09 01:51:27,281 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 01:52:25,376 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 31, best val_loss 0.271883).
+2026-04-09 01:52:25,706 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 01:53:40,452 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 110 (best epoch 90, best val_loss 0.187979).
+2026-04-09 01:53:43,638 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 01:54:47,979 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.111345).
+2026-04-09 01:54:48,428 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 01:55:43,736 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.112908).
+2026-04-09 01:55:44,083 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 01:56:55,262 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 70, best val_loss 0.103336).
+2026-04-09 01:56:55,613 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 01:57:59,070 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.134149).
+2026-04-09 01:58:00,733 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 01:59:08,494 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 49, best val_loss 0.105092).
+2026-04-09 01:59:08,943 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 02:04:35,015 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 27, best val_loss 0.140462).
+2026-04-09 02:04:35,384 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 02:09:03,159 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 30, best val_loss 0.174480).
+2026-04-09 02:09:03,579 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 02:13:20,737 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 71, best val_loss 0.123345).
+2026-04-09 02:13:21,036 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 02:17:43,586 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 61, best val_loss 0.170986).
+2026-04-09 02:17:44,044 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 02:21:48,739 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.132118).
+2026-04-09 02:21:49,121 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 02:22:09,728 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_01/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_01 rnn baseline train+eval] DONE 2026-04-09 02:22:10 =====
+===== [lalb_2024_02 rnn baseline train+eval] START 2026-04-09 02:22:10 =====
+2026-04-09 02:22:12,270 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 02:25:24,765 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 107 (best epoch 87, best val_loss 0.166427).
+2026-04-09 02:25:25,146 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 02:29:30,439 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 143 (best epoch 123, best val_loss 0.114185).
+2026-04-09 02:29:30,777 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 02:33:01,566 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 130 (best epoch 110, best val_loss 0.202442).
+2026-04-09 02:33:01,946 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 02:36:39,374 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 122 (best epoch 102, best val_loss 0.177283).
+2026-04-09 02:36:39,779 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 02:39:32,452 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.141706).
+2026-04-09 02:39:32,797 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 02:40:12,133 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 23, best val_loss 0.147600).
+2026-04-09 02:40:12,525 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 02:40:48,909 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 24, best val_loss 0.133194).
+2026-04-09 02:40:49,286 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 02:41:23,892 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 41, best val_loss 0.202590).
+2026-04-09 02:41:24,222 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 02:42:01,461 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.340963).
+2026-04-09 02:42:01,858 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 02:42:36,942 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 39, best val_loss 0.357267).
+2026-04-09 02:42:37,390 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 02:43:55,640 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.127678).
+2026-04-09 02:43:56,033 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 02:45:00,153 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.102399).
+2026-04-09 02:45:00,586 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 02:45:59,889 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 72, best val_loss 0.104803).
+2026-04-09 02:46:00,263 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 02:47:10,114 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.114967).
+2026-04-09 02:47:10,512 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 02:48:14,521 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 76, best val_loss 0.106833).
+2026-04-09 02:48:14,898 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 02:54:28,877 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 132 (best epoch 112, best val_loss 0.142607).
+2026-04-09 02:54:29,288 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 02:59:07,280 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 41, best val_loss 0.139039).
+2026-04-09 02:59:07,646 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 03:06:42,488 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 156 (best epoch 136, best val_loss 0.178535).
+2026-04-09 03:06:42,847 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 03:12:23,258 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 125 (best epoch 105, best val_loss 0.144913).
+2026-04-09 03:12:23,638 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 03:17:21,433 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 104 (best epoch 84, best val_loss 0.134996).
+2026-04-09 03:17:21,940 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 03:17:39,786 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_02/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_02 rnn baseline train+eval] DONE 2026-04-09 03:17:40 =====
+===== [lalb_2024_03 rnn baseline train+eval] START 2026-04-09 03:17:40 =====
+2026-04-09 03:17:42,209 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 03:18:55,576 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 122 (best epoch 102, best val_loss 0.096476).
+2026-04-09 03:18:55,917 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 03:20:06,336 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.088094).
+2026-04-09 03:20:06,796 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 03:21:10,153 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 101 (best epoch 81, best val_loss 0.086992).
+2026-04-09 03:21:10,520 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 03:22:13,547 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 74, best val_loss 0.099141).
+2026-04-09 03:22:13,930 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 03:23:08,282 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 71, best val_loss 0.098994).
+2026-04-09 03:23:08,675 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 03:23:55,556 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 133 (best epoch 113, best val_loss 0.081376).
+2026-04-09 03:23:55,904 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 03:24:30,049 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 104 (best epoch 84, best val_loss 0.112607).
+2026-04-09 03:24:30,377 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 03:25:04,192 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 6, best val_loss 0.273498).
+2026-04-09 03:25:05,835 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 03:25:54,614 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 148 (best epoch 128, best val_loss 0.091342).
+2026-04-09 03:25:54,961 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 03:26:26,380 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 50, best val_loss 0.182965).
+2026-04-09 03:26:26,664 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 03:30:10,608 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 28, best val_loss 0.158082).
+2026-04-09 03:30:11,043 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 03:36:15,447 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 172 (best epoch 152, best val_loss 0.143523).
+2026-04-09 03:36:15,926 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 03:42:03,915 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 154 (best epoch 134, best val_loss 0.098702).
+2026-04-09 03:42:04,292 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 03:46:33,859 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.120741).
+2026-04-09 03:46:35,513 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 03:51:19,501 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 129 (best epoch 109, best val_loss 0.118880).
+2026-04-09 03:51:19,794 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 03:56:52,462 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.116146).
+2026-04-09 03:56:52,748 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 04:02:31,892 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 78, best val_loss 0.089325).
+2026-04-09 04:02:32,132 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 04:08:14,026 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 30, best val_loss 0.147300).
+2026-04-09 04:08:14,366 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 04:14:02,600 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 35, best val_loss 0.103838).
+2026-04-09 04:14:02,874 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 04:19:46,301 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 45, best val_loss 0.130933).
+2026-04-09 04:19:46,625 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 04:20:06,574 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_03/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_03 rnn baseline train+eval] DONE 2026-04-09 04:20:06 =====
+===== [lalb_2024_04 rnn baseline train+eval] START 2026-04-09 04:20:07 =====
+2026-04-09 04:20:09,080 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 04:20:47,518 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 106 (best epoch 86, best val_loss 0.102283).
+2026-04-09 04:20:47,895 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 04:21:31,364 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 125 (best epoch 105, best val_loss 0.097358).
+2026-04-09 04:21:31,630 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 04:22:07,737 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 53, best val_loss 0.094385).
+2026-04-09 04:22:08,011 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 04:22:44,448 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 6, best val_loss 0.170541).
+2026-04-09 04:22:44,705 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 04:23:25,138 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 110 (best epoch 90, best val_loss 0.230398).
+2026-04-09 04:23:25,397 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 04:24:18,215 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 68, best val_loss 0.150322).
+2026-04-09 04:24:18,536 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 04:25:16,174 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 74, best val_loss 0.143328).
+2026-04-09 04:25:16,449 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 04:26:17,373 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.232348).
+2026-04-09 04:26:17,674 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 04:27:14,431 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.133308).
+2026-04-09 04:27:14,728 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 04:28:10,498 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 69, best val_loss 0.101089).
+2026-04-09 04:28:10,804 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 04:30:43,315 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 49, best val_loss 0.133005).
+2026-04-09 04:30:43,919 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 04:33:58,108 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 125 (best epoch 105, best val_loss 0.165850).
+2026-04-09 04:33:58,424 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 04:36:33,910 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.168496).
+2026-04-09 04:36:34,172 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 04:39:09,546 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 104 (best epoch 84, best val_loss 0.128833).
+2026-04-09 04:39:09,844 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 04:41:43,568 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 42, best val_loss 0.145193).
+2026-04-09 04:41:43,908 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 04:46:25,190 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.120127).
+2026-04-09 04:46:25,848 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 04:52:29,440 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 130 (best epoch 110, best val_loss 0.121555).
+2026-04-09 04:52:31,263 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 04:59:29,015 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 144 (best epoch 124, best val_loss 0.128980).
+2026-04-09 04:59:29,415 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 05:04:24,333 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 34, best val_loss 0.140711).
+2026-04-09 05:04:24,607 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 05:09:10,680 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 51, best val_loss 0.145691).
+2026-04-09 05:09:10,966 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 05:09:30,123 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_04/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_04 rnn baseline train+eval] DONE 2026-04-09 05:09:30 =====
+===== [lalb_2024_05 rnn baseline train+eval] START 2026-04-09 05:09:30 =====
+2026-04-09 05:09:32,582 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 05:10:18,441 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 61, best val_loss 0.136246).
+2026-04-09 05:10:18,821 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 05:10:58,678 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 69, best val_loss 0.105040).
+2026-04-09 05:10:59,979 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 05:11:43,505 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 60, best val_loss 0.097709).
+2026-04-09 05:11:44,215 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 05:12:54,180 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 153 (best epoch 133, best val_loss 0.163882).
+2026-04-09 05:12:54,469 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 05:13:49,423 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.088835).
+2026-04-09 05:13:49,700 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 05:14:40,465 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 124 (best epoch 104, best val_loss 0.157520).
+2026-04-09 05:14:40,725 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 05:15:22,037 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 45, best val_loss 0.119859).
+2026-04-09 05:15:22,314 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 05:16:03,094 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 53, best val_loss 0.167010).
+2026-04-09 05:16:03,405 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 05:16:41,648 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 51, best val_loss 0.192886).
+2026-04-09 05:16:41,928 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 05:17:22,353 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 45, best val_loss 0.166896).
+2026-04-09 05:17:22,630 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 05:23:56,895 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 158 (best epoch 138, best val_loss 0.122658).
+2026-04-09 05:23:57,478 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 05:29:29,216 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 138 (best epoch 118, best val_loss 0.118085).
+2026-04-09 05:29:29,431 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 05:33:41,444 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 74, best val_loss 0.159439).
+2026-04-09 05:33:41,645 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 05:40:48,770 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 166 (best epoch 146, best val_loss 0.211456).
+2026-04-09 05:40:49,074 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 05:46:33,889 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 140 (best epoch 120, best val_loss 0.116474).
+2026-04-09 05:46:34,923 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 05:52:55,314 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 31, best val_loss 0.132986).
+2026-04-09 05:52:55,571 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 05:59:17,235 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 32, best val_loss 0.117207).
+2026-04-09 05:59:17,517 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 06:07:06,008 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 123 (best epoch 103, best val_loss 0.101330).
+2026-04-09 06:07:06,256 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 06:15:14,108 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 123 (best epoch 103, best val_loss 0.148858).
+2026-04-09 06:15:14,388 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 06:21:33,453 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 55, best val_loss 0.140299).
+2026-04-09 06:21:33,719 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 06:21:58,773 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_05/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_05 rnn baseline train+eval] DONE 2026-04-09 06:21:59 =====
+===== [lalb_2024_06 rnn baseline train+eval] START 2026-04-09 06:22:01 =====
+2026-04-09 06:22:04,169 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 06:22:37,293 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.109905).
+2026-04-09 06:22:37,501 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 06:23:03,801 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 79, best val_loss 0.094300).
+2026-04-09 06:23:04,012 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 06:23:37,135 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 124 (best epoch 104, best val_loss 0.083855).
+2026-04-09 06:23:37,443 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 06:24:07,428 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.081064).
+2026-04-09 06:24:07,649 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 06:24:34,129 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 80, best val_loss 0.115979).
+2026-04-09 06:24:34,431 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 06:25:06,633 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 43, best val_loss 0.187773).
+2026-04-09 06:25:06,906 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 06:25:37,404 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 17, best val_loss 0.385236).
+2026-04-09 06:25:37,670 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 06:26:08,109 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 25, best val_loss 0.295046).
+2026-04-09 06:26:08,403 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 06:26:39,629 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 45, best val_loss 0.296495).
+2026-04-09 06:26:39,855 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 06:27:11,112 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 53, best val_loss 0.209811).
+2026-04-09 06:27:11,348 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 06:30:53,103 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 101 (best epoch 81, best val_loss 0.132212).
+2026-04-09 06:30:53,952 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 06:36:20,937 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 157 (best epoch 137, best val_loss 0.084564).
+2026-04-09 06:36:21,192 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 06:41:10,609 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 139 (best epoch 119, best val_loss 0.100122).
+2026-04-09 06:41:10,860 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 06:44:44,926 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 43, best val_loss 0.111132).
+2026-04-09 06:44:45,193 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 06:49:10,480 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 126 (best epoch 106, best val_loss 0.104301).
+2026-04-09 06:49:10,748 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 06:54:46,874 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 61, best val_loss 0.179728).
+2026-04-09 06:54:47,109 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 07:01:03,006 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 113 (best epoch 93, best val_loss 0.146432).
+2026-04-09 07:01:03,293 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 07:08:10,528 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 129 (best epoch 109, best val_loss 0.114058).
+2026-04-09 07:08:10,781 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 07:14:34,923 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.153788).
+2026-04-09 07:14:35,201 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 07:22:44,234 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 143 (best epoch 123, best val_loss 0.107711).
+2026-04-09 07:22:47,503 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 07:23:08,951 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_06/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_06 rnn baseline train+eval] DONE 2026-04-09 07:23:09 =====
+===== [lalb_2024_07 rnn baseline train+eval] START 2026-04-09 07:23:09 =====
+2026-04-09 07:23:11,961 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 07:23:49,733 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 133 (best epoch 113, best val_loss 0.145185).
+2026-04-09 07:23:49,954 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 07:24:23,090 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.111921).
+2026-04-09 07:24:23,331 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 07:24:49,811 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 48, best val_loss 0.100574).
+2026-04-09 07:24:50,049 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 07:25:35,071 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 167 (best epoch 147, best val_loss 0.080666).
+2026-04-09 07:25:35,318 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 07:26:02,952 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 102 (best epoch 82, best val_loss 0.099810).
+2026-04-09 07:26:03,172 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 07:26:30,957 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 16, best val_loss 0.223228).
+2026-04-09 07:26:31,227 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 07:26:57,317 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 39, best val_loss 0.322918).
+2026-04-09 07:26:57,618 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 07:27:24,651 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 24, best val_loss 0.243417).
+2026-04-09 07:27:24,892 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 07:27:51,880 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 33, best val_loss 0.293690).
+2026-04-09 07:27:52,121 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 07:28:18,663 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 37, best val_loss 0.311519).
+2026-04-09 07:28:18,905 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 07:31:40,105 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 53, best val_loss 0.150696).
+2026-04-09 07:31:40,406 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 07:35:03,069 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 69, best val_loss 0.116855).
+2026-04-09 07:35:03,403 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 07:38:23,927 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 10, best val_loss 0.117128).
+2026-04-09 07:38:24,187 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 07:41:38,946 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 65, best val_loss 0.119356).
+2026-04-09 07:41:39,236 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 07:45:02,735 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 76, best val_loss 0.100188).
+2026-04-09 07:45:02,900 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 07:51:48,192 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 132 (best epoch 112, best val_loss 0.148219).
+2026-04-09 07:51:48,523 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 07:56:42,802 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.096271).
+2026-04-09 07:56:43,240 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 08:01:49,401 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 75, best val_loss 0.166670).
+2026-04-09 08:01:49,669 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 08:09:07,634 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 142 (best epoch 122, best val_loss 0.163223).
+2026-04-09 08:09:07,884 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 08:16:05,809 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 133 (best epoch 113, best val_loss 0.127910).
+2026-04-09 08:16:07,160 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 08:16:27,826 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_07/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_07 rnn baseline train+eval] DONE 2026-04-09 08:16:28 =====
+===== [lalb_2024_08 rnn baseline train+eval] START 2026-04-09 08:16:28 =====
+2026-04-09 08:16:30,179 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 08:16:52,105 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 68, best val_loss 0.075724).
+2026-04-09 08:16:52,339 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 08:17:12,911 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.072948).
+2026-04-09 08:17:13,208 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 08:17:36,685 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 116 (best epoch 96, best val_loss 0.122561).
+2026-04-09 08:17:36,999 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 08:18:00,055 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 109 (best epoch 89, best val_loss 0.085649).
+2026-04-09 08:18:00,325 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 08:18:21,163 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 77, best val_loss 0.088489).
+2026-04-09 08:18:21,358 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 08:20:17,404 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 123 (best epoch 103, best val_loss 0.085966).
+2026-04-09 08:20:17,592 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 08:21:54,982 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 57, best val_loss 0.080226).
+2026-04-09 08:21:55,217 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 08:23:33,656 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 29, best val_loss 0.143462).
+2026-04-09 08:23:34,024 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 08:25:54,625 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 150 (best epoch 130, best val_loss 0.107247).
+2026-04-09 08:25:54,898 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 08:27:28,824 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 66, best val_loss 0.095053).
+2026-04-09 08:27:29,765 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 08:30:23,140 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 35, best val_loss 0.101600).
+2026-04-09 08:30:23,748 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 08:36:26,328 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 190 (best epoch 170, best val_loss 0.112935).
+2026-04-09 08:36:26,568 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 08:40:04,879 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 125 (best epoch 105, best val_loss 0.071947).
+2026-04-09 08:40:05,132 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 08:44:42,023 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 153 (best epoch 133, best val_loss 0.091275).
+2026-04-09 08:44:42,302 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 08:50:00,476 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 178 (best epoch 158, best val_loss 0.139590).
+2026-04-09 08:50:00,669 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 08:55:28,123 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 43, best val_loss 0.082977).
+2026-04-09 08:55:28,380 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 09:02:53,194 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 137 (best epoch 117, best val_loss 0.090809).
+2026-04-09 09:02:53,426 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 09:10:07,276 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 126 (best epoch 106, best val_loss 0.112140).
+2026-04-09 09:10:07,558 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 09:16:36,352 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 125 (best epoch 105, best val_loss 0.069753).
+2026-04-09 09:16:36,622 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 09:27:24,283 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 194 (best epoch 174, best val_loss 0.097133).
+2026-04-09 09:27:24,610 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 09:27:42,717 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_08/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_08 rnn baseline train+eval] DONE 2026-04-09 09:27:43 =====
+===== [lalb_2024_09 rnn baseline train+eval] START 2026-04-09 09:27:43 =====
+2026-04-09 09:27:45,269 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 09:28:12,610 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 124 (best epoch 104, best val_loss 0.100497).
+2026-04-09 09:28:12,823 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 09:28:43,914 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 143 (best epoch 123, best val_loss 0.081476).
+2026-04-09 09:28:44,125 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 09:29:05,350 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 78, best val_loss 0.080325).
+2026-04-09 09:29:05,635 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 09:29:26,890 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 7, best val_loss 0.152136).
+2026-04-09 09:29:27,107 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 09:29:48,381 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.075142).
+2026-04-09 09:29:48,693 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 09:30:08,953 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 26, best val_loss 0.183303).
+2026-04-09 09:30:09,253 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 09:30:29,487 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 31, best val_loss 0.110825).
+2026-04-09 09:30:31,687 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 09:30:53,322 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 47, best val_loss 0.761476).
+2026-04-09 09:30:57,452 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 09:31:18,353 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 25, best val_loss 0.129727).
+2026-04-09 09:31:18,675 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 09:31:39,201 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 63, best val_loss 0.102987).
+2026-04-09 09:31:39,475 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 09:34:10,065 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 71, best val_loss 0.168168).
+2026-04-09 09:34:10,360 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 09:37:26,693 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 127 (best epoch 107, best val_loss 0.094470).
+2026-04-09 09:37:26,997 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 09:41:12,637 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 131 (best epoch 111, best val_loss 0.069328).
+2026-04-09 09:41:12,955 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 09:44:48,219 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.253800).
+2026-04-09 09:44:48,574 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 09:47:42,957 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 21, best val_loss 0.216319).
+2026-04-09 09:47:43,169 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 09:51:28,206 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 41, best val_loss 0.097065).
+2026-04-09 09:51:28,496 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 09:55:16,283 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 74, best val_loss 0.108987).
+2026-04-09 09:55:17,260 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 09:58:52,662 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 77, best val_loss 0.136168).
+2026-04-09 09:58:52,960 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 10:02:29,364 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 42, best val_loss 0.158952).
+2026-04-09 10:02:29,579 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 10:06:05,191 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 30, best val_loss 0.186712).
+2026-04-09 10:06:05,455 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 10:06:29,566 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_09/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_09 rnn baseline train+eval] DONE 2026-04-09 10:06:33 =====
+===== [lalb_2024_10 rnn baseline train+eval] START 2026-04-09 10:06:35 =====
+2026-04-09 10:06:39,670 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 10:07:03,690 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 64, best val_loss 0.144292).
+2026-04-09 10:07:03,888 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 10:07:30,709 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 118 (best epoch 98, best val_loss 0.076793).
+2026-04-09 10:07:30,964 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 10:07:58,235 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 122 (best epoch 102, best val_loss 0.092561).
+2026-04-09 10:07:59,391 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 10:08:20,567 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 69, best val_loss 0.113281).
+2026-04-09 10:08:20,834 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 10:08:42,938 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 57, best val_loss 0.108813).
+2026-04-09 10:08:43,165 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 10:09:03,721 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 45, best val_loss 0.105973).
+2026-04-09 10:09:03,970 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 10:09:29,045 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 39, best val_loss 0.142739).
+2026-04-09 10:09:29,407 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 10:09:53,547 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 3, best val_loss 0.156302).
+2026-04-09 10:09:53,838 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 10:10:16,456 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.119535).
+2026-04-09 10:10:16,711 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 10:10:38,426 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 16, best val_loss 0.419134).
+2026-04-09 10:10:38,821 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 10:12:54,798 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 74, best val_loss 0.175033).
+2026-04-09 10:12:55,208 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 10:14:59,396 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 77, best val_loss 0.178757).
+2026-04-09 10:15:00,684 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 10:17:09,512 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 52, best val_loss 0.289961).
+2026-04-09 10:17:09,754 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 10:19:19,845 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 70, best val_loss 0.184646).
+2026-04-09 10:19:20,110 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 10:21:33,249 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 55, best val_loss 0.198336).
+2026-04-09 10:21:33,596 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 10:24:30,609 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 39, best val_loss 0.140069).
+2026-04-09 10:24:33,664 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 10:27:37,496 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 71, best val_loss 0.179594).
+2026-04-09 10:27:37,824 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 10:31:48,496 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 133 (best epoch 113, best val_loss 0.118192).
+2026-04-09 10:31:48,854 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 10:34:54,310 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 10, best val_loss 0.213630).
+2026-04-09 10:34:54,620 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 10:37:58,190 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 28, best val_loss 0.181478).
+2026-04-09 10:37:58,480 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 10:38:13,943 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_10/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_10 rnn baseline train+eval] DONE 2026-04-09 10:38:14 =====
+===== [lalb_2024_11 rnn baseline train+eval] START 2026-04-09 10:38:14 =====
+2026-04-09 10:38:16,420 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 10:38:42,086 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 74, best val_loss 0.160626).
+2026-04-09 10:38:42,442 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 10:39:06,312 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 79, best val_loss 0.092086).
+2026-04-09 10:39:06,560 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 10:39:35,287 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 123 (best epoch 103, best val_loss 0.078656).
+2026-04-09 10:39:35,608 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 10:39:59,199 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 42, best val_loss 0.171160).
+2026-04-09 10:39:59,645 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 10:40:35,170 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 143 (best epoch 123, best val_loss 0.078191).
+2026-04-09 10:40:37,993 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 10:40:56,231 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 61, best val_loss 0.096524).
+2026-04-09 10:40:56,750 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 10:41:19,162 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 125 (best epoch 105, best val_loss 0.177825).
+2026-04-09 10:41:19,486 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 10:41:41,107 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.099954).
+2026-04-09 10:41:41,412 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 10:41:58,635 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 61, best val_loss 0.097152).
+2026-04-09 10:41:58,916 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 10:42:20,317 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 125 (best epoch 105, best val_loss 0.087369).
+2026-04-09 10:42:20,639 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 10:44:30,116 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 50, best val_loss 0.118980).
+2026-04-09 10:44:30,414 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 10:47:21,110 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 122 (best epoch 102, best val_loss 0.197387).
+2026-04-09 10:47:21,414 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 10:50:07,341 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 122 (best epoch 102, best val_loss 0.147476).
+2026-04-09 10:50:07,647 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 10:52:42,942 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 73, best val_loss 0.243788).
+2026-04-09 10:52:43,306 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 10:55:07,192 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 43, best val_loss 0.163158).
+2026-04-09 10:55:07,459 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 11:00:53,752 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 167 (best epoch 147, best val_loss 0.115357).
+2026-04-09 11:00:54,018 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 11:04:14,878 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 24, best val_loss 0.127231).
+2026-04-09 11:04:15,152 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 11:07:45,380 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.158280).
+2026-04-09 11:07:45,790 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 11:12:29,743 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 145 (best epoch 125, best val_loss 0.139053).
+2026-04-09 11:12:30,110 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 11:15:40,568 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 70, best val_loss 0.118688).
+2026-04-09 11:15:41,007 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 11:15:57,881 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_11/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_11 rnn baseline train+eval] DONE 2026-04-09 11:15:58 =====
+===== [lalb_2024_12 rnn baseline train+eval] START 2026-04-09 11:15:59 =====
+2026-04-09 11:16:02,560 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-09 11:16:20,298 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 53, best val_loss 0.091623).
+2026-04-09 11:16:20,987 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_1
+2026-04-09 11:16:40,767 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.079514).
+2026-04-09 11:16:41,121 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_2
+2026-04-09 11:16:57,428 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 56, best val_loss 0.072544).
+2026-04-09 11:16:57,754 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_3
+2026-04-09 11:17:15,901 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 56, best val_loss 0.081077).
+2026-04-09 11:17:16,323 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_4
+2026-04-09 11:17:40,629 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 122 (best epoch 102, best val_loss 0.102403).
+2026-04-09 11:17:41,170 INFO marinecadastre_ais_pipeline.training: Trained group_a / rnn / fold_5
+2026-04-09 11:18:02,149 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 65, best val_loss 0.107672).
+2026-04-09 11:18:02,621 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_1
+2026-04-09 11:18:21,435 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 51, best val_loss 0.088201).
+2026-04-09 11:18:22,017 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_2
+2026-04-09 11:18:42,468 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 33, best val_loss 0.067765).
+2026-04-09 11:18:42,837 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_3
+2026-04-09 11:19:00,313 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 68, best val_loss 0.092307).
+2026-04-09 11:19:00,770 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_4
+2026-04-09 11:19:19,971 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 63, best val_loss 0.051937).
+2026-04-09 11:19:20,822 INFO marinecadastre_ais_pipeline.training: Trained group_b / rnn / fold_5
+2026-04-09 11:21:22,511 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 10, best val_loss 0.263904).
+2026-04-09 11:21:22,787 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_1
+2026-04-09 11:23:19,094 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 54, best val_loss 0.095072).
+2026-04-09 11:23:19,464 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_2
+2026-04-09 11:25:13,850 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 75, best val_loss 0.140721).
+2026-04-09 11:25:14,150 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_3
+2026-04-09 11:27:10,060 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 21, best val_loss 0.132854).
+2026-04-09 11:27:10,342 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_4
+2026-04-09 11:29:08,976 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 101 (best epoch 81, best val_loss 0.139285).
+2026-04-09 11:29:09,761 INFO marinecadastre_ais_pipeline.training: Trained group_c / rnn / fold_5
+2026-04-09 11:32:15,669 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 57, best val_loss 0.093925).
+2026-04-09 11:32:16,010 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_1
+2026-04-09 11:35:57,486 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 124 (best epoch 104, best val_loss 0.106710).
+2026-04-09 11:35:57,863 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_2
+2026-04-09 11:39:55,978 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 121 (best epoch 101, best val_loss 0.121419).
+2026-04-09 11:39:56,333 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_3
+2026-04-09 11:45:01,701 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 147 (best epoch 127, best val_loss 0.095170).
+2026-04-09 11:45:02,015 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_4
+2026-04-09 11:47:52,800 INFO marinecadastre_ais_pipeline.training: Early stopped rnn at epoch 100 (best epoch 69, best val_loss 0.091460).
+2026-04-09 11:47:53,141 INFO marinecadastre_ais_pipeline.training: Trained global / rnn / fold_5
+2026-04-09 11:48:07,852 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_12/training/_namespaced/rnn_baseline/evaluation_summary.csv
+===== [lalb_2024_12 rnn baseline train+eval] DONE 2026-04-09 11:48:08 =====

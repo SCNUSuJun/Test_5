@@ -25,6 +25,14 @@ class SequenceRegressor(nn.Module):
                 num_layers=num_layers,
                 batch_first=True,
             )
+        elif model_name == "rnn":
+            self.rnn = nn.RNN(
+                input_size=input_size,
+                hidden_size=hidden_size,
+                num_layers=num_layers,
+                batch_first=True,
+                nonlinearity="tanh",
+            )
         else:
             raise ValueError(f"Unsupported model: {model_name}")
         output_size = hidden_size * (2 if bidirectional else 1)

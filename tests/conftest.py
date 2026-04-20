@@ -88,6 +88,11 @@ def make_config(tmp_path: Path):
             training=TrainingConfig(
                 models=["lstm", "gru", "bilstm"],
                 online_models=["lstm", "gru"],
+                global_baseline_enabled=False,
+                global_baseline_name="global",
+                global_baseline_models=["lstm", "gru", "bilstm"],
+                global_baseline_online_models=["lstm", "gru"],
+                skip_existing_folds=False,
                 hidden_size=8,
                 num_layers=1,
                 batch_size=2,
@@ -102,6 +107,10 @@ def make_config(tmp_path: Path):
                 adam_beta2=0.999,
                 adam_eps=1e-8,
                 device="cpu",
+                early_stopping_enabled=False,
+                early_stopping_patience=5,
+                early_stopping_min_delta=1e-4,
+                early_stopping_min_epochs=1,
             ),
             evaluation=EvaluationConfig(
                 rolling_enabled=True,

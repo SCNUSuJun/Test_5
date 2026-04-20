@@ -1,0 +1,91 @@
+\chapter{Necessary Input and Output Samples}
+\section{Representative Raw Input Rows}
+Source file: \texttt{datasets/AIS\_2024\_06\_01.zip}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{L{0.14\textwidth}L{0.25\textwidth}L{0.09\textwidth}L{0.10\textwidth}L{0.07\textwidth}L{0.07\textwidth}L{0.12\textwidth}}
+\toprule
+MMSI & BaseDateTime & LAT & LON & SOG & COG & Type/Class \\
+\midrule
+\endfirsthead
+\toprule
+MMSI & BaseDateTime & LAT & LON & SOG & COG & Type/Class \\
+\midrule
+\endhead
+305140000 & 2024-06-01 00:00:00 & 33.8577 & -78.0226 & 13.7 & 206.0 & 70/A \\
+477430100 & 2024-06-01 00:00:00 & 35.3452 & -121.8732 & 19.9 & 328.1 & 71/A \\
+368196480 & 2024-06-01 00:00:01 & 26.8570 & -80.0703 & 0.0 & 360.0 & 37/B \\
+636021005 & 2024-06-01 00:00:01 & 21.1060 & -158.7097 & 11.1 & 259.7 & 79/A \\
+338326628 & 2024-06-01 00:00:01 & 33.7179 & -118.2779 & 0.0 & 326.8 & 37/B \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Representative Configuration File}
+\lstinputlisting[style=filelisting,language=PlainText]{../configs/lalb_jun2024.yaml}
+
+\section{Representative Output Summaries}
+\subsection{Cluster-to-Group Mapping}
+{\small\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{0.20\textwidth}L{0.60\textwidth}}
+\toprule
+Group & Cluster IDs \\
+\midrule
+\endfirsthead
+\toprule
+Group & Cluster IDs \\
+\midrule
+\endhead
+group\_a & 1, 6, 8, 9 \\
+group\_b & 2, 3, 7, 10 \\
+group\_c & 0, 4, 5, 11 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Training Group Counts}
+{\small
+\begin{longtable}{L{0.20\textwidth}rL{0.42\textwidth}}
+\toprule
+Group & Trajectories & Models \\
+\midrule
+\endfirsthead
+\toprule
+Group & Trajectories & Models \\
+\midrule
+\endhead
+group\_a & 527 & bilstm, gru, lstm \\
+group\_b & 508 & bilstm, gru, lstm \\
+group\_c & 975 & bilstm, gru, lstm \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Evaluation Summary}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{longtable}{L{0.14\textwidth}L{0.09\textwidth}L{0.11\textwidth}r r r}
+\toprule
+Group & Model & Protocol & Pos RMSE m & COG RMSE & SOG RMSE \\
+\midrule
+\endfirsthead
+\toprule
+Group & Model & Protocol & Pos RMSE m & COG RMSE & SOG RMSE \\
+\midrule
+\endhead
+group\_a & bilstm & offline & 95.845 & 11.695 & 0.392 \\
+group\_a & gru & offline & 208.219 & 48.673 & 1.198 \\
+group\_a & gru & online & 208.219 & 48.673 & 1.198 \\
+group\_a & lstm & offline & 314.407 & 48.513 & 1.114 \\
+group\_a & lstm & online & 314.407 & 48.513 & 1.114 \\
+group\_b & bilstm & offline & 90.129 & 1.415 & 0.178 \\
+group\_b & gru & offline & 244.540 & 34.023 & 2.549 \\
+group\_b & gru & online & 244.540 & 34.023 & 2.549 \\
+group\_b & lstm & offline & 283.164 & 33.320 & 2.407 \\
+group\_b & lstm & online & 283.164 & 33.320 & 2.407 \\
+group\_c & bilstm & offline & 135.510 & 6.379 & 0.167 \\
+group\_c & gru & offline & 256.907 & 46.078 & 1.228 \\
+group\_c & gru & online & 256.907 & 46.078 & 1.228 \\
+group\_c & lstm & offline & 343.309 & 45.297 & 1.240 \\
+group\_c & lstm & online & 343.309 & 45.297 & 1.240 \\
+\bottomrule
+\end{longtable}
+}

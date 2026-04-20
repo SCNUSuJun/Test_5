@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { margin: 0; background: white; font-family: "Times New Roman", "Noto Serif CJK SC", serif; }
+    .wrap { padding: 32px; width: 2200px; box-sizing: border-box; }
+    .mermaid { background: white; }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        background: "#ffffff",
+        primaryColor: "#ffffff",
+        primaryBorderColor: "#111111",
+        primaryTextColor: "#111111",
+        lineColor: "#111111",
+        secondaryColor: "#ffffff",
+        tertiaryColor: "#ffffff",
+        fontFamily: "\"Times New Roman\", \"Noto Serif CJK SC\", serif",
+        fontSize: "24px"
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "linear",
+        nodeSpacing: 45,
+        rankSpacing: 55,
+        useMaxWidth: false
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="mermaid">
+flowchart LR
+    A["轨迹样本"] --> B["按 grouped 或 global_selected 构造训练任务"]
+    B --> C["5 折交叉验证"]
+    C --> D["fold 内标准化"]
+    D --> E["模型训练"]
+    E --> F["验证集监控"]
+    F --> G["Early Stopping"]
+    G --> H["保存最优模型"]
+    H --> I["离线预测评估"]
+    I --> J["trajectory-level metrics"]
+    J --> K["month-level summary"]
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+===== [lalb_2024_06 global train+eval] START 2026-04-07 04:06:25 =====
+2026-04-07 04:06:27,877 INFO marinecadastre_ais_pipeline.training: Training on device mps
+2026-04-07 04:06:27,890 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / lstm / fold_1
+2026-04-07 04:06:27,897 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / lstm / fold_2
+2026-04-07 04:06:27,904 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / lstm / fold_3
+2026-04-07 04:06:27,911 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / lstm / fold_4
+2026-04-07 04:06:27,918 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / lstm / fold_5
+2026-04-07 04:06:27,927 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / bilstm / fold_1
+2026-04-07 04:06:27,933 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / bilstm / fold_2
+2026-04-07 04:06:27,940 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / bilstm / fold_3
+2026-04-07 04:06:27,946 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / bilstm / fold_4
+2026-04-07 04:06:27,952 INFO marinecadastre_ais_pipeline.training: Skipping existing group_a / bilstm / fold_5
+2026-04-07 04:06:27,959 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / lstm / fold_1
+2026-04-07 04:06:27,965 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / lstm / fold_2
+2026-04-07 04:06:27,971 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / lstm / fold_3
+2026-04-07 04:06:27,978 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / lstm / fold_4
+2026-04-07 04:06:27,985 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / lstm / fold_5
+2026-04-07 04:06:27,994 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / bilstm / fold_1
+2026-04-07 04:06:28,003 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / bilstm / fold_2
+2026-04-07 04:06:28,010 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / bilstm / fold_3
+2026-04-07 04:06:28,017 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / bilstm / fold_4
+2026-04-07 04:06:28,025 INFO marinecadastre_ais_pipeline.training: Skipping existing group_b / bilstm / fold_5
+2026-04-07 04:06:28,034 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / lstm / fold_1
+2026-04-07 04:06:28,042 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / lstm / fold_2
+2026-04-07 04:06:28,050 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / lstm / fold_3
+2026-04-07 04:06:28,058 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / lstm / fold_4
+2026-04-07 04:06:28,066 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / lstm / fold_5
+2026-04-07 04:06:28,076 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / bilstm / fold_1
+2026-04-07 04:06:28,084 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / bilstm / fold_2
+2026-04-07 04:06:28,094 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / bilstm / fold_3
+2026-04-07 04:06:28,104 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / bilstm / fold_4
+2026-04-07 04:06:28,112 INFO marinecadastre_ais_pipeline.training: Skipping existing group_c / bilstm / fold_5
+2026-04-07 04:09:22,811 INFO marinecadastre_ais_pipeline.training: Early stopped lstm at epoch 120 (best epoch 22, best val_loss 0.174399).
+2026-04-07 04:09:23,259 INFO marinecadastre_ais_pipeline.training: Trained global / lstm / fold_1
+2026-04-07 04:12:17,837 INFO marinecadastre_ais_pipeline.training: Early stopped lstm at epoch 120 (best epoch 26, best val_loss 0.142341).
+2026-04-07 04:12:18,762 INFO marinecadastre_ais_pipeline.training: Trained global / lstm / fold_2
+2026-04-07 04:15:08,216 INFO marinecadastre_ais_pipeline.training: Early stopped lstm at epoch 120 (best epoch 25, best val_loss 0.115451).
+2026-04-07 04:15:08,605 INFO marinecadastre_ais_pipeline.training: Trained global / lstm / fold_3
+2026-04-07 04:17:52,670 INFO marinecadastre_ais_pipeline.training: Early stopped lstm at epoch 120 (best epoch 18, best val_loss 0.155138).
+2026-04-07 04:17:53,125 INFO marinecadastre_ais_pipeline.training: Trained global / lstm / fold_4
+2026-04-07 04:20:48,835 INFO marinecadastre_ais_pipeline.training: Early stopped lstm at epoch 120 (best epoch 53, best val_loss 0.104577).
+2026-04-07 04:20:49,162 INFO marinecadastre_ais_pipeline.training: Trained global / lstm / fold_5
+2026-04-07 04:29:17,840 INFO marinecadastre_ais_pipeline.training: Early stopped bilstm at epoch 156 (best epoch 136, best val_loss 0.007167).
+2026-04-07 04:29:26,845 INFO marinecadastre_ais_pipeline.training: Trained global / bilstm / fold_1
+2026-04-07 04:36:15,018 INFO marinecadastre_ais_pipeline.training: Early stopped bilstm at epoch 122 (best epoch 102, best val_loss 0.002162).
+2026-04-07 04:36:15,447 INFO marinecadastre_ais_pipeline.training: Trained global / bilstm / fold_2
+2026-04-07 04:42:38,264 INFO marinecadastre_ais_pipeline.training: Early stopped bilstm at epoch 120 (best epoch 62, best val_loss 0.002295).
+2026-04-07 04:42:38,692 INFO marinecadastre_ais_pipeline.training: Trained global / bilstm / fold_3
+2026-04-07 04:48:58,467 INFO marinecadastre_ais_pipeline.training: Early stopped bilstm at epoch 120 (best epoch 95, best val_loss 0.006261).
+2026-04-07 04:48:58,872 INFO marinecadastre_ais_pipeline.training: Trained global / bilstm / fold_4
+2026-04-07 04:55:51,293 INFO marinecadastre_ais_pipeline.training: Early stopped bilstm at epoch 120 (best epoch 95, best val_loss 0.002628).
+2026-04-07 04:55:52,054 INFO marinecadastre_ais_pipeline.training: Trained global / bilstm / fold_5
+2026-04-07 04:58:45,926 INFO marinecadastre_ais_pipeline.evaluation: Saved evaluation summary to /Volumes/毕设实验/test5/data/outputs/lalb_2024_06/training/evaluation_summary.csv
+===== [lalb_2024_06 global train+eval] DONE 2026-04-07 04:58:46 =====

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { margin: 0; background: white; font-family: "Times New Roman", "Noto Serif CJK SC", serif; }
+    .wrap { padding: 32px; width: 2200px; box-sizing: border-box; }
+    .mermaid { background: white; }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        background: "#ffffff",
+        primaryColor: "#ffffff",
+        primaryBorderColor: "#111111",
+        primaryTextColor: "#111111",
+        lineColor: "#111111",
+        secondaryColor: "#ffffff",
+        tertiaryColor: "#ffffff",
+        fontFamily: "\"Times New Roman\", \"Noto Serif CJK SC\", serif",
+        fontSize: "24px"
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "linear",
+        nodeSpacing: 45,
+        rankSpacing: 55,
+        useMaxWidth: false
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="mermaid">
+flowchart TB
+    A["AIS 原始广播点数据"] --> B["点级数据清洗与筛选"]
+    B --> C["轨迹分段、重构与样本构造"]
+    C --> D["基于 LCSS 的轨迹相似性计算"]
+    D --> E["基于相似图的 spectral clustering"]
+    E --> F["聚类结果 review 与 group_mapping 构建"]
+
+    F --> G1["grouped 建模<br/>按 group_a / group_b / group_c 分组训练"]
+    F --> G2["global_selected 基线<br/>三组已选轨迹去重并集统一训练"]
+
+    G1 --> H["RNN / LSTM / GRU / Bi-LSTM"]
+    G2 --> H
+
+    H --> I["5 折交叉验证与 Early Stopping"]
+    I --> J["轨迹预测结果输出"]
+    J --> K["Position RMSE / COG RMSE / SOG RMSE / normalized_rmse_mean"]
+    K --> L["grouped 与 global_selected 对比<br/>四模型横向比较"]
+    </div>
+  </div>
+</body>
+</html>

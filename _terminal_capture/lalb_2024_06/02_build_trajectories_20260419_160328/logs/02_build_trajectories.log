@@ -1,0 +1,2 @@
+2026-04-19 16:03:52,112 INFO marinecadastre_ais_pipeline.trajectories: Running build-trajectories with 4 worker processes.
+2026-04-19 16:04:17,977 INFO marinecadastre_ais_pipeline.trajectories: Wrote 2437 trajectories to /Volumes/毕设实验/test5/_terminal_capture/lalb_2024_06/02_build_trajectories_20260419_160328/run/intermediate/trajectories/trajectories.parquet

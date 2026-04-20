@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { margin: 0; background: white; font-family: "Times New Roman", "Noto Serif CJK SC", serif; }
+    .wrap { padding: 32px; width: 2200px; box-sizing: border-box; }
+    .mermaid { background: white; }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        background: "#ffffff",
+        primaryColor: "#ffffff",
+        primaryBorderColor: "#111111",
+        primaryTextColor: "#111111",
+        lineColor: "#111111",
+        secondaryColor: "#ffffff",
+        tertiaryColor: "#ffffff",
+        fontFamily: "\"Times New Roman\", \"Noto Serif CJK SC\", serif",
+        fontSize: "24px"
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "linear",
+        nodeSpacing: 45,
+        rankSpacing: 55,
+        useMaxWidth: false
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="mermaid">
+flowchart TB
+    A["月度评估结果"] --> B["四模型横向比较"]
+    A --> C["grouped 与 global_selected 对比"]
+    A --> D["trajectory-level 误差分布分析"]
+    A --> E["真实轨迹 vs 预测轨迹可视化"]
+
+    B --> F["不同模型容量下的性能差异"]
+    C --> G["分组训练收益是否稳定"]
+    D --> H["误差长尾与困难样本特征"]
+    E --> I["模型在典型轨迹上的实际跟随能力"]
+
+    F --> J["最终结论"]
+    G --> J
+    H --> J
+    I --> J
+    </div>
+  </div>
+</body>
+</html>

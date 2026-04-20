@@ -1,0 +1,879 @@
+%% =====================================================================
+%% Graduation Thesis -- English version
+%% Uses the University of Aberdeen abdnthesis.cls provided in the template
+%% Compile with: xelatex -> bibtex -> xelatex -> xelatex
+%% =====================================================================
+\documentclass[bsc]{abdnthesis}
+
+\usepackage[round,colon,authoryear]{natbib}
+\setlength{\bibsep}{0pt}
+\bibliographystyle{apalike}
+
+\usepackage{hyperref}
+
+\usepackage{fontspec}
+\graphicspath{{./}{./figures/}{./figures/review/}{./figures/paper/}{./fixed_thesis_pkg/}{./template_unzipped/Graduation Thesis_ Project Report Template/}{./thesis_cn_template_pkg/}}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{url}
+\usepackage{caption}
+\setlength{\emergencystretch}{3em}
+
+\title{Improving Ship Trajectory Prediction and marine traffic optimization via AIS Trajectory Clustering and Grouped Sequence Modelling}
+\author{SuJun-苏俊}
+\school{Department of Computing Science}
+\date{2026}
+
+\newcommand{\abdnlogofileen}{abdnshield.pdf}
+\IfFileExists{abdnshield.pdf}{}{%
+  \IfFileExists{fixed_thesis_pkg/abdnshield.pdf}{\renewcommand{\abdnlogofileen}{fixed_thesis_pkg/abdnshield.pdf}}{%
+    \IfFileExists{template_unzipped/Graduation Thesis_ Project Report Template/abdnshield.pdf}{\renewcommand{\abdnlogofileen}{template_unzipped/Graduation Thesis_ Project Report Template/abdnshield.pdf}}{%
+      \IfFileExists{thesis_cn_template_pkg/abdnshield.pdf}{\renewcommand{\abdnlogofileen}{thesis_cn_template_pkg/abdnshield.pdf}}{}
+    }%
+  }%
+}
+
+\makeatletter
+\renewcommand \@maketitle{%
+    \newpage%
+    \null%
+    \vspace*{8em}%
+    \begin{center}%
+      \begin{minipage}{9cm}
+        \begin{center}%
+          {\huge \bfseries \@title}%
+        \end{center}%
+      \end{minipage}\\[2em]%
+      {\Large \itshape \@author}\\%
+    \end{center}%
+    \vfill%
+    \begin{center}%
+    A dissertation submitted in partial fulfilment \\
+    of the requirements for the degree of \\
+    \textbf{\@degree@string} \\
+    of the \\
+    \textbf{University of Aberdeen}.\\[2em]
+    \includegraphics[width=2cm]{\abdnlogofileen}
+    \end{center}%
+    \vspace{4em}%
+    \begin{center}%
+    \@school
+    \end{center}%
+    \vspace{2em}%
+    \begin{center}%
+    \@date%
+    \end{center}%
+}
+\makeatother
+
+
+\begin{document}
+
+\maketitle
+\makedeclaration
+
+\begin{abstract}
+Ship trajectory prediction is a key technology for maritime traffic safety management and intelligent navigation decision support. With the large-scale accumulation of Automatic Identification System (AIS) data, data-driven trajectory prediction methods based on deep learning have become a research focus. However, most existing approaches train a single prediction model on all vessel trajectories within a port or waterway, neglecting the heterogeneity among different navigational patterns, which may limit prediction accuracy in complex traffic-flow environments.
+
+This study focuses on the nearshore waters of the Port of Los Angeles and the Port of Long Beach (San Pedro Bay, LA/LB), California, USA, using publicly available AIS broadcast data from MarineCadastre/NOAA for 2024. A systematic improvement framework of ``trajectory clustering--grouped modelling--fair baseline comparison'' is proposed. Data preparation spans January to December 2024, but the formal performance comparison is based on the stable monthly runs from March to December; January and February are retained only as early mapping-quality checks and are not used as the main evidential basis. In the data preprocessing stage, raw AIS point data undergo geographic bounding-box filtering, vessel-type screening, speed-threshold filtering, and course anomaly handling, followed by trajectory reconstruction through temporal gap segmentation, spline interpolation, and fixed-step downsampling, yielding regular time-step sequences with four-dimensional inputs: latitude, longitude, course over ground (COG) and speed over ground (SOG). In the trajectory pattern recognition stage, a trajectory similarity graph is constructed based on the Longest Common Subsequence (LCSS) distance metric, and spectral clustering is applied to identify trajectory clusters representing different navigational direction patterns. These clusters are then mapped into three directional groups (\texttt{group\_a}, \texttt{group\_b}, \texttt{group\_c}) via a rule-based group mapping configuration. In the prediction modelling stage, four recurrent neural network architectures---RNN, LSTM, GRU and Bi-LSTM---are trained within each directional group for single-step prediction of the next-time-step four-dimensional output. A \texttt{global\_selected} fair baseline is constructed by training the same model on the deduplicated union of the three groups' selected trajectories, isolating the single factor of ``whether to use grouped training.''
+
+Based on monthly experiments across the ten stable months from March to December 2024, the sample-weighted aggregated results show that, in terms of position RMSE, grouped Bi-LSTM (232.668\,m) outperforms \texttt{global\_selected} Bi-LSTM (248.595\,m) with a 6.41\% reduction; whereas \texttt{global\_selected} LSTM (352.369\,m) outperforms grouped LSTM (381.365\,m) with a 7.60\% reduction. GRU remains close under the two schemes but grouped GRU (348.968\,m) is still slightly better than global GRU (354.786\,m), and grouped RNN (445.694\,m) outperforms global RNN (474.397\,m). These results reveal a structurally meaningful conclusion: the benefit of grouped modelling after trajectory clustering is model-dependent---it most stably benefits Bi-LSTM, also helps RNN on the stable months, leaves GRU in an intermediate position, and does not consistently benefit LSTM. This study demonstrates that the effectiveness of the ``cluster-then-group'' strategy is closely related to model capacity and sensitivity to mixed sample pools, providing empirical evidence for model selection and training strategy design in trajectory prediction systems.
+
+\textbf{Keywords:} ship trajectory prediction; AIS data; trajectory clustering; spectral clustering; LCSS; LSTM; Bi-LSTM; grouped modelling.
+\end{abstract}
+
+\begin{acknowledgements}
+The author would like to thank the project supervisor for continuous guidance, the Department of Computing Science at the University of Aberdeen for the computing environment, and MarineCadastre/NOAA for providing the publicly available AIS data used throughout this work.
+\end{acknowledgements}
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+%% =====================================================================
+\chapter{Introduction\label{chap:introduction}}
+
+\section{Background and Significance}
+
+Approximately 90\% of international trade in goods is transported by sea, and maritime shipping is a cornerstone of the global economy. As trade volumes continue to grow, vessel traffic density in port waters keeps rising, and the challenges facing navigation-safety management intensify. Collisions, groundings and other maritime accidents cause severe casualties and economic losses and may trigger serious marine pollution. In this context, accurately predicting future vessel trajectories has become a critical requirement for intelligent navigation decision support, Vessel Traffic Services (VTS) and collision risk warning.
+
+The widespread deployment of the Automatic Identification System (AIS) provides a large-scale data foundation for ship trajectory prediction. AIS broadcasts dynamic information---Maritime Mobile Service Identity (MMSI), timestamp, longitude, latitude, course over ground (COG) and speed over ground (SOG)---from shipborne transceivers at regular intervals, making data-driven prediction from historical trajectory sequences feasible \citep{Suo2020,Capobianco2021}. In recent years, recurrent neural networks (RNNs) and their variants (LSTM, GRU, Bi-LSTM) have shown strong temporal modelling ability on AIS prediction tasks, progressively replacing traditional Kalman filters and Markov-chain methods as the mainstream approach \citep{Hochreiter1997,Perera2012}.
+
+However, most deep-learning-based trajectory prediction methods adopt a ``global training'' strategy---mixing all vessel trajectories within a study area into a single model. This ignores the spatial heterogeneity of traffic flows in port nearshore waters: inbound flows, outbound flows, anchorage movements and short-range manoeuvres coexist, and their motion characteristics differ substantially. Training a single model on such a mixture may prevent it from fully capturing the regularities of each pattern, limiting accuracy. Some researchers have therefore explored a ``cluster-then-predict'' route---first clustering trajectories to identify dominant navigation patterns, then training separate prediction models within each cluster \citep{Park2021,Alam2024}. The core assumption is that pattern purification reduces within-group motion dispersion so that sequence models can better learn intra-group regularities. Yet most existing work stops at single-model validation and lacks a systematic, fair comparison that isolates the effect of ``grouped vs.\ global training'' on the same sample pool.
+
+This thesis addresses the above gap. Taking the LA/LB nearshore waters as the test bed and using AIS data for the full year 2024, a complete ``trajectory clustering--grouped modelling--fair baseline comparison'' framework is constructed and systematically evaluated across four recurrent architectures. The contribution is not only to validate the grouped training strategy itself, but also to reveal how its effectiveness depends on model capacity, providing a more explanatory empirical basis for trajectory prediction system design.
+
+\section{Research Object, Study Area and Problem Definition}
+
+The research object is vessel trajectory samples reconstructed from AIS broadcast points. The data source is the MarineCadastre/NOAA public AIS dataset; the study area is San Pedro Bay, the waters adjoining the Port of Los Angeles and the Port of Long Beach, California, USA. The geographic bounding box is latitude $33.60^\circ$--$33.95^\circ$\,N and longitude $118.4^\circ$--$118.0^\circ$\,W. The temporal range spans January to December 2024, comprising 12 monthly experiments.
+
+Vessels are filtered by AIS transceiver class: only Class A (\texttt{TransceiverClass = A}) points are retained, and vessel type codes 60--89 (cargo and tanker families) are used as a white list to focus on the dominant commercial traffic flows.
+
+The prediction task is defined as: given a history AIS time-step trajectory segment, predict the next-time-step latitude, longitude, COG and SOG. This is a multivariate single-step sequence regression problem, where the input is a normalised historical sequence with four features and the output is the four-dimensional prediction at the next step.
+
+The core scientific question addressed in this thesis can be stated as: \emph{on the same pool of selected main-cluster trajectories, does grouped training stably improve the performance of sequence prediction models, and does this improvement differ across model capacities (RNN, LSTM, GRU, Bi-LSTM)?}
+
+\section{Related Work}
+\label{sec:relatedwork}
+
+\subsection{AIS-Driven Ship Trajectory Prediction}
+
+Research on AIS-based ship trajectory prediction has grown rapidly. Early methods relied on statistical and kinematic models such as Kalman filtering, polynomial regression and Markov chains. With the maturity of deep learning, recurrent neural networks have become the mainstream. \cite{Suo2020} proposed a GRU-based prediction framework that first applies DBSCAN for main-route extraction and uses a symmetric segment-path distance to refine trajectory information before feeding a GRU. \cite{Gao2021} proposed MP-LSTM, improving LSTM accuracy via multi-parameter optimisation. \cite{Li2023} provided a systematic comparison of machine-learning and deep-learning methods for AIS trajectory prediction, highlighting the strengths of LSTM variants in capturing temporal dependence. \cite{Capobianco2021} proposed an encoder--decoder Seq2Seq model and validated its effectiveness on the Danish Maritime Authority AIS dataset for multi-hour horizons.
+
+Chinese researchers have also actively contributed. Work on LSTM-based navigation-dynamic prediction \citep{Zhao2019LSTM} validated LSTM in coastal prediction. Multi-dimensional prediction methods \citep{MultiDim2021} extended the target to multivariate outputs. Multi-task Informer-based studies \citep{Informer2025} combined trajectory prediction with behaviour recognition. CNN-F-LSTM-Attention-based work \citep{CNNFLSTM2024} improved LSTM by combining CNN feature extraction with attention.
+
+Overall, RNN/LSTM-family deep-learning methods have become the dominant technical route for AIS trajectory prediction, but most work focuses on model-architecture improvements, with limited systematic attention to how the organisation of training data (grouped vs.\ global) affects performance.
+
+\subsection{Trajectory Similarity Measures and Clustering}
+
+Trajectory similarity measurement underpins trajectory clustering. \cite{Vlachos2002} proposed the Longest Common Subsequence (LCSS) similarity function for multidimensional trajectories, which is robust to noise and missing values and allows bounded temporal shifts. Related classical measures include Dynamic Time Warping \citep{Sakoe1978} and the Fr\'echet distance \citep{Alt1995}. \cite{Chen2005} introduced the EDR distance and compared it with DTW and LCSS, noting their differing sensitivities to noise, shift and scaling. In maritime trajectory analysis, LCSS is widely adopted because it handles unequal lengths and local shifts gracefully.
+
+Popular trajectory clustering methods include DBSCAN, HDBSCAN and spectral clustering. DBSCAN and its variants are the most commonly used, but they do not always adapt well to the non-linear curve structure of trajectories. \cite{GaoShi2020} combined t-SNE dimensionality reduction with spectral clustering on AIS sub-trajectories for ship-handling behaviour pattern recognition. \cite{Murray2021} used HDBSCAN on AIS trajectories to exploit density hierarchy and noise handling. A dimensionality-reduction-based multi-step clustering approach \citep{Zhang2017} offered insights on high-dimensional trajectory data. For spectral clustering theory, \cite{Luxburg2007} systematically presents graph Laplacians, the spectral clustering algorithm and the eigen-gap heuristic for determining cluster numbers, providing the direct theoretical basis for the spectral step in this work.
+
+\subsection{RNN/LSTM/GRU/Bi-LSTM for Sequence Prediction}
+
+Recurrent neural networks implement temporal modelling through recursive hidden states, but vanilla RNNs suffer from vanishing gradients that hinder long-range dependency learning. LSTM introduces forget, input and output gates to alleviate this problem and has become a foundational sequence-modelling architecture \citep{Hochreiter1997}. GRU is a simplified LSTM variant merging the forget and input gates into an update gate, lowering parameter count and computation \citep{Suo2020}. Bi-LSTM enhances sequence modelling by exploiting both past and future context through bidirectional recurrence.
+
+\cite{Park2021} is the most closely related prior work: on Korean-port AIS data, spectral clustering with LCSS distance was used to identify clusters, and Bi-LSTM was trained within each cluster and compared with LSTM and GRU, with Bi-LSTM achieving the best accuracy. This validated the feasibility of the ``spectral clustering $+$ Bi-LSTM'' route. \cite{Bao2022} introduced MHA-BiGRU, using multi-head attention to enhance BiGRU feature extraction and showing BiGRU $>$ GRU and BiLSTM $>$ LSTM in comparative experiments. \cite{Sorensen2022} combined Mixture Density Networks with Bi-LSTM for probabilistic prediction. Other work has explored attention mechanisms \citep{Liu2023,ACoAttLSTM2024}, graph attention networks \citep{Zhao2023} and Transformers \citep{Jiang2024Transformer}.
+
+\cite{Capobianco2021} performed systematic experiments with encoder--decoder LSTM Seq2Seq, comparing aggregation layers on Danish AIS data, confirming LSTM effectiveness in sequence-to-sequence frameworks. Together with \cite{Gao2021} and \cite{Li2023}, these contributions consolidate the dominance of the LSTM family in this area.
+
+\subsection{Cluster-then-Group Modelling vs.\ Global Modelling}
+
+Using trajectory clustering results to directly guide predictor training is a relatively new direction. \cite{Park2021} is the most representative result, but their comparison does not strictly control sample-pool consistency between grouped and non-grouped training---no fair global baseline trained on the identical selected sample pool is provided. \cite{Alam2024} proposed a clustering-enhanced short-term prediction framework for heterogeneous and multi-modal movement patterns, classifying trajectories by spatial and heading attributes before training, and confirming that clustering improves accuracy. Their contribution is to highlight the effect of motion heterogeneity, but they likewise lack a sample-pool-identical fair global baseline.
+
+In the broader ``cluster-then-predict'' literature, \cite{Suo2020} and other DBSCAN-based works mainly use clustering for data cleaning and main-route extraction, not as a training-grouping scheme. \cite{Pallotta2013} used trajectory pattern discovery for anomaly detection and route prediction, but their target differs from multivariate sequence regression. Overall, systematic work that applies trajectory clustering as a training grouping and performs a strict single-factor comparison against a fair global baseline remains scarce. In particular, whether the grouped-training benefit is model-dependent has not been studied cross-model and cross-month.
+
+\section{Gaps in Existing Work}
+
+Based on the above review, the main gaps can be summarised as follows. First, most deep-learning trajectory prediction methods adopt a global training strategy and ignore the spatial heterogeneity of navigation patterns in nearshore waters. Second, the few ``cluster-then-predict'' studies lack rigour in their comparisons---most do not construct a global baseline on a sample pool identical to the grouped setting, so the ``grouped vs.\ global'' factor is not isolated. Third, existing work mostly reports single-model, single-dataset results, with no systematic cross-model and cross-month verification of grouped strategies. Fourth, on the clustering side, most work uses DBSCAN-family density methods, and the systematic application of ``LCSS similarity graph $+$ spectral clustering'' across a full year of monthly data is still rare.
+
+\section{Research Content and Objectives}
+
+The objective of this thesis is to construct a ``trajectory clustering--grouped modelling--fair baseline comparison'' improvement framework on LA/LB nearshore AIS data and to systematically verify how grouped training affects different recurrent models. The specific content comprises five aspects:
+(i) point-level cleaning and trajectory reconstruction on raw MarineCadastre daily AIS data---filtering, segmentation, interpolation, downsampling and normalisation to obtain regular time-step sequences;
+(ii) trajectory pattern identification based on LCSS distance and spectral clustering, with candidate-pair prescreening, LCSS similarity computation, connected-component based cluster-number estimation and final spectral clustering, followed by rule-based mapping into three directional groups;
+(iii) construction and training of four grouped sequence prediction models (RNN, LSTM, GRU, Bi-LSTM) with 5-fold cross-validation and early stopping;
+(iv) design and implementation of the \texttt{global\_selected} fair baseline---trained on the deduplicated union of the three groups' selected trajectories, with the sole difference from grouped training being the presence or absence of group splitting;
+(v) a cross-month comparative analysis over the 2024 monthly experiments, using the stable months from March to December as the main evidential basis, aggregating monthly results into sample-weighted summaries, and interpreting the grouped/global boundary conditions.
+
+\section{Novelty}
+
+The main novelty can be summarised as:
+\begin{itemize}
+\item A \textbf{trajectory pattern identification pipeline based on LCSS similarity graphs and spectral clustering}, systematically applied to the 2024 AIS data, with the stable March--December months forming the main evidential basis. Unlike most DBSCAN-based work, the LCSS-in-projection-space similarity combined with spectral segmentation better handles the non-linear curve structure of trajectories.
+\item A \textbf{\texttt{global\_selected} fair baseline experimental framework}. The baseline is trained on the deduplicated union of the three groups' selected trajectories, so that the grouped and global settings share exactly the same sample pool and the only differing factor is ``whether to split by direction group''. This addresses the sample-pool inconsistency in prior comparisons.
+\item Systematic \textbf{cross-model and cross-month experiments} that reveal the \emph{model-dependent} nature of grouped-training gains: Bi-LSTM most stably benefits from grouped training, LSTM tends to prefer global mixed training, and GRU and RNN lie in between. This goes beyond a binary ``grouped vs.\ global'' conclusion and provides a more explanatory structural understanding.
+\end{itemize}
+
+\section{Pipeline and Thesis Structure}
+
+The overall pipeline is: \texttt{prepare-raw} $\to$ \texttt{build-trajectories} $\to$ \texttt{cluster-trajectories} $\to$ \texttt{export-cluster-review} $\to$ \texttt{train-models} $\to$ \texttt{evaluate-models}. The remainder of this thesis is organised as follows. Chapter~\ref{chap:theory} presents theoretical foundations and the overall method framework. Chapter~\ref{chap:data} details AIS preprocessing and trajectory sample construction. Chapter~\ref{chap:cluster} describes the LCSS $+$ spectral clustering pattern identification. Chapter~\ref{chap:model} presents the grouped sequence prediction models and training strategy. Chapter~\ref{chap:focus} reports focused-month experimental results and analysis. Chapter~\ref{chap:annual} presents the full-year experiments and the \texttt{global\_selected} comparison. Chapter~\ref{chap:conclusion} concludes with the main findings and future work.
+
+%% =====================================================================
+\chapter{Theoretical Foundations and Method Framework\label{chap:theory}}
+
+\section{AIS Data Mechanism and Key Fields}
+
+The Automatic Identification System (AIS) is an automatic tracking system mandated by the International Maritime Organization for ships engaged on international voyages. It broadcasts both static and dynamic information through shipborne VHF transceivers. Static information---such as MMSI, vessel name, vessel type, length and beam---remains essentially unchanged during a voyage. Dynamic information is updated at higher frequency and includes timestamp (\texttt{BaseDateTime}), latitude, longitude, SOG, COG and heading. The MarineCadastre/NOAA feed also contains a \texttt{TransceiverClass} field distinguishing Class A (higher update rate, richer content, used by commercial and large vessels) from Class B (small and leisure vessels) \citep{Park2021,Capobianco2021}.
+
+This thesis focuses on four dynamic fields: latitude, longitude, COG (the angle between the vessel's ground track and true north, in $[0^\circ,360^\circ)$, with $360^\circ$ used in MarineCadastre as a sentinel for ``unavailable'') and SOG (in knots). These four fields form the input and output dimensions of the sequence model.
+
+AIS data exhibit several quality issues. Broadcast intervals are irregular and vary with vessel and navigation state. Latitude, longitude and COG may be missing or anomalous---for example, COG is frequently the sentinel $360^\circ$ at anchor. Signal shadowing and equipment failures can introduce gaps. These quality issues must be handled systematically during preprocessing to form regular sequences suitable for deep learning.
+
+\section{Spatio-Temporal Characteristics of Trajectory Data}
+
+Ship trajectory data have both spatial and temporal dimensions. Spatially, trajectories are shaped by channel layout, port topography and traffic separation schemes; temporally, they encode speed changes, turns and acceleration/deceleration over time. This coupling means prediction must handle both spatial pattern recognition and temporal dependency modelling simultaneously. In port waters, the main challenges are: (i) diversity of motion patterns within the same region (inbound, outbound, anchorage, short-range manoeuvres); (ii) non-stationarity within a single trajectory as the vessel progresses through different motion phases; and (iii) irregular sampling and noise in raw AIS broadcasts. The technical route adopted here---clustering to separate patterns, interpolation and fixed-step downsampling to regularise sequences, and per-fold standardisation to equalise feature magnitudes---is designed to address exactly these challenges.
+
+\section{Trajectory Construction and Representation}
+
+The pipeline from raw AIS points to training-ready sequences has three steps: segmentation, interpolation and downsampling. After sorting the points of a single MMSI by time, whenever the time gap between adjacent points exceeds 120\,s a split point is introduced. Additionally, within any segment, if the continuous length of missing COG exceeds a threshold (10 steps) \emph{and} the overall COG missing ratio exceeds 0.3, the segment is further split to avoid feeding long missing-heading stretches into subsequent stages.
+
+Each segment is then interpolated. Latitude, longitude and SOG use cubic spline interpolation at a 1-second step. COG is handled via sine/cosine decomposition: $\sin(\text{COG})$ and $\cos(\text{COG})$ are interpolated separately and recombined with $\mathrm{atan2}$, avoiding wrap-around artefacts. The 1-second series is then downsampled at a 120-second stride, giving the final trajectory representation. Each trajectory stores latitude, longitude, COG and SOG sequences and additional UTM-projected $x$, $y$ coordinates (EPSG:32611) used only for distance computations during clustering. Two length thresholds are enforced: at least 4 raw points (pre-segmentation) and at least 15 downsampled steps, to guarantee enough temporal context for sequence models.
+
+\section{Trajectory Similarity Measures}
+
+\subsection{Dynamic Time Warping}
+
+Dynamic Time Warping (DTW) \citep{Sakoe1978} computes the minimum-cost alignment between two sequences via dynamic programming, allowing non-linear time-axis warping. For sequences $A=(a_1,\ldots,a_n)$ and $B=(b_1,\ldots,b_m)$,
+\begin{equation}
+\mathrm{DTW}(A,B) = \min_W \sum_{(i,j)\in W} d(a_i,b_j),
+\end{equation}
+where $W$ is a warping path satisfying boundary, monotonicity and continuity constraints. DTW has $O(nm)$ complexity and, crucially, forces \emph{all} points to take part in the match, making it sensitive to outliers.
+
+\subsection{Longest Common Subsequence}
+
+LCSS \citep{Vlachos2002} counts only point pairs whose spatial distance is within a threshold, making it robust to noise and missing values. With spatial threshold $\epsilon$ and temporal tolerance $\delta$,
+\begin{equation}
+\mathrm{LCSS}_{\epsilon,\delta}(A_i,B_j) =
+\begin{cases}
+0, & i=0 \text{ or } j=0,\\
+\mathrm{LCSS}(A_{i-1},B_{j-1})+1, & |i-j|\le\delta \text{ and } d(a_i,b_j)\le\epsilon,\\
+\max\bigl(\mathrm{LCSS}(A_{i-1},B_j),\mathrm{LCSS}(A_i,B_{j-1})\bigr), & \text{otherwise},
+\end{cases}
+\end{equation}
+and the corresponding distance is
+\begin{equation}
+d_{\mathrm{LCSS}}(A,B) = 1 - \frac{\mathrm{LCSS}_{\epsilon,\delta}(A,B)}{\min(n,m)}\in[0,1].
+\end{equation}
+
+\subsection{Why LCSS in this Work}
+
+LCSS is chosen for three reasons. First, its robustness---unmatched points simply do not enter the count, so a single broadcast glitch in AIS cannot dominate the distance, which is better suited than DTW to real AIS traces. Second, its natural handling of unequal lengths through normalisation by the shorter sequence, so no pre-alignment or truncation is needed. Third, its parameterisability through $\epsilon$ and $\delta$, which gives direct control over the matching strictness. In this thesis, LCSS is computed in UTM-projected coordinates (EPSG:32611) with $\epsilon=500$\,m and $\delta=60$ steps, meaning a pair of trajectory samples is considered matched if they are within 500\,m and offset by at most 60 time steps. Distances are converted to similarities via a Gaussian kernel,
+\begin{equation}
+s(A,B)=\exp\!\left(-\frac{d_{\mathrm{LCSS}}(A,B)^2}{2\sigma^2}\right),
+\end{equation}
+with $\sigma=0.93$. The resulting similarity values populate the matrix fed to spectral clustering.
+
+\section{Spectral Clustering and Cluster-Number Estimation}
+
+Spectral clustering \citep{Luxburg2007} treats data points as graph nodes and similarities as edge weights, then performs eigen-decomposition of a graph Laplacian to obtain a low-dimensional embedding in which K-means is applied. Given a similarity matrix $S\in\mathbb{R}^{n\times n}$ with degree matrix $D=\mathrm{diag}(\sum_j s_{ij})$, this thesis uses the random-walk normalised Laplacian
+\begin{equation}
+L_{rw} = I - D^{-1}S.
+\end{equation}
+The $k$ eigenvectors associated with the smallest eigenvalues are stacked and K-means is applied.
+
+The cluster number $k$ is estimated via a connected-component eigen-gap heuristic: $S$ is binarised at threshold $0.7$, and the number of connected components whose size is at least 5 (the minimum cluster size) is used as $k$. Intuitively, if the data contain well-separated clusters, the connectivity structure of the binarised graph should approximate the cluster structure.
+
+Two engineering optimisations are applied. First, \emph{candidate-pair prescreening}: only pairs sharing the same start-point grid, end-point grid, heading sector and length ratio range enter the LCSS computation, reducing the cost by roughly two orders of magnitude relative to all-pairs computation. Second, \emph{core-component view}: spectral clustering runs only on nodes inside components whose size meets the minimum; smaller components and isolated points are marked as outliers.
+
+\section{Recurrent Neural Network Models}
+
+\subsection{RNN}
+A vanilla RNN maintains a hidden state updated as $h_t=\tanh(W_{xh}x_t+W_{hh}h_{t-1}+b_h)$ and predicts $\hat{y}_t=W_{hy}h_t+b_y$. It suffers from vanishing gradients and serves in this thesis as the lowest-capacity baseline in the four-model chain.
+
+\subsection{LSTM}
+LSTM \citep{Hochreiter1997} introduces forget gate $f_t$, input gate $i_t$, output gate $o_t$ and a cell state $c_t$:
+\begin{align}
+f_t &= \sigma(W_f[h_{t-1},x_t]+b_f), \quad i_t = \sigma(W_i[h_{t-1},x_t]+b_i),\\
+\tilde{c}_t &= \tanh(W_c[h_{t-1},x_t]+b_c), \quad c_t = f_t\odot c_{t-1}+i_t\odot \tilde{c}_t,\\
+o_t &= \sigma(W_o[h_{t-1},x_t]+b_o), \quad h_t = o_t\odot \tanh(c_t).
+\end{align}
+Gating enables selective retention and forgetting, supporting long-range dependency modelling.
+
+\subsection{GRU}
+GRU \citep{Suo2020} merges forget and input gates into an update gate and introduces a reset gate:
+\begin{align}
+z_t &= \sigma(W_z[h_{t-1},x_t]),\quad r_t = \sigma(W_r[h_{t-1},x_t]),\\
+\tilde h_t &= \tanh(W_h[r_t\odot h_{t-1},x_t]),\quad h_t = (1-z_t)\odot h_{t-1}+z_t\odot \tilde h_t.
+\end{align}
+Parameter count is lower than LSTM, and GRU serves as the intermediate-capacity baseline in the four-model chain.
+
+\subsection{Bi-LSTM}
+Bi-LSTM stacks a forward and a backward LSTM and concatenates their hidden states at each step:
+\begin{equation}
+h_t = [\overrightarrow{h}_t;\overleftarrow{h}_t],\quad \hat y_t = W_{hy}h_t + b_y.
+\end{equation}
+Bidirectional context typically outperforms unidirectional LSTM in sequence tasks \citep{Park2021,Sorensen2022,Bao2022}. In this thesis, all four models share a common \texttt{SequenceRegressor} wrapper implemented in PyTorch: input dimension 4, hidden size 200, one layer, and a linear head projecting back to 4 outputs (latitude, longitude, COG, SOG).
+
+\section{Grouped Modelling and the \texttt{global\_selected} Fair Baseline}
+\label{sec:fairbaseline}
+
+The core design is to use clustering results to organise training data and to verify the grouped strategy with a fair baseline. Two complementary settings are defined.
+
+In \textbf{grouped training}, clusters are reviewed and mapped by hand via \texttt{group\_mapping} into three directional groups \texttt{group\_a}, \texttt{group\_b}, \texttt{group\_c}, each representing a relatively homogeneous navigational pattern. A separate predictor is trained within each group, and overall grouped performance is obtained by sample-weighted aggregation across groups.
+
+In \textbf{\texttt{global\_selected} training}, the union (with duplicates removed) of trajectories entering the three groups is taken, and a single global model is trained on this pool. Crucially, the sample pool is \emph{exactly} the same as the union used by grouped training---the only difference is whether training is split by direction group. This guarantees a strict single-factor comparison.
+
+Importantly, \texttt{global\_selected} is \emph{not} a ``global-on-everything'' baseline: it does not include non-outlier clusters that were not selected into any group, nor outlier trajectories. The comparison therefore answers ``on the same pool of selected main-flow trajectories, does grouped training beat global training?'' rather than ``on all available trajectories, does a global model beat a grouped model?'' Keeping this boundary explicit is essential for correct interpretation.
+
+\section{Evaluation Metrics and Experimental Principles}
+
+The main metric is \textbf{position RMSE} (metres), converting latitude--longitude prediction error into ground distance via the haversine formula:
+\begin{equation}
+\mathrm{Position\,RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}d_{\mathrm{hav}}(\hat{lat}_i,\hat{lon}_i,lat_i,lon_i)^2}.
+\end{equation}
+COG RMSE (degrees) uses a circular difference to handle wrap-around; SOG RMSE (knots) is the standard Euclidean RMSE. A \emph{normalised RMSE mean} is also reported: each dimension is divided by the corresponding ``offline LSTM'' value of the same group, so that the LSTM-offline row of every group has normalised mean $1.0$.
+
+Experimental principles: experiments are organised monthly; each month uses 5-fold cross-validation under a shared random seed; early stopping monitors validation loss; the \emph{offline} protocol---evaluation on the 5-fold validation splits---is taken as the main result; and the grouped and \texttt{global\_selected} settings share the same monthly sample pool.
+
+%% =====================================================================
+\chapter{AIS Data Preprocessing and Trajectory Sample Construction\label{chap:data}}
+
+\section{Study Area and Data Source}
+
+The study area, San Pedro Bay, is one of the busiest port clusters on the North-American west coast, routinely ranked among the top container throughput hubs worldwide. Inside the bay, inbound and outbound channels, anchorages and pilot areas interlace, producing a direction-rich and structurally complex traffic flow---an ideal test bed for the ``cluster-then-group'' strategy. The bounding box is latitude $33.60^\circ$--$33.95^\circ$\,N and longitude $118.4^\circ$--$118.0^\circ$\,W, covering the principal channel entrances, anchorages and nearshore waters of the Port of Los Angeles and the Port of Long Beach while excluding open-sea legs. The source is MarineCadastre (NOAA/BOEM), packaged as daily zip files (\texttt{AIS\_YYYY\_MM\_DD.zip}) from 1 January to 31 December 2024 (366 days, 2024 being a leap year).
+
+\section{Raw Data Structure and Quality Issues}
+
+Each record corresponds to an AIS broadcast event. Typical issues include missing latitude, longitude or SOG; COG sentinel value $360^\circ$ indicating unavailable (common at anchor or very low speed); irregular broadcast rates (every 2--10\,s for Class A under way, and roughly 3-minute interval at anchor); and occasional empty \texttt{VesselType}. An initial analysis shows that each month contains hundreds of thousands to millions of raw points falling into the bounding box; after vessel-type and transceiver-class filtering the counts drop substantially, and after segmentation and length filtering, the number of valid trajectories converges to roughly 2200--2900 per month.
+
+\section{Point-Level Cleaning and Filtering}
+
+\subsection{Outlier Removal}
+Type-casts are applied first to ensure latitude, longitude, SOG and COG are floats. Records missing any of MMSI, timestamp, latitude or longitude---the minimum needed for trajectory construction---are dropped. Only points inside the bounding box are retained.
+
+\subsection{Missing-Value Handling}
+COG sentinel $360.0^\circ$ is rewritten as NaN. An SOG $=0$ record is treated as a stationary observation rather than a valid navigating point; whether it is kept depends on its context during segmentation. Heading is preserved but is not used as a prediction target.
+
+\subsection{Duplicate Points}
+Multiple broadcasts with near-identical content over very short intervals are naturally absorbed during segmentation---zero or near-zero time gaps do not trigger new splits and are further smoothed out by interpolation and downsampling.
+
+\subsection{Vessel Type Filtering}
+The first layer of vessel filtering is transceiver-class: only \texttt{TransceiverClass = A} records are kept. The second layer uses a vessel-type white list of codes 60--89 (cargo, tanker, LNG carrier, etc.). An optional \texttt{mmsi\_vessel\_type.parquet} lookup could backfill empty \texttt{VesselType}, but as confirmed by the 12-month run logs, the lookup was not actually used in the current annual run and records with missing vessel type were simply dropped.
+
+\section{Segmentation and Reconstruction}
+
+Cleaned points are sorted by MMSI and timestamp and enter segmentation: a split is introduced whenever adjacent points are more than 120\,s apart. In addition, within each segment, if the longest consecutive missing-COG stretch exceeds \texttt{max\_consecutive\_cog\_nan} ($=10$) \emph{and} the overall COG-NaN ratio exceeds \texttt{cog\_nan\_ratio\_threshold} ($=0.3$), the segment is split further. Each segment is then interpolated independently: cubic splines for latitude, longitude and SOG at a 1-s step, and sine/cosine decomposition plus $\mathrm{atan2}$ for COG to handle angle wrap-around. The high-frequency series is downsampled at a 120-s stride, yielding the final training unit.
+
+\section{Interpolation, Resampling and Length Constraints}
+
+Each trajectory becomes a variable-length multivariate time series after downsampling. The length constraints are: at least 4 raw pre-segmentation points and at least 15 downsampled steps. Stored fields per trajectory are \texttt{lat\_seq}, \texttt{lon\_seq}, \texttt{cog\_seq}, \texttt{sog\_seq}, and UTM-projected \texttt{x\_seq}, \texttt{y\_seq}. The projected coordinates are used only for spatial distance computations during clustering; prediction models take latitude, longitude, COG and SOG as input.
+
+\section{Input Features and Standardisation}
+
+At time $t$, the input is $x_t=[lat_t,lon_t,cog_t,sog_t]$ and the target is $\hat y_{t+1}=[\hat{lat}_{t+1},\hat{lon}_{t+1},\hat{cog}_{t+1},\hat{sog}_{t+1}]$. In training, inputs are steps 1 to $T-1$ and targets are steps 2 to $T$, forming single-step-shift pairs. Standardisation uses per-training-fold statistics: for each fold, the four-dimensional mean $\mu$ and standard deviation $\sigma$ are computed on the training split and both train and validation splits are z-scored as $\tilde x_t=(x_t-\mu)/\sigma$; zero-variance dimensions have $\sigma$ replaced by $1$. The scaler parameters are saved alongside each fold model (\texttt{scaler.json}) to guarantee identical transformations at evaluation time.
+
+\section{Monthly Dataset Construction}
+
+Each month is an independent experimental unit. The monthly pipeline runs \texttt{prepare-raw} then \texttt{build-trajectories}. Across 2024, monthly trajectory totals lie between 2238 and 2924, with 240 to 387 outliers per month. After clustering and group mapping, the selected trajectory counts (equivalently, the \texttt{global\_selected} sample sizes) range from 1798 to 2626, for a cumulative annual total of roughly 24\,839 selected trajectories. All 12 months use the same configuration parameters so that monthly results are directly comparable, even though the formal comparative argument later focuses on the stable March--December runs.
+
+\section{Chapter Summary}
+
+This chapter detailed the preprocessing and sample construction pipeline. Starting from MarineCadastre daily AIS files, geographic filtering, vessel-type and transceiver-class filtering, COG sentinel handling, temporal segmentation, spline interpolation, fixed-step downsampling and z-score standardisation finally yield regular four-feature time-step sequences. Across all 12 months of 2024 roughly 30\,504 trajectories were constructed, of which about 24\,839 entered training after clustering and group mapping. The consistency of the monthly pipeline is what makes the subsequent cross-month comparison meaningful.
+
+%% =====================================================================
+\chapter{Trajectory Pattern Identification with LCSS and Spectral Clustering\label{chap:cluster}}
+
+\section{Overall Approach}
+
+The clustering pipeline has four stages: candidate-pair prescreening, LCSS similarity matrix construction, spectral clustering on the similarity graph, and rule-based mapping to direction groups. The motivation is the spatial structure of San Pedro Bay traffic: inbound, outbound, southbound, northbound and short-range flows have distinct start/end distributions and dominant headings. Mixing them into one training pool forces the predictor to fit several regimes simultaneously, which can hurt accuracy; clustering separates them and gives each group a purer learning signal. Unlike most DBSCAN-based work, this thesis uses LCSS to capture whole-curve shape similarity and spectral clustering to find non-convex partitions on the similarity graph \citep{Park2021,Luxburg2007}.
+
+\section{Similarity Matrix Construction and Parameter Choice}
+
+Computing all pairwise LCSS distances scales poorly ($O(n^2 L^2)$ for $n$ trajectories of average length $L$), so candidate-pair prescreening is introduced. Pairs must pass four conditions simultaneously to enter LCSS computation: start-point grid match (2000\,m grid), end-point grid match, heading-sector match (8 sectors, allowed distance $\le 1$), and length-ratio constraint (ratio in $[0.5,2.0]$). According to the 12-month metadata, candidate-pair counts range from 36\,418 (June) to 53\,806 (November), roughly two orders of magnitude below all-pairs counts ($\binom{n}{2}\approx 3.1\times 10^6$ for $n\approx 2500$).
+
+Surviving pairs have their LCSS distance computed and converted to similarities via the Gaussian kernel. The parameters are fixed in the current archival configuration: $\epsilon=500$\,m, $\delta=60$ steps, $\sigma=0.93$, similarity binarisation threshold $0.7$, minimum cluster size 5. Although the configuration files retain a parameter-search scaffold (\texttt{epsilon\_grid\_meters}, \texttt{delta\_grid\_steps}, \texttt{sigma\_grid}), each grid currently contains a single value, so the parameter-search log contains one record per month. The current results should therefore be understood as ``formal clustering under fixed parameters'' rather than ``the best of a broad parameter sweep''.
+
+\section[Spectral Clustering Pipeline and k Estimation]{Spectral Clustering Pipeline and $k$ Estimation}
+
+Step 1 is \emph{core-component extraction}: binarise $S$ at $0.7$, compute connected components, and retain those with at least 5 members as core components; the remainder are marked as outliers. Step 2 is \emph{$k$ estimation}: the number of core components is used as the cluster count. Across 2024, the estimated $k$ ranges from 16 to 28, reflecting monthly differences in traffic-flow complexity. Step 3 is \emph{spectral clustering}: the normalised Laplacian $L_{rw}$ is computed on the core-component sub-matrix, its $k$ smallest eigenvectors are stacked, rows are row-normalised, and K-means (with 20 initialisations) assigns labels. Step 4 is \emph{outlier relabelling}: clusters smaller than the minimum cluster size are remapped to outlier and remaining labels are renumbered contiguously from 0.
+
+On the engineering side, eigen-decomposition prefers the ARPACK sparse solver (\texttt{scipy.sparse.linalg.eigsh}) and falls back to dense \texttt{scipy.linalg.eigh} when the problem is small ($\le 3000$) or the sparse call fails. Both the spectral embedding and the cluster labels are persisted for downstream analysis.
+
+\section{Review Export}
+
+The \texttt{export-cluster-review} command emits four artefacts for cluster inspection: \texttt{cluster\_summary.csv} (per-cluster size, mean step count, mean raw-point count), \texttt{cluster\_map.png} (geographic map of all clusters with distinct colours), \texttt{representative\_tracks.png} (up to five representative trajectories per cluster, for shape-consistency checks), and \texttt{group\_mapping.yaml} (empty template to be filled with the mapping from cluster IDs to direction groups). This configuration-driven design keeps the mapping rules explicit and reproducible. In the formal thesis argument, the emphasis is therefore placed on the months with stable and interpretable mappings rather than on months that were only useful as mapping diagnostics.
+
+\section{Visual Analysis of Clustering Results}
+
+\subsection{Cluster Map}
+June 2024 is a good illustration: 23 non-outlier clusters, 2437 total trajectories, 321 outliers. The map shows a clear directional organisation: several clusters concentrate along the south-western inbound/outbound channel (running roughly NE--SW); a second set covers the northern and western nearshore sectors and corresponds to short-range or local manoeuvres; a third set lies around the anchorages and reflects waiting or dispatching movements. Traffic-heavier months such as March and July produce more clusters, while quieter months such as May and October produce fewer.
+
+Figure~\ref{fig:jun-cluster-map} makes this structure visible. Rather than appearing as a diffuse cloud of AIS traces, the June trajectories organise into a small number of geographically interpretable corridors. This is exactly the empirical premise required by the subsequent grouped-training strategy: if directional sub-flows are spatially distinguishable, then separate sequence models have a reasonable chance of learning purer motion rules.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/review/jun2024_cluster_map.png}
+\caption{Cluster spatial distribution for June 2024. Grey lines denote outliers, while coloured lines denote non-outlier clusters. The map shows the main inbound/outbound corridor, nearshore local-manoeuvre regions and anchorage-related patterns.}
+\label{fig:jun-cluster-map}
+\end{figure}
+
+\subsection{Representative Tracks}
+The representative-tracks figure checks intra-cluster shape consistency. A good cluster has representative curves that agree in start/end, dominant heading and overall shape. Most clusters across 2024 look internally coherent; a small number of fringe clusters mix directions and are either mapped to their dominant-direction group or adjusted during regrouping.
+
+Figure~\ref{fig:jun-representatives} shows this logic for June 2024. Each panel corresponds to one cluster and contains up to five representative trajectories. The figure serves two purposes: first, to confirm that most clusters are internally coherent in shape; second, to support the later rule-based decision of merging clusters into the three direction groups.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figures/review/jun2024_representative_tracks.png}
+\caption{Representative trajectories for June 2024. Each panel visualises up to five trajectories from one non-outlier cluster, allowing a direct inspection of intra-cluster shape consistency before rule-based group mapping.}
+\label{fig:jun-representatives}
+\end{figure}
+
+\section{Group Mapping}
+
+After the review, non-outlier clusters are mapped into three direction groups---broadly, \texttt{group\_a} for local/nearshore manoeuvres, \texttt{group\_b} for long-range southbound/outbound, and \texttt{group\_c} for long-range northbound/inbound, though the exact mapping depends on each month's clusters; there is no fixed cluster-to-group correspondence across months.
+
+For June 2024, the mapping is \texttt{group\_a}$=\{1,6,8,9\}$ (527 trajectories), \texttt{group\_b}$=\{2,3,7,10\}$ (508), \texttt{group\_c}$=\{0,4,5,11\}$ (975); the union (i.e.\ \texttt{global\_selected}) has 2010 trajectories. Note that the mapping does not have to cover every non-outlier cluster: small, direction-ambiguous or irregular clusters may be left out. Those trajectories do not participate in either the grouped or the \texttt{global\_selected} training---an explicit boundary of the experiment already highlighted in Section~\ref{sec:fairbaseline}.
+
+\section{Mapping-Quality Control}
+
+Early trial runs revisited the group mappings for January and February to test whether flawed mappings could distort grouped results. Those two months are therefore treated as mapping-quality diagnostics rather than as the main evidence base of the dissertation.
+The methodological lesson retained here is simple: if cluster maps and representative tracks reveal internally inconsistent clusters or multiple directional regimes forced into the same group, the correct response is to revise the mapping at the review stage instead of elevating that month's result into an annual conclusion.
+
+\section{Annual Summary}
+
+Across the ten stable months from March to December, several patterns recur. The estimated $k$ stays in $[16,27]$, showing persistent multi-pattern structure in the bay. Outlier shares remain around 10--15\%, meaning most trajectories are absorbed by some main pattern. Selected-trajectory totals span 1798 (December) to 2180 (March), tracking monthly traffic variation. Group-size distributions are rarely balanced: one group (usually \texttt{group\_c}) typically carries 40--55\% of selected trajectories, and the other two carry 20--30\% each---a natural imbalance that should not be forced.
+
+\section{Chapter Summary}
+
+This chapter presented the LCSS $+$ spectral clustering pattern-identification pipeline, explained the prescreening and core-component tricks that keep it tractable on monthly data, and described the rule-based mapping that translates clusters into three direction groups. For the main body of the thesis, the key evidence comes from the stable March--December months, where clear spatial separation, representative-track coherence and interpretable group mappings jointly provide the clean grouped training pool used in the subsequent chapters.
+
+%% =====================================================================
+\chapter{Grouped Sequence Prediction Models\label{chap:model}}
+
+\section{Problem and Target}
+
+Given a preprocessed, standardised historical AIS sequence $X=(x_1,\ldots,x_T)$ with $x_t=[lat_t,lon_t,cog_t,sog_t]$, the task is to predict the next-step four-dimensional state $\hat x_{t+1}$. Training minimises a masked MSE loss,
+\begin{equation}
+\mathcal{L} = \frac{\sum_{i,t} m_{i,t}\|\hat x_{i,t+1}-x_{i,t+1}\|^2}{\sum_{i,t}m_{i,t}},
+\end{equation}
+where $m_{i,t}=1$ for valid steps and $0$ for padded positions. Variable-length sequences in a mini-batch are zero-padded to the longest sequence in the batch, and masking ensures padding does not contribute to the loss.
+
+\section{Input/Output Design}
+
+Inputs and outputs are four-dimensional. Latitude and longitude describe position (and drive the main metric, position RMSE), COG describes direction, and SOG describes speed magnitude. No timestamp, vessel type or other static/external features are added, for two reasons: (i) the central research question is the ``grouped vs.\ global'' comparison, and feature parity isolates the training-strategy factor; (ii) the four dynamic fields already carry enough kinematics for single-step prediction at the chosen horizon.
+
+\section{Four-Model Architecture Chain and Two Training Settings}
+
+Models, in order of capacity: RNN (no gating), GRU (update and reset gates), LSTM (forget, input and output gates with a cell state), and Bi-LSTM (bidirectional LSTM). All four share a common \texttt{SequenceRegressor} with input size 4, hidden size 200, one layer and a linear head back to 4. Two training settings are run for each model: grouped (separate training within each direction group) and \texttt{global\_selected} (a single model on the deduplicated union). The resulting $4\times 2 = 8$ model--setting combinations are each run under 5-fold cross-validation, so one month--model pair comprises 5 training folds.
+
+\section{Individual Models}
+
+\textbf{RNN.} A single-layer $\tanh$ \texttt{nn.RNN} with hidden size 200 and a linear projection to four outputs. In the GRU/RNN re-run configuration, RNN uses \texttt{early\_stopping\_min\_epochs}$=100$ and learning-rate decay after epoch 100, different from the 120 used by LSTM/Bi-LSTM, because its convergence profile differs from that of gated models.
+
+\textbf{LSTM.} A single-layer \texttt{nn.LSTM} with \texttt{batch\_first=True} and hidden size 200. LSTM is one of the earliest main-line models in this project and its monthly numbers anchor the comparisons. Its \texttt{early\_stopping\_min\_epochs} is 120, matching the learning-rate decay; empirically, global LSTM's early stop lands almost exactly at 120 month after month, indicating effectively converged behaviour before the decay.
+
+\textbf{GRU.} A single-layer \texttt{nn.GRU} with hidden size 200. As the intermediate-capacity baseline, GRU tests whether grouped-training gains scale monotonically with model complexity. Its early-stopping parameters use \texttt{min\_epochs}$=60$, \texttt{lr\_after\_epoch}$=60$ and \texttt{batch\_size}$=32$, reflecting adjustments during the GRU/RNN re-run phase.
+
+\textbf{Bi-LSTM.} A single-layer bidirectional \texttt{nn.LSTM}; per-direction hidden size 200, concatenated output 400, and a linear head back to 4. Bi-LSTM has the largest capacity among the four and achieves the best accuracy throughout this thesis. Its mean early-stop epoch lies in $[123,143]$---higher than LSTM's---and in \texttt{global\_selected} mode the best-epoch is typically in $[98,127]$, while global LSTM's best epoch is only in $[26,67]$, confirming that Bi-LSTM needs a longer training trajectory but converges to a lower loss.
+
+\section{\texttt{global\_selected} Implementation and Fair Control}
+
+When the config flag \texttt{global\_baseline\_enabled} is true, the training driver reads \texttt{group\_mapping}, builds the three groups and then calls \texttt{\_maybe\_add\_global\_baseline\_group}, which walks all selected trajectories, deduplicates by trajectory id and adds a new group named ``global'' to the training queue. To protect grouped runs from contamination during later global re-runs, \texttt{skip\_existing\_folds} is \texttt{true} in the stable formal experiments, so existing group folds are skipped and only the global group is added. The only exceptions were two early diagnostic reruns used to inspect mapping quality. Logs show 30 ``skipping existing'' counts per month in the stable case (3 groups $\times$ 2 models $\times$ 5 folds), confirming that the grouped results are preserved.
+
+\section{Training Strategy}
+
+\subsection{5-Fold Cross-Validation}
+For each training group (\texttt{group\_a}, \texttt{group\_b}, \texttt{group\_c}, global), trajectories are split into 5 disjoint folds by \texttt{sklearn.model\_selection.KFold} with \texttt{shuffle=True} and the shared random seed \texttt{random\_seed=20260404}, so all models and both settings use \emph{identical} splits within a given group.
+
+\subsection{Early Stopping}
+Validation loss is monitored every epoch. If it drops by less than \texttt{early\_stopping\_min\_delta}$=0.0001$, a non-improvement counter increments; otherwise the counter resets and the best state is updated. Training stops when the counter reaches \texttt{early\_stopping\_patience}$=20$ and the current epoch exceeds \texttt{early\_stopping\_min\_epochs}. At termination, weights are rolled back to the best epoch. Empirically, LSTM mostly stops in $[120,144]$, Bi-LSTM in $[123,163]$, GRU in $[60,100]$ and RNN in $[100,140]$---consistent with each model's convergence profile.
+
+\subsection{Batch Size, Learning Rate and Optimiser}
+LSTM/Bi-LSTM use \texttt{batch\_size}$=96$; GRU/RNN use 32. Maximum epochs are 300. The initial learning rate is $0.005$, multiplied by $0.2$ after the model-specific decay epoch (120 for LSTM/Bi-LSTM, 60 for GRU, 100 for RNN). The optimiser is Adam ($\beta_1=0.9,\beta_2=0.999,\epsilon=10^{-8}$, weight decay 0); gradient clipping is 1.0.
+
+\subsection{Namespaced Outputs and Result Merging}
+GRU and RNN were run concurrently from two terminals and advanced serially through the yearly archive. To avoid two processes writing to the same per-month root (\texttt{training\_manifest.json}, \texttt{evaluation\_summary.csv}, \texttt{trajectory\_metrics.csv}), an \texttt{output\_namespace} mechanism was introduced: GRU writes to \texttt{training/\_namespaced/gru\_baseline/} and RNN to \texttt{training/\_namespaced/rnn\_baseline/}, and both namespaces are merged back into the root by \texttt{merge\_training\_namespaces.py} once both sides finish. The merged root files are the canonical four-model results.
+
+\section{Environment and Output Layout}
+
+The software environment is Python $\ge 3.12$ with PyTorch (Apple Silicon MPS backend), scikit-learn $\ge 1.5$, NumPy, pandas, SciPy and pyproj. Hardware is an Apple Silicon M4 (CPU) with 32\,GB of RAM; the training device is selected via the \texttt{device} field in \texttt{config.py}, defaulting to MPS when \texttt{auto}. Each month's outputs form a three-level layout: \texttt{clustering/} for clustering parameters, metadata and labels; \texttt{review/} for visual exports, summaries and \texttt{group\_mapping}; and \texttt{training/} for the training manifest, evaluation summary table, per-trajectory error file, and per-group/per-model fold directories (each with \texttt{model.pt}, \texttt{scaler.json}, \texttt{split.json} and \texttt{history.csv}).
+
+\section{Chapter Summary}
+
+This chapter specified the grouped prediction system: four recurrent models under a shared \texttt{SequenceRegressor}, trained in both grouped and \texttt{global\_selected} settings, with 5-fold cross-validation, early stopping and a strict single-factor control on the training sample pool. The namespaced GRU/RNN re-run and its event-based merge back to the root directory preserve the integrity of the original LSTM/Bi-LSTM results while extending the comparison to the full four-model chain.
+
+%% =====================================================================
+\chapter{Focused-Month Experimental Results\label{chap:focus}}
+
+\section{Month Selection and Setup}
+
+June 2024 is chosen as the focused month not because it maximises the grouped advantage, but because it is one of the clearest end-to-end demonstration months in the project. It has a mid-range data scale (2437 total trajectories, 2010 selected), a moderate number of non-outlier clusters (23), and highly readable review images, cluster-size summaries and loss curves. In the thesis, June therefore serves as the \emph{workflow demonstration month}, while the strongest positive grouped-Bi-LSTM evidence is supplied later by April and May.
+
+The training settings match the annual protocol but remain model-specific: all models use 5-fold CV and a maximum of 300 epochs; LSTM/Bi-LSTM use batch size 96, while GRU/RNN use 32; the initial learning rate is $0.005$ and decays by a factor of 0.2 at the model-specific decay epoch; and early stopping uses patience 20 and min-delta $10^{-4}$, with \texttt{min\_epochs}$=120$ for LSTM/Bi-LSTM, 60 for GRU and 100 for RNN.
+
+\section{Clustering and Grouping Outcome}
+
+Metadata for June: 2437 trajectories, 36\,418 candidate pairs, estimated $k=23$, 321 outliers. Cluster sizes are long-tailed---a few clusters hold hundreds of trajectories and most hold tens. After rule-based mapping, \texttt{group\_a}$=\{1,6,8,9\}$ (527 trajectories, local/nearshore), \texttt{group\_b}$=\{2,3,7,10\}$ (508, long-range outbound), \texttt{group\_c}$=\{0,4,5,11\}$ (975, long-range inbound and main channel). The union (\texttt{global\_selected}) totals 2010, with \texttt{group\_c} at roughly 48.5\% of the selected pool---an imbalance reflecting the dominance of the inbound direction that month.
+
+Figure~\ref{fig:jun-cluster-sizes} complements the qualitative review images by quantifying the long-tail size structure. A small number of clusters dominate the selected sample pool, while many clusters remain comparatively small. This explains why grouped training does not simply split the data into three balanced subsets; it preserves the naturally imbalanced but physically meaningful traffic-flow structure of the bay.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/paper/jun2024_cluster_sizes.png}
+\caption{Cluster-size distribution for June 2024. The outlier cluster (\texttt{-1}) is highlighted separately, while the remaining bars show the size imbalance among non-outlier clusters before rule-based grouping.}
+\label{fig:jun-cluster-sizes}
+\end{figure}
+
+\section{Grouped Results per Model}
+
+Under grouped training, June offline position RMSEs are:
+\begin{itemize}
+\item \texttt{group\_a}: LSTM 332.872\,m, Bi-LSTM 186.229\,m, GRU 307.558\,m, RNN 379.271\,m.
+\item \texttt{group\_b}: LSTM 492.627\,m, Bi-LSTM 157.200\,m, GRU 442.007\,m, RNN 450.395\,m.
+\item \texttt{group\_c}: LSTM 384.714\,m, Bi-LSTM 260.350\,m, GRU 360.922\,m, RNN 450.365\,m.
+\end{itemize}
+Two features stand out. First, Bi-LSTM beats all other models within every group, by 44--68\%---its grouped accuracy advantage is very consistent. Second, between-group gaps are substantial: \texttt{group\_b}'s LSTM RMSE (492.627\,m) is well above \texttt{group\_a}'s (332.872\,m), while \texttt{group\_b}'s Bi-LSTM is the \emph{best} of all groups (157.200\,m), implying Bi-LSTM's bidirectional reading exploits the directional coherence of long-range outbound runs particularly well.
+
+\section{Model Comparison and grouped-vs-global}
+
+Sample-weighted grouped vs.\ \texttt{global\_selected} for June:
+\begin{itemize}
+\item LSTM: grouped 398.395\,m vs.\ global 424.650\,m---\emph{grouped wins} by 6.18\%.
+\item Bi-LSTM: grouped 214.847\,m vs.\ global 208.141\,m---\emph{global slightly wins} by 3.22\%.
+\item GRU: grouped 367.424\,m vs.\ global 396.186\,m---\emph{grouped wins} by 7.26\%.
+\item RNN: grouped 431.732\,m vs.\ global 542.615\,m---\emph{grouped wins} by 20.43\%.
+\end{itemize}
+June is valuable not because one setting dominates all four models, but because it shows the model dependence of grouped/global effects with unusual clarity: under the same month, same selected pool and same clustering, Bi-LSTM can prefer the global setting while LSTM, GRU and RNN prefer grouped training.
+
+\section{Trajectory-Level Error Distribution}
+
+The per-trajectory file \texttt{trajectory\_metrics.csv} records \texttt{position\_rmse\_m}, \texttt{cog\_rmse\_deg} and \texttt{sog\_rmse\_knots} for every validation trajectory. Position-RMSE distributions are markedly right-skewed and long-tailed: most trajectories sit near the median, but a small number have errors well above the mean. The long-tail cases typically share one or more of the following properties: short length (close to the 15-step lower limit, so history context is short); sharp turns or aggressive decelerations that lie outside the typical training patterns; and boundary trajectories sitting between direction groups.
+
+The effect of grouped training on the tails is itself model-dependent. For Bi-LSTM, grouped training usually reduces the tail because the model does not have to split attention between direction patterns. For LSTM, global training occasionally yields a thinner tail, consistent with LSTM benefiting from the larger mixed pool at the cost of some mode blurring.
+
+This pattern is visible in Figures~\ref{fig:position-boxplot}, \ref{fig:cog-boxplot} and \ref{fig:sog-boxplot}. The position-RMSE boxplot is the most directly relevant because position RMSE is the principal metric throughout the thesis; the COG and SOG boxplots add two complementary views that show whether the grouped/global difference is geometrically broad-based or limited to position alone.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/paper/position_rmse_boxplot.png}
+\caption{Trajectory-level position RMSE distributions for grouped and \texttt{global\_selected} settings across the stable months from March to December 2024. Each month contributes grouped and global boxplots, making both median shifts and tail behaviour visible without letting the early diagnostic months dominate the picture.}
+\label{fig:position-boxplot}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/paper/cog_rmse_boxplot.png}
+\caption{Trajectory-level COG RMSE distributions under grouped and \texttt{global\_selected} settings on the stable months from March to December 2024. This view tests whether the grouped/global difference remains visible in directional error rather than in position alone.}
+\label{fig:cog-boxplot}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/paper/sog_rmse_boxplot.png}
+\caption{Trajectory-level SOG RMSE distributions under grouped and \texttt{global\_selected} settings on the stable months from March to December 2024. Compared with position RMSE, speed RMSE is more tightly concentrated but still shows model-dependent grouped/global effects.}
+\label{fig:sog-boxplot}
+\end{figure}
+
+\section{Convergence and Loss Curves}
+
+Per-fold \texttt{history.csv} curves show the following:
+\begin{itemize}
+\item \textbf{LSTM} converges steadily, with a rapid drop in the first 50--80 epochs and a plateau before early stopping. Global LSTM curves have low between-fold variance, suggesting that the larger mixed pool stabilises LSTM training.
+\item \textbf{Bi-LSTM} converges more slowly but to a lower floor; training loss keeps dropping through epoch $\sim$120, accelerates briefly at the learning-rate decay, and slows again. Validation loss is often still improving slightly when early stopping fires, suggesting that a patience of 20 may be slightly conservative for Bi-LSTM.
+\item \textbf{GRU and RNN} sit in between in terms of convergence dynamics but at a higher loss floor. RNN in particular shows overfitting in many folds (train loss drops while validation loss starts to rise), consistent with its insufficient capacity for this task.
+\end{itemize}
+
+Figure~\ref{fig:jun-loss-overview} summarises these convergence behaviours for June. By allocating the figure to a dedicated page, the individual panels remain readable enough to compare grouped/global stability differences without collapsing into an unreadable montage.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\textwidth]{figures/paper/jun2024_loss_overview.png}
+\caption{June 2024 train/validation loss overview by group and model. Faint curves correspond to individual folds and thick curves to fold means, allowing grouped/global stability differences to be inspected directly.}
+\label{fig:jun-loss-overview}
+\end{figure}
+
+\section{Chapter Summary}
+
+The June 2024 case shows the complete methodological chain clearly: review images justify the group mapping, the cluster-size chart quantifies sample imbalance, and the loss overview reveals how grouped/global differences emerge during optimisation rather than only in end metrics. June therefore remains the main case-study month, while the strongest successful grouped-Bi-LSTM evidence is supplied in the annual chapter by April and May.
+
+%% =====================================================================
+\chapter[Annual Experiments and the global selected Comparison]{Annual Experiments and the \texttt{global\_selected} Comparison\label{chap:annual}}
+
+\section{Stable-Month Experimental Setup}
+
+The main annual argument is built on the ten stable months from March to December 2024. This choice is deliberate. First, March--December form the cleanest and most uniform formal experiment chain in the project, with consistent clustering, mapping, grouped training and \texttt{global\_selected} re-runs. Second, January and February primarily served as early mapping-quality diagnostics; they are useful for understanding the method boundary, but they are not the core evidence of the dissertation.
+
+Within these ten months, all runs use the same clustering and training configuration, and the grouped vs.\ \texttt{global\_selected} comparison always uses the identical selected sample pool. GRU and RNN were added later via namespace-based outputs and then merged back into the root monthly summaries, so the final four-model comparison still shares a single consistent protocol.
+
+\section{Grouped Results on the Stable Months}
+
+Under grouped training, Bi-LSTM remains the strongest model throughout the March--December period. In March, for instance, grouped weighted Bi-LSTM is 166.385\,m while LSTM is 323.317\,m; the same large gap reappears in April, May, September and October. These are the months in which grouped training most clearly purifies distinct traffic-flow regimes.
+
+Sample-weighted over the ten stable months, the grouped ranking is: Bi-LSTM 232.668\,m $\ll$ GRU 348.968\,m $<$ LSTM 381.365\,m $<$ RNN 445.694\,m. GRU still retains an 8.49\% advantage over LSTM, whereas RNN remains clearly weakest, confirming that some gating is necessary even after directional purification.
+
+\section{\texttt{global\_selected} Results on the Stable Months}
+
+Under \texttt{global\_selected}, the sample-weighted values become: Bi-LSTM 248.595\,m $<$ LSTM 352.369\,m $<$ GRU 354.786\,m $<$ RNN 474.397\,m. The main structural change is that LSTM and GRU almost coincide once the selected trajectories are remixed into one pool, while Bi-LSTM remains first but loses part of the advantage it enjoyed under grouped training.
+
+This indicates that Bi-LSTM still benefits from its larger modelling capacity in the mixed pool, but suffers more visibly from cross-group mode conflict. LSTM, by contrast, is more comfortable benefiting from the larger mixed sample pool.
+
+\section{Successful Supporting Months: April and May}
+
+If the thesis needs the strongest positive evidence for grouped Bi-LSTM, the most persuasive months are April and May rather than January or February.
+
+\textbf{April.} Grouped Bi-LSTM attains 269.374\,m, whereas global Bi-LSTM is 373.127\,m, so grouped is better by 27.81\%. At the same time grouped LSTM is clearly worse than global LSTM (412.227\,m vs.\ 368.581\,m). April therefore shows a clean model-dependent split: grouping strongly helps Bi-LSTM but not LSTM.
+
+\textbf{May.} Grouped Bi-LSTM is 284.719\,m, while global Bi-LSTM is 338.250\,m, giving grouped a 15.83\% advantage. Grouped GRU also outperforms global GRU (391.257\,m vs.\ 427.168\,m), showing that once directional groups become sufficiently coherent, even a simplified gated architecture can benefit from grouped training.
+
+\textbf{Role of June.} June remains the focus month in Chapter~\ref{chap:focus}, but primarily as a \emph{workflow demonstration month}. It provides readable review images, interpretable cluster sizes and informative loss curves. The strongest grouped-Bi-LSTM success evidence is supplied by April and May.
+
+\section{Model-Wise grouped vs.\ global Comparison}
+
+\textbf{LSTM.} Across the ten stable months, global LSTM wins in 9 months and grouped wins only in June. In the sample-weighted comparison, global LSTM (352.369\,m) beats grouped LSTM (381.365\,m) by 7.60\%. LSTM therefore prefers the larger mixed pool more than the cleaner but smaller per-group pools.
+
+\textbf{Bi-LSTM.} Across the ten stable months, grouped wins in 7 months and global in 3. Sample-weighted grouped Bi-LSTM (232.668\,m) beats global Bi-LSTM (248.595\,m) by 6.41\%. April and May, with grouped advantages of 27.81\% and 15.83\%, provide the clearest successful evidence for the grouped strategy.
+
+\textbf{GRU.} GRU is the most balanced model: grouped and global each win 5 of the ten stable months. Sample-weighted grouped GRU (348.968\,m) is only 1.64\% better than global GRU (354.786\,m). This suggests that GRU benefits from both sample-pool purity and sample-pool size and sits between Bi-LSTM and LSTM.
+
+\textbf{RNN.} Grouped wins in 6 months and global in 4. Sample-weighted grouped RNN (445.694\,m) beats global RNN (474.397\,m) by 6.05\%. Although RNN is the weakest model overall, it is also more vulnerable to mode conflict in the mixed pool and therefore more likely to benefit from grouped training.
+
+\section{Sample-Weighted Comparison on the Stable Months}
+
+Aggregating March--December by each month's \texttt{global\_selected} sample size gives Table~\ref{tab:annual}. The hierarchy is clear: Bi-LSTM is the best model, GRU and LSTM occupy the middle but prefer different training settings, and RNN is weakest.
+
+Figure~\ref{fig:annual-rmse-bars} preserves the month-to-month structure. Unlike the table, it makes it immediately visible which models repeatedly benefit from grouping and which lean toward the global setting. Bi-LSTM shows the most stable grouped tendency; LSTM shows the clearest global tendency; GRU oscillates; and RNN, though weaker, still leans grouped more often than global.
+
+\begin{table}[htbp]
+\centering
+\caption{Sample-weighted comparison of four models across grouped and \texttt{global\_selected} settings on the stable months from March to December 2024.}
+\label{tab:annual}
+\resizebox{0.96\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Setting & Model & Pos.\ RMSE (m) & COG RMSE ($^\circ$) & SOG RMSE (kn) & Norm.\ mean \\
+\midrule
+grouped\_weighted & Bi-LSTM & 232.668 & 10.521 & 0.340 & 0.396 \\
+grouped\_weighted & GRU     & 348.968 & 41.419 & 1.113 & 0.981 \\
+grouped\_weighted & LSTM    & 381.365 & 41.352 & 1.089 & 1.000 \\
+grouped\_weighted & RNN     & 445.694 & 42.609 & 1.202 & 1.103 \\
+global\_selected  & Bi-LSTM & 248.595 & 10.438 & 0.345 & 0.423 \\
+global\_selected  & GRU     & 354.786 & 41.077 & 1.149 & 1.017 \\
+global\_selected  & LSTM    & 352.369 & 40.966 & 1.106 & 1.000 \\
+global\_selected  & RNN     & 474.397 & 42.455 & 1.215 & 1.165 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+From Table~\ref{tab:annual}: (i) grouped Bi-LSTM (232.668\,m) is the overall winner on the stable months, improving on global Bi-LSTM by 6.41\%; (ii) global LSTM (352.369\,m) beats grouped LSTM (381.365\,m) by 7.60\%, making it the clearest ``global-preference'' model; (iii) GRU is very close between the two settings, with a slight grouped edge; (iv) grouped RNN (445.694\,m) is 6.05\% better than global RNN.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/paper/grouped_vs_global_monthly_rmse.png}
+\caption{Monthly grouped-vs-global RMSE comparison across the four models on the stable months from March to December 2024. The figure highlights the stable grouped tendency of Bi-LSTM, the strong global tendency of LSTM and the intermediate behaviour of GRU and RNN.}
+\label{fig:annual-rmse-bars}
+\end{figure}
+
+\section{Mechanism Analysis}
+
+\subsection{Why LSTM leans global}
+
+LSTM has enough gating to survive mixed-pattern training, but apparently not enough capacity to exploit directional purification as effectively as Bi-LSTM. On the stable months, it gains more from the larger mixed sample pool than from the cleaner but smaller grouped subsets.
+
+\subsection{Why Bi-LSTM benefits most stably from grouped training}
+
+Bi-LSTM amplifies directional structure because both forward and backward recurrence reinforce the same pattern inside a purified group. In a mixed pool, by contrast, bidirectional context is spent partly on disambiguating conflicting regimes rather than on learning the dynamics themselves. April and May are the clearest manifestations of this effect.
+
+\subsection{Why GRU and RNN sit in between}
+
+GRU is caught between the two regimes: it profits from cleaner groups in some months, but still needs enough scale in the sample pool to generalise well. RNN is different: it performs worst overall, yet because it has no gating at all, it is more exposed to mode conflict and therefore often prefers grouped training despite its lower capacity.
+
+\section{Engineering Value and Limitations}
+
+\textbf{Engineering value.} In nearshore deployment scenarios that can afford clustering and rule-based mapping, pairing trajectory clustering with Bi-LSTM yields about a 6\% gain over a global model on the stable months, and the gain can widen to 15--28\% in particularly well-separated months such as April and May.
+
+\textbf{Limitations.} (i) The main thesis conclusions are based on the stable March--December months; January and February are retained only as mapping diagnostics. (ii) \texttt{global\_selected} is not a global-on-everything baseline, only the fair control on the selected sample pool. (iii) Group mapping can be further automated. (iv) Only four recurrent architectures are tested; Transformers and graph neural networks are not included. (v) The main argument remains single-step; rolling multi-step prediction is outside the thesis core.
+
+\section{Chapter Summary}
+
+The stable March--December experiments show that grouped Bi-LSTM is the best overall configuration (232.668\,m, 6.41\% better than global Bi-LSTM); global LSTM beats grouped LSTM by 7.60\%; GRU is a balanced intermediate case; and grouped RNN beats global RNN by 6.05\%. April and May provide the strongest successful evidence for grouped Bi-LSTM, while June remains the clearest full-pipeline case study.
+
+%% =====================================================================
+\chapter{Conclusion and Future Work\label{chap:conclusion}}
+
+\section{Main Conclusions}
+
+Taking the LA/LB nearshore waters as the test bed and using MarineCadastre/NOAA public AIS data for 2024, this thesis built a ``trajectory clustering--grouped modelling--fair baseline comparison'' framework and carried out systematic experiments with RNN, LSTM, GRU and Bi-LSTM. The formal conclusions are based on the ten stable months from March to December. The main findings are as follows.
+
+\textbf{(1)} The LCSS $+$ spectral clustering trajectory pattern-identification pipeline successfully identifies directionally coherent navigation patterns in San Pedro Bay. On the stable March--December months, monthly cluster counts stay in $[16,27]$, outlier shares remain around 10--15\%, and the review figures show clear directional organisation---a solid basis for grouped training.
+
+\textbf{(2)} Grouped training has a \emph{model-dependent} effect on prediction accuracy. In the sample-weighted aggregation over the ten stable months: grouped Bi-LSTM (232.668\,m) beats \texttt{global\_selected} Bi-LSTM (248.595\,m) by 6.41\%, winning in 7 of 10 months; \texttt{global\_selected} LSTM (352.369\,m) beats grouped LSTM (381.365\,m) by 7.60\%, winning in 9 of 10 months; grouped GRU (348.968\,m) slightly beats global GRU (354.786\,m); grouped RNN (445.694\,m) beats global RNN (474.397\,m) by 6.05\%.
+
+\textbf{(3)} The model-dependence pattern can be explained by each model's tolerance for mode conflict in a mixed pool. Bi-LSTM's bidirectional architecture amplifies directional signal differences and thus benefits most from purified groups; RNN's lack of gating makes it unable to filter mode conflict in the mixed pool, so it also benefits from grouping; LSTM's gating gives it enough conflict tolerance to gain more from the larger mixed pool; GRU, with simpler gating, sits between these regimes.
+
+\textbf{(4)} The \texttt{global\_selected} fair-baseline design is essential for reliable conclusions. By training on the exact deduplicated union of the three groups' selected trajectories, it isolates the grouped-vs-global factor. The early January/February revisions further show that mapping quality can materially change a monthly result, which is precisely why the main body of the thesis relies on the stable months with complete and trustworthy review evidence.
+
+\textbf{(5)} Grouped Bi-LSTM is the overall best configuration on the stable months, with a position RMSE 38.99\% below grouped LSTM and 33.97\% below global LSTM. This makes ``cluster, group, then train a Bi-LSTM'' the recommended pipeline under the experimental conditions of this thesis, with April and May providing the strongest successful supporting evidence.
+
+\section{Contributions}
+
+Three main contributions:
+\begin{itemize}
+\item A monthly trajectory pattern-identification pipeline based on LCSS similarity graphs and spectral clustering, including candidate-pair prescreening, LCSS computation in projected coordinates, connected-component $k$-estimation and spectral partition, applied systematically to 2024 AIS data, with the stable March--December months forming the main evidential basis.
+\item A \texttt{global\_selected} fair-baseline experimental framework that trains on the deduplicated union of the selected trajectories, isolating the grouped-vs-global factor and correcting the sample-pool inconsistency common in prior comparisons.
+\item A cross-model, cross-month analysis revealing the \emph{model-dependent} nature of grouped-training benefits, summarised as a ``mode-conflict tolerance'' explanatory framework---providing an interpretive structure that goes beyond the binary ``grouped better'' or ``global better'' conclusions.
+\end{itemize}
+
+\section{Limitations}
+
+Limitations that future work should address: (i) \texttt{global\_selected} is not a global-on-everything baseline; a \texttt{global\_all\_non\_outlier} baseline would separate ``global effect on the selected main flows'' from ``global effect on all available trajectories''. (ii) Group mapping can be further automated. (iii) Only RNN, LSTM, GRU and Bi-LSTM are tested; Transformer and GNN architectures are not covered. (iv) Only single-step prediction is evaluated at annual scale. (v) Clustering and training hyperparameters are fixed, with no systematic sensitivity analysis. (vi) Only one port (LA/LB) is studied, so geographic generalisation remains untested.
+
+\section{Future Work}
+
+Possible next steps:
+\begin{itemize}
+\item Construct a \texttt{global\_all\_non\_outlier} baseline and run a three-way comparison with grouped and \texttt{global\_selected} to answer the layered question ``grouped vs.\ partial-global vs.\ full-global''.
+\item Develop automated or semi-automated group-mapping methods (e.g., hierarchical merging based on inter-cluster direction similarity, or information-theoretic optimal grouping).
+\item Extend the grouped-training analysis to Transformer and graph neural network backbones to test whether the ``mode-conflict tolerance'' hypothesis generalises.
+\item Systematically evaluate multi-step rolling prediction under grouped and global settings, examining whether grouped gains persist or attenuate as the horizon grows.
+\item Replicate the experiments on other port waters (Singapore Strait, Port of Rotterdam, Yangshan Port, etc.) to test geographic generalisation.
+\item Introduce joint optimisation over clustering parameters and training hyperparameters to assess parameter sensitivity and find per-dataset optima.
+\end{itemize}
+
+%% =====================================================================
+\appendix
+
+\chapter{User Manual\label{app:user}}
+\section{Purpose}
+
+This manual is intended for a user who wants to run or reproduce the monthly AIS trajectory pipeline. The system is not an interactive GUI application; it is a command-line workflow. A user needs the daily MarineCadastre AIS archives, the relevant monthly YAML configuration, and a valid Python environment.
+
+\section{Environment Preparation}
+
+Recommended software: Python $\ge 3.12$, PyTorch (with MPS on Apple Silicon if available), scikit-learn $\ge 1.5$, NumPy, pandas, SciPy and pyproj. After entering the project root, install the package by running
+\begin{quote}
+\texttt{pip install -e .}
+\end{quote}
+or
+\begin{quote}
+\texttt{pip install -r requirements.txt}
+\end{quote}
+and then set
+\begin{quote}
+\texttt{export PYTHONPATH=src}
+\end{quote}
+so that the source package is visible to the Python interpreter.
+
+\section{Input Data Placement}
+
+The raw inputs are daily MarineCadastre AIS archives, typically named \texttt{AIS\_YYYY\_MM\_DD.zip}. These should be placed in the raw-data directory expected by the project configuration (typically \texttt{data/raw/} or the path specified in the YAML). Missing daily archives will lead to incomplete or failed monthly preparation.
+
+\section{Minimal End-to-End Workflow}
+
+To reproduce one month, for example June 2024 with \texttt{configs/lalb\_2024\_06.yaml}, follow this sequence:
+\begin{enumerate}
+\item Run \texttt{prepare-raw}: point-level geographic and vessel filtering, COG sentinel handling and basic cleaning.
+\item Run \texttt{build-trajectories}: temporal segmentation, interpolation and fixed-step downsampling.
+\item Run \texttt{cluster-trajectories}: candidate-pair screening, LCSS similarity and spectral clustering.
+\item Run \texttt{export-cluster-review}: produce the review images (\texttt{cluster\_map.png}, \texttt{representative\_tracks.png}), the summary table \texttt{cluster\_summary.csv}, and an empty \texttt{group\_mapping.yaml}.
+\item Fill in \texttt{group\_mapping.yaml}.
+\item Run \texttt{train-models}: grouped training and \texttt{global\_selected} baseline training.
+\item Run \texttt{evaluate-models}: produce the monthly summary tables and trajectory-level metrics.
+\end{enumerate}
+
+\section{Command Example}
+
+For June 2024, the minimal reproducible command sequence is:
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose prepare-raw
+\end{quote}
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose build-trajectories
+\end{quote}
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose cluster-trajectories
+\end{quote}
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose export-cluster-review
+\end{quote}
+After the mapping file has been filled in:
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose train-models
+\end{quote}
+\begin{quote}\small\ttfamily
+python -m marinecadastre\_ais\_pipeline.cli\\
+--config configs/lalb\_2024\_06.yaml\\
+--verbose evaluate-models
+\end{quote}
+
+\section{Main Output Files}
+
+The most important files for a user are:
+\begin{itemize}
+\item \texttt{review/cluster\_map.png}: the spatial distribution of clusters;
+\item \texttt{review/representative\_tracks.png}: representative trajectories per cluster;
+\item \texttt{review/group\_mapping.yaml}: the mapping from clusters to groups;
+\item \texttt{training/training\_manifest.json}: the inventory of trained models and folds;
+\item \texttt{training/evaluation\_summary.csv}: the monthly grouped/global summary;
+\item \texttt{training/trajectory\_metrics.csv}: trajectory-level error values;
+\item fold-level \texttt{history.csv}: the source data for training/validation loss curves.
+\end{itemize}
+
+\section{Typical User Scenarios}
+
+\textbf{Single-month reproduction.} Use a month such as June 2024, complete the review stage, fill in \texttt{group\_mapping.yaml}, then train and evaluate.
+
+\textbf{Fair grouped/global comparison.} Do not alter \texttt{group\_mapping.yaml} after training has started, otherwise grouped and global results no longer share the same sample-pool definition.
+
+\textbf{Adding GRU/RNN baselines.} Use the dedicated baseline YAML files and namespaced outputs so that existing LSTM/Bi-LSTM results are not overwritten.
+
+\section{Common Problems and Troubleshooting}
+
+\textbf{Raw data not found.} Check the configured raw-data path and verify that the daily AIS zip files for the required dates are present.
+
+\textbf{Clustering succeeded but training fails.} In most cases \texttt{group\_mapping.yaml} is still empty, malformed or maps too few trajectories into one or more groups.
+
+\textbf{Evaluation summary is empty or incomplete.} Check \texttt{training\_manifest.json}; if a baseline was written to a namespace, merge namespaces before running the final evaluation.
+
+\textbf{MPS memory pressure.} Lower the batch size. In this project the later GRU/RNN baselines were intentionally fixed at batch size 32 for stability.
+
+\textbf{Numbers do not match the dissertation.} Verify that the same configuration family and the same result scope are being used, especially grouped vs.\ \texttt{global\_selected}, GRU/RNN baselines, and whether January/February diagnostic runs are included or excluded.
+
+\chapter{Maintenance Manual\label{app:maintenance}}
+\section{Project Structure}
+
+Core source files live under \texttt{src/marinecadastre\_ais\_pipeline/}; configuration files under \texttt{configs/}; intermediate artefacts under \texttt{data/intermediate/}; and final outputs under \texttt{data/outputs/}. For maintainers, the most important directories are:
+\begin{itemize}
+\item \texttt{src/}: implementation of the pipeline;
+\item \texttt{configs/}: monthly and baseline YAML configurations;
+\item \texttt{scripts/}: merge scripts and figure-generation scripts;
+\item \texttt{data/outputs/lalb\_2024\_XX/}: month-specific clustering, review and training results;
+\item \texttt{data/outputs/\_batch\_logs/}: batch execution logs.
+\end{itemize}
+
+\section{Responsibilities of the Main Modules}
+
+\texttt{prepare.py} performs point-level AIS cleaning. \texttt{trajectories.py} handles segmentation, interpolation and downsampling. \texttt{clustering.py} performs candidate-pair prescreening, LCSS computation and spectral clustering. \texttt{review.py} exports cluster maps, representative tracks and the mapping template. \texttt{models.py} provides the unified \texttt{SequenceRegressor} wrapper around RNN/LSTM/GRU/Bi-LSTM. \texttt{training.py} handles 5-fold training, early stopping and grouped/\texttt{global\_selected} logic. \texttt{evaluation.py} computes trajectory-level and aggregated metrics. \texttt{config.py} defines the configuration schema and device logic. \texttt{cli.py} exposes the command-line entry points.
+
+\section{Installation and Build Notes}
+
+Maintain the project in a dedicated Python environment. Install dependencies, set \texttt{PYTHONPATH=src}, and verify that
+\begin{quote}
+\texttt{python -m marinecadastre\_ais\_pipeline.cli --help}
+\end{quote}
+works correctly. On Apple Silicon, PyTorch should be built with MPS support if hardware acceleration is expected.
+
+\section{Key Configuration Parameters}
+
+The monthly YAML files contain the parameters a maintainer will modify most often:
+\begin{itemize}
+\item date range and output paths;
+\item geographic bounds and vessel filters;
+\item LCSS parameters ($\epsilon$, $\delta$, $\sigma$);
+\item spectral clustering thresholds and minimum cluster size;
+\item model list, batch size, learning rate, decay epoch and early stopping parameters;
+\item whether \texttt{global\_selected} is enabled;
+\item the \texttt{output\_namespace} used by concurrent baseline runs.
+\end{itemize}
+When adding a new formal experiment, it is safer to create a new YAML file than to overwrite an existing published one.
+
+\section{Input/Output Path Conventions}
+
+Each monthly output follows the same directory logic:
+\begin{itemize}
+\item \texttt{clustering/}: clustering parameters, metadata and labels;
+\item \texttt{review/}: cluster maps, representative tracks, cluster summaries and \texttt{group\_mapping.yaml};
+\item \texttt{training/}: model directories together with \texttt{training\_manifest.json}, \texttt{evaluation\_summary.csv} and \texttt{trajectory\_metrics.csv}.
+\end{itemize}
+When GRU/RNN baselines are run concurrently, results are first written into \texttt{training/\_namespaced/} and only later merged back into the monthly root.
+
+\section{Important Constants and Resource Use}
+
+The geographic bounding box, minimum cluster size, LCSS thresholds, sampling step, minimum trajectory length, batch sizes and early stopping parameters are the constants most likely to matter during maintenance. Most are explicitly visible in the YAML files, with a smaller number of defaults residing in \texttt{config.py}. On an Apple Silicon M4 with 32\,GB RAM, a grouped + global monthly run typically takes from tens of minutes to several hours; Bi-LSTM is the slowest model, whereas GRU and RNN are lighter.
+
+\section{Merge and Figure Scripts}
+
+\texttt{merge\_training\_namespaces.py} merges namespaced GRU/RNN outputs back into the month root after concurrent baseline runs. \texttt{generate\_2024\_paper\_figures.py} regenerates the dissertation figures: loss overviews, grouped/global RMSE comparisons, boxplots and cluster-size charts. If the evaluation schema or model list changes, these scripts should be checked immediately.
+
+\section{Typical Maintenance Tasks}
+
+\textbf{Adding a new month.} Copy a monthly YAML, update dates and output paths, then run the full pipeline.
+
+\textbf{Adding a new model.} Extend the model factory in \texttt{models.py}, create a dedicated baseline YAML, then refresh figures and summary documents.
+
+\textbf{Changing group mapping.} Go back to \texttt{review/group\_mapping.yaml}, delete that month's outdated training outputs, and retrain/re-evaluate.
+
+\textbf{Changing the official result scope.} If online, rolling or a new global definition is added to the formal result set, the figure-generation scripts and annual reports must be updated together.
+
+\section{Future Improvements and Bug Reports}
+
+The most useful maintenance improvements are: automated group mapping, a full rolling multi-step evaluation path, and a broader comparison across model families. A useful bug report should include the month identifier, YAML used, command executed, final successful log line, stack trace and a minimal reproducer.
+
+\bibliography{references}
+
+\end{document}

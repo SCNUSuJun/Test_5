@@ -1,0 +1,18 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Cluster spatial distribution for June 2024. Grey lines denote outliers, while coloured lines denote non-outlier clusters. The map shows the main inbound/outbound corridor, nearshore local-manoeuvre regions and anchorage-related patterns.}}{27}{figure.caption.7}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Representative trajectories for June 2024. Each panel visualises up to five trajectories from one non-outlier cluster, allowing a direct inspection of intra-cluster shape consistency before manual group mapping.}}{29}{figure.caption.8}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Cluster-size distribution for June 2024. The outlier cluster (\texttt {-1}) is highlighted separately, while the remaining bars show the size imbalance among non-outlier clusters before manual grouping.}}{36}{figure.caption.9}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Trajectory-level position RMSE distributions for grouped and \texttt {global\_selected} settings across the stable months from March to December 2024. Each month contributes grouped and global boxplots, making both median shifts and tail behaviour visible without letting the early diagnostic months dominate the picture.}}{36}{figure.caption.10}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Trajectory-level COG RMSE distributions under grouped and \texttt {global\_selected} settings on the stable months from March to December 2024. This view tests whether the grouped/global difference remains visible in directional error rather than in position alone.}}{37}{figure.caption.11}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Trajectory-level SOG RMSE distributions under grouped and \texttt {global\_selected} settings on the stable months from March to December 2024. Compared with position RMSE, speed RMSE is more tightly concentrated but still shows model-dependent grouped/global effects.}}{37}{figure.caption.12}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces June 2024 train/validation loss overview by group and model. Faint curves correspond to individual folds and thick curves to fold means, allowing grouped/global stability differences to be inspected directly.}}{39}{figure.caption.13}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Monthly grouped-vs-global RMSE comparison across the four models on the stable months from March to December 2024. The figure highlights the stable grouped tendency of Bi-LSTM, the strong global tendency of LSTM and the intermediate behaviour of GRU and RNN.}}{44}{figure.caption.15}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

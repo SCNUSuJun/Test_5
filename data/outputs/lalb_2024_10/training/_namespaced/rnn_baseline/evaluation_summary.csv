@@ -1,0 +1,5 @@
+group,model,protocol,position_rmse_m,cog_rmse_deg,sog_rmse_knots,baseline_position_rmse_m,baseline_cog_rmse_deg,baseline_sog_rmse_knots,normalized_rmse_mean
+global,rnn,offline,537.761542225648,42.080075670401214,1.4979831696867665,,,,
+group_a,rnn,offline,531.4544958514363,47.51846039196225,1.0156470231847485,,,,
+group_b,rnn,offline,594.718731902341,27.088578761343157,1.1376173553928772,,,,
+group_c,rnn,offline,614.1441534540505,47.055509976459554,1.8538970492241487,,,,

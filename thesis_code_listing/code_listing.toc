@@ -1,0 +1,9 @@
+\contentsline {chapter}{\numberline {1}Submission Checklist}{3}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Included Scope}{3}{section.1.1}%
+\contentsline {chapter}{\numberline {2}Necessary Input and Output Samples}{4}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Representative Raw Input Rows}{4}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Representative Configuration File}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Representative Output Summaries}{6}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Cluster-to-Group Mapping}{6}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Training Group Counts}{6}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Evaluation Summary}{6}{subsection.2.3.3}%

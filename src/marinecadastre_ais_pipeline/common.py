@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+import fcntl
 import json
 import logging
 import multiprocessing
+import os
+import tempfile
+from contextlib import contextmanager
 from dataclasses import asdict, is_dataclass
 from datetime import date, timedelta
 from pathlib import Path
@@ -28,14 +32,34 @@ def ensure_dir(path: Path) -> Path:
     return path
 
 
+@contextmanager
+def advisory_lock(path: Path) -> Iterator[None]:
+    ensure_dir(path.parent)
+    with path.open("a+", encoding="utf-8") as handle:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
 def write_json(path: Path, payload: object) -> None:
     ensure_dir(path.parent)
     if is_dataclass(payload):
         serializable = asdict(payload)
     else:
         serializable = payload
-    with path.open("w", encoding="utf-8") as handle:
+    with tempfile.NamedTemporaryFile(
+        mode="w",
+        encoding="utf-8",
+        dir=path.parent,
+        prefix=f"{path.name}.",
+        suffix=".tmp",
+        delete=False,
+    ) as handle:
         json.dump(serializable, handle, indent=2, ensure_ascii=False)
+        temp_path = Path(handle.name)
+    os.replace(temp_path, path)
 
 
 def read_json(path: Path) -> object:
